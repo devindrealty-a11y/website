@@ -33,6 +33,8 @@ window.SITE_CONFIG = {
     // Mortgage rates page. Subject is "Mortgage intro request". Not test-submitted.
     // Devin introduces the client to a licensed mortgage professional. He does not underwrite.
     mortgageIntro: "https://formsubmit.co/ajax/devin@axfordrealestate.ca",
+    // First-time buyer guide. Subject is set in assets/js/first-time-buyers.js.
+    firstTimeGuide: "https://formsubmit.co/ajax/devin@axfordrealestate.ca",
     // Selling page. Subject is "Home maintenance guide request". Not test-submitted.
     maintenanceGuide: "https://formsubmit.co/ajax/devin@axfordrealestate.ca"
   }
