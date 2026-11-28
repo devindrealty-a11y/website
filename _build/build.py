@@ -76,6 +76,9 @@ home = head("Devin Desaulniers | Real Estate Associate, Axford Real Estate | Tri
             "Devin Desaulniers, Real Estate Associate with Axford Real Estate, helping buyers and relocating tenants in Coquitlam, Port Coquitlam, Port Moody and Greater Vancouver.", "home",
             extra_head=VIDEO_JSONLD + "\n" + blog.rss_link(""))
 home += f'''
+<figure class="place-band">
+  {picture("assets/img/vancouver-skyline-false-creek",(480,800,1179),1179,965,"Vancouver skyline over False Creek at dusk in the fall, with downtown towers, marina boats in the foreground, and the North Shore mountains behind","place-img",eager=True,sizes_attr="100vw")}
+</figure>
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-copy">
@@ -91,7 +94,7 @@ home += f'''
     </div>
   </div>
   <figure class="hero-photo">
-    {picture("assets/img/devin-headshot",(480,800),800,1000,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","hero-img",eager=True,sizes_attr="(max-width: 959px) 100vw, 46vw")}
+    {picture("assets/img/devin-headshot",(480,800),800,1000,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","hero-img",eager="auto",sizes_attr="(max-width: 959px) 100vw, 46vw")}
     <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
   </figure>
 </section>
@@ -182,7 +185,7 @@ home += f'''
 <section class="section section--paper" id="about">
   <div class="container about-grid">
     <figure class="about-photo">
-      {picture("assets/img/devin-bw",(420,720),720,951,"Devin Desaulniers","bw-photo",sizes_attr="(max-width: 959px) 80vw, 440px")}
+      {picture("assets/img/devin-kitchen",(480,800,1179),1179,1550,"Devin Desaulniers smiling in a kitchen, wearing a black button-up shirt, with white cabinets and a sage range hood behind him","about-img",sizes_attr="(max-width: 959px) 80vw, 440px")}
     </figure>
     <div class="about-copy">
       <span class="eyebrow">About Devin</span>
@@ -239,6 +242,39 @@ home += f'''
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+'''
+# Facebook Marketplace buying-and-selling rating. Not a review of real estate
+# services, so this block must not emit AggregateRating (or any review) schema.
+home += '''
+<section class="mp-cred" id="marketplace-rating" aria-labelledby="mp-cred-title">
+  <div class="container">
+    <div class="mp-cred-card">
+      <div class="mp-cred-copy">
+        <span class="eyebrow">Facebook Marketplace</span>
+        <p class="mp-who"><img class="mp-avatar" src="assets/img/devin-bw-420.webp" width="60" height="60" alt="" decoding="async"><span class="mp-name">Devin Desaulniers</span><span class="mp-verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path fill="#fff" d="M10.1 15.6 6.8 12.3l1.3-1.3 2 2 5.6-5.6 1.3 1.3z"/></svg>Verified</span></p>
+        <div class="mp-score">
+          <span class="mp-stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#FBBC05" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#FBBC05" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#FBBC05" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#FBBC05" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26"><defs><linearGradient id="mp-star-half" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#FBBC05"/><stop offset="50%" stop-color="#D3DAE1"/></linearGradient></defs><path fill="url(#mp-star-half)" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg>
+          </span>
+          <h2 id="mp-cred-title">4.5 out of 5 from 106 Facebook Marketplace ratings</h2>
+        </div>
+        <ul class="mp-chips">
+          <li>Communication <span>(53)</span></li>
+          <li>Punctuality <span>(40)</span></li>
+          <li>Item description <span>(23)</span></li>
+        </ul>
+        <p class="mp-note">Ratings from Facebook Marketplace buying and selling, not real estate client reviews.</p>
+      </div>
+      <figure class="mp-shot">
+        <img src="assets/img/fb-marketplace-rating.webp" width="1000" height="468" alt="Screenshot of the Facebook Marketplace rating and strengths panel for Devin Desaulniers." loading="lazy" decoding="async">
+      </figure>
     </div>
   </div>
 </section>
@@ -775,9 +811,16 @@ gv += f"""
 
 <section class="section section--paper" id="areas">
   <div class="container narrow-wide">
-    <span class="eyebrow">Where to live</span>
-    <h2>Greater Vancouver at a glance</h2>
-    <p>Greater Vancouver is a collection of cities, each with its own feel, rents and commute. Here's a quick snapshot to start your shortlist:</p>
+    <div class="life-split">
+      <div>
+        <span class="eyebrow">Where to live</span>
+        <h2>Greater Vancouver at a glance</h2>
+        <p>Greater Vancouver is a collection of cities, each with its own feel, rents and commute. Here's a quick snapshot to start your shortlist:</p>
+      </div>
+      <figure class="life-photo">
+        {picture("assets/img/devin-boat",(480,800,1200),1200,1600,"Devin Desaulniers on a boat with a hiking group, forested shoreline and calm water behind them","life-img",sizes_attr="(max-width: 899px) 86vw, 280px")}
+      </figure>
+    </div>
     <div class="area-grid">{areas_gv_html}</div>
     <h3 class="sub-h">Getting around</h3>
     <p>TransLink runs SkyTrain, buses, the SeaBus and the West Coast Express commuter rail (weekday rush-hour service between Mission and Waterfront Station in downtown Vancouver). Driving times vary a lot by bridge and time of day, so tell me where you'll work or study and I'll factor the commute into every shortlist. Buying in the Tri-Cities, BC? See my <a href="buyers.html#neighbourhoods">neighbourhood guides</a>, the <a href="burquitlam-neighbourhood-guide.html">Burquitlam neighbourhood guide</a>, the <a href="port-moody.html">Port Moody guide</a> and the <a href="port-coquitlam.html">Port Coquitlam guide</a>. Buying a first home? Read <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>. New to Canada and renting first? See the <a href="newcomer-rental-faqs.html">newcomer rental FAQs</a>, or read <a href="newcomer-buyers.html">buying a home as a newcomer to Canada</a>. Moving to Coquitlam? See the <a href="coquitlam.html">Coquitlam guide</a>.</p>
@@ -933,12 +976,12 @@ privacy += f"""
   <div class="container narrow-wide">
     <div class="post-body">
       <p>This site is operated by Devin Desaulniers, Real Estate Associate with Axford Real Estate, {BROKERAGE_ADDR}. The sections below explain, in plain language, where the information you send me goes.</p>
-      <p>This site uses GoatCounter for visit counts, with no cookies and no personal tracking. The button labelled “Want me to find yours? Tenant Relocation Service $1,500 + GST” also sends an event named <span class="nw">cta-tenant-relocation</span> when you click it. That event is the button name and the page you were on. It does not include what you type into a form. The qualifying form sends <span class="nw">lead-form-start</span> when you begin it, <span class="nw">lead-form-step-1</span> through <span class="nw">lead-form-step-6</span> when you reach that step, and <span class="nw">lead-form-sent</span> only after the message is accepted. Those names are the step only. They do not include your name, email, phone, message, or the answers you choose. The market-report download sends <span class="nw">report-download</span> only after the request is accepted. That name does not include your name or email. The true-cost guide sign-up sends <span class="nw">true-cost-signup</span> only after the signup is accepted. That name does not include your name or email. The first-time buyer guide request sends <span class="nw">first-time-guide</span> only after the request is accepted. That name does not include your name or email. The mortgage intro form sends <span class="nw">form-mortgage-intro</span> only after the request is accepted. That name does not include your name, email, phone, message, or the rate you were looking at. The chat widget sends the events named in the chat section below. Those events do not include what you type into a form.</p>
+      <p>This site uses GoatCounter for visit counts, with no cookies and no personal tracking. The button labelled “Want me to find yours? Tenant Relocation Service $1,500 + GST” also sends an event named <span class="nw">cta-tenant-relocation</span> when you click it. That event is the button name and the page you were on. It does not include what you type into a form. The qualifying form sends <span class="nw">lead-form-start</span> when you begin it, <span class="nw">lead-form-step-1</span> through <span class="nw">lead-form-step-6</span> when you reach that step, and <span class="nw">lead-form-sent</span> only after the message is accepted. Those names are the step only. They do not include your name, email, phone, message, or the answers you choose. The market-report download sends <span class="nw">report-download</span> only after the request is accepted. That name does not include your name or email. The true-cost guide sign-up sends <span class="nw">true-cost-signup</span> only after the signup is accepted. That name does not include your name or email. The first-time buyer guide request sends <span class="nw">first-time-guide</span> only after the request is accepted. That name does not include your name or email. The mortgage intro form sends <span class="nw">form-mortgage-intro</span> only after the request is accepted. That name does not include your name, email, phone, message, or the rate you were looking at. The home maintenance guide form sends <span class="nw">form-maintenance-guide</span> only after the request is accepted. That name does not include your name or email. The chat widget sends the events named in the chat section below. Those events do not include what you type into a form.</p>
       <p>This site uses Google Ads conversion tracking (cookies) to measure ad results.</p>
       <p>This site uses Google Analytics to understand visits (cookies, aggregated).</p>
 
       <h2 id="forms">Contact forms</h2>
-      <p>There are thirteen forms on this site: the first-time buyer guide request on the <a href="first-time-home-buyers.html#guide">first-time home buyers page</a>, the qualifying form on the <a href="index.html#qualify">home page</a> and the <a href="contact.html#qualify">contact page</a> (the same questions on both), the “Send me listings” form on the <a href="buyers.html#listings">buyers page</a>, the relocation rental intake on the <a href="tenants.html#intake">tenants page</a>, on <a href="rental-before-you-arrive.html#intake">how to line up a rental before you arrive</a>, and on <a href="moving-from-ontario.html#intake">moving from Ontario to Greater Vancouver</a>, the <a href="home-evaluation.html">free home evaluation</a>, the <a href="buyer-opinion.html">expert opinion</a> on a property you're considering, the inquiry on a home at <a href="listings.html">homes for sale</a> or <a href="rentals.html">homes for rent</a>, the PDF download on the <a href="market-report/">Tri-Cities, BC market report</a>, the message form in the chat widget, the email sign-up on <a href="true-cost-of-owning-a-home-bc.html#signup">the true cost of owning a home in BC</a>, and the lender-introduction form on the <a href="mortgage-rates.html#intro">mortgage rates</a> page. When you press Send, the form is sent through FormSubmit (formsubmit.co), which emails your submission to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly.</p>
+      <p>There are fourteen forms on this site: the first-time buyer guide request on the <a href="first-time-home-buyers.html#guide">first-time home buyers page</a>, the qualifying form on the <a href="index.html#qualify">home page</a> and the <a href="contact.html#qualify">contact page</a> (the same questions on both), the “Send me listings” form on the <a href="buyers.html#listings">buyers page</a>, the relocation rental intake on the <a href="tenants.html#intake">tenants page</a>, on <a href="rental-before-you-arrive.html#intake">how to line up a rental before you arrive</a>, and on <a href="moving-from-ontario.html#intake">moving from Ontario to Greater Vancouver</a>, the <a href="home-evaluation.html">free home evaluation</a>, the <a href="buyer-opinion.html">expert opinion</a> on a property you're considering, the inquiry on a home at <a href="listings.html">homes for sale</a> or <a href="rentals.html">homes for rent</a>, the PDF download on the <a href="market-report/">Tri-Cities, BC market report</a>, the message form in the chat widget, the email sign-up on <a href="true-cost-of-owning-a-home-bc.html#signup">the true cost of owning a home in BC</a>, the lender-introduction form on the <a href="mortgage-rates.html#intro">mortgage rates</a> page, and the home maintenance guide request on the <a href="selling.html">selling page</a>. When you press Send, the form is sent through FormSubmit (formsubmit.co), which emails your submission to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly.</p>
       <p>The forms ask for:</p>
       <ul>
         <li>your name and email, and your phone number if you add it;</li>
@@ -951,7 +994,8 @@ privacy += f"""
         <li>on the market-report download: your name, your email, and which edition you requested;</li>
         <li>on the true-cost guide sign-up: your name, your email, and your agreement to be emailed about the guide;</li>
         <li>on the mortgage rates intro: your name, your email, your phone if you add it, a message if you add one, and the illustrative bank, term, and rate showing when you send it;</li>
-        <li>on the first-time buyer guide request: your name, your email, and your agreement to be emailed about the guide.</li>
+        <li>on the first-time buyer guide request: your name, your email, and your agreement to be emailed about the guide;</li>
+        <li>on the home maintenance guide request: your name and your email.</li>
       </ul>
       <p>Each form asks you to agree that I can contact you by email or phone about your request. You can opt out at any time.</p>
 
@@ -963,7 +1007,7 @@ privacy += f"""
       <p>If you send a message, the form asks for your name, email, phone number if you add it, and a message. It also sends the topic you chose and the address of the page you were on. When you press Send, that form goes through FormSubmit (formsubmit.co), which emails it to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly. The form asks you to agree that I can contact you by email or phone about your request. You can opt out at any time.</p>
 
       <h2 id="outside-canada">Processing outside Canada</h2>
-      <p>Information you send through FormSubmit, including a message from the chat widget, the market-report download, the true-cost guide sign-up, and the mortgage intro form, may be processed outside Canada. A GoatCounter page visit or event may also be processed outside Canada. If you'd rather not use the forms or the chat, you can call or text me at <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      <p>Information you send through FormSubmit, including a message from the chat widget, the market-report download, the true-cost guide sign-up, the mortgage intro form, and the home maintenance guide request, may be processed outside Canada. A GoatCounter page visit or event may also be processed outside Canada. If you'd rather not use the forms or the chat, you can call or text me at <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
       <h2 id="video-tours">Video tours</h2>
       <p>The YouTube video tours on this site show a preview image from YouTube, and the YouTube player itself loads only after you press play. The services video on the <a href="videos.html">videos page</a> is a file hosted on this site. It does not contact Facebook unless you open the link to the reel.</p>
@@ -1176,6 +1220,8 @@ import mortgage_rates_page
 open(os.path.join(OUT, mortgage_rates_page.PAGE), "w").write(mortgage_rates_page.render())
 import first_time_home_buyers_page
 open(os.path.join(OUT, first_time_home_buyers_page.PAGE), "w").write(first_time_home_buyers_page.render())
+import selling_page
+open(os.path.join(OUT, selling_page.PAGE), "w").write(selling_page.render())
 STATIC_PAGES = ["", "contact.html", "tenants.html", "buyers.html", "home-evaluation.html", "buyer-opinion.html", GV_URL, "videos.html", PRIVACY_URL, terms_page.PAGE]
 if LISTINGS_LIVE:
     STATIC_PAGES[1:1] = ["listings.html", "rentals.html", "rent-report.html"]
@@ -1186,11 +1232,13 @@ if "first-time-buyers-tri-cities-bc.html" in STATIC_PAGES:
     STATIC_PAGES[i:i] = ["first-time-home-buyers.html", "bc-property-transfer-tax.html", "true-cost-of-owning-a-home-bc.html"]
 if "buyers.html" in STATIC_PAGES:
     STATIC_PAGES.insert(STATIC_PAGES.index("buyers.html") + 1, mortgage_rates_page.PAGE)
+    STATIC_PAGES.insert(STATIC_PAGES.index("buyers.html") + 1, selling_page.PAGE)
 import rent_report
 import market_report
 _report_lastmod = rent_report.published_lastmod(OUT)
 _sitemap_lastmod = {"rent-report.html": _report_lastmod} if _report_lastmod else {}
 _sitemap_lastmod[mortgage_rates_page.PAGE] = mortgage_rates_page.lastmod()
+_sitemap_lastmod[selling_page.PAGE] = "2026-11-28"
 _mr_entries = market_report.write_reports(OUT)
 _mr_at = STATIC_PAGES.index("rent-report.html") + 1 if "rent-report.html" in STATIC_PAGES else STATIC_PAGES.index("buyers.html") + 1
 for _offset, (_path, _lm) in enumerate(_mr_entries):
