@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Fri, 27 Nov 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Your home's hidden $200K bill: lifetime property tax by province</title>
+    <link>https://devindesaulniers.ca/blog/2026-11-30-lifetime-property-tax-by-province.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-30-lifetime-property-tax-by-province.html</guid>
+    <pubDate>Mon, 30 Nov 2026 08:00:00 -0700</pubDate>
+    <category>Buying</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Every home in Canada comes with a second price tag: about $200,000 in property tax over 40 years. B.C. has the lowest rate and still a top-3 lifetime bill. In Coquitlam, a typical detached home is about $6,700 a year.</description>
+  </item>
   <item>
     <title>Coquitlam neighbourhoods for newcomers: three different streets</title>
     <link>https://devindesaulniers.ca/blog/2026-11-27-coquitlam-neighbourhoods-for-newcomers.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>To find a family doctor in the Tri-Cities, BC, register for the province's Health Connect Registry once you have your Personal Health Number. While you wait, urgent and primary care centres in Port Moody and Port Coquitlam, pharmacists and 8-1-1 can help.</description>
-  </item>
-  <item>
-    <title>Living near Inlet Centre Station in Port Moody: a newcomer's guide</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-11-living-near-inlet-centre-station-port-moody.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-11-living-near-inlet-centre-station-port-moody.html</guid>
-    <pubDate>Wed, 11 Nov 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Thinking about living near Inlet Centre Station in Port Moody? Suter Brook Village is about a 5-minute walk, City Hall and the library about 10, and the Recreation Complex about 12. Here's what newcomers should know about the area, buses and day-to-day life.</description>
   </item>
 </channel>
 </rss>
