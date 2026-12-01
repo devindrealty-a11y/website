@@ -240,9 +240,9 @@ html.nav-open .sticky-cta{display:none}
 .hero-call{display:flex;align-items:center;gap:10px;margin:24px 0 0;font-size:.95rem;color:var(--muted)}
 .hero-call svg{width:18px;height:18px;flex-shrink:0;color:var(--blue-dark)}
 .hero-call a{font-weight:600;color:var(--ink);white-space:nowrap}
-.hero-photo{position:relative;margin:0;aspect-ratio:6/5;overflow:hidden;background:#c8c9cb}
+.hero-photo{position:relative;margin:0;aspect-ratio:6/5;overflow:hidden;background:#b3b3b3}
 .hero-photo picture,.hero-photo img{width:100%;height:100%}
-.hero-photo img{object-fit:cover;object-position:50% 18%}
+.hero-photo img{object-fit:cover;object-position:30% 8%}
 .hero-photo figcaption,.portrait figcaption{display:flex;flex-direction:column;line-height:1.35}
 .hero-photo figcaption{position:absolute;left:var(--gutter);bottom:var(--gutter);padding:12px 18px;background:#fff;border-radius:var(--radius-sm);box-shadow:0 10px 30px rgba(13,27,42,.18)}
 .hero-photo figcaption strong,.portrait figcaption strong{font-family:var(--font-display);font-weight:500;font-size:1.12rem;color:var(--ink)}
@@ -342,7 +342,7 @@ html.nav-open .sticky-cta{display:none}
 .about-grid{display:grid;gap:44px;align-items:center}
 @media (min-width:960px){.about-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:88px;align-items:start}.about-grid--tenants{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.about-grid > .about-photo{position:sticky;top:calc(var(--hdr-h) + 32px)}}
 .about-photo{margin:0;max-width:460px;width:100%}
-.about-photo img{width:100%;height:auto;aspect-ratio:1179/1550;object-fit:cover;object-position:center 18%;border-radius:var(--radius);background:#d8d8d8}
+.about-photo img{width:100%;height:auto;aspect-ratio:1179/1550;object-fit:cover;object-position:center 12%;border-radius:var(--radius);background:#b3b3b3}
 .about-lead{font-family:var(--font-display);font-size:clamp(1.2rem,1.05rem + .55vw,1.45rem);line-height:1.45;color:var(--ink)}
 .about-copy > p{max-width:40rem}
 .facts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-strong)}
