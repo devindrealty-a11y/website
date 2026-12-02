@@ -1251,8 +1251,7 @@ _sitemap_lastmod["port-moody.html"] = "2026-11-24"
 _sitemap_lastmod["port-coquitlam.html"] = "2026-11-24"
 _sitemap_lastmod["newcomer-buyers.html"] = "2026-11-24"
 _sitemap_lastmod["first-time-home-buyers.html"] = "2026-11-28"
-# Link-in-bio page (links/index.html). Not in the main nav. links.html is a noindex redirect and stays out of the sitemap.
-STATIC_PAGES.append("links/")
-_sitemap_lastmod["links/"] = "2026-11-29"
+# links/ is an Instagram link-in-bio page (noindex). It is not in the nav, footer, homepage, or sitemap.
+# links.html is a noindex redirect to links/ and stays out of the sitemap too.
 open(os.path.join(OUT,"sitemap.xml"),"w").write(blog.sitemap_xml(STATIC_PAGES, POSTS, _sitemap_lastmod))
 print("built")
