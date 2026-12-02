@@ -77,7 +77,8 @@ home = head("Devin Desaulniers | Real Estate Associate, Axford Real Estate | Tri
             extra_head=VIDEO_JSONLD + "\n" + blog.rss_link(""))
 home += f'''
 <figure class="place-band">
-  {picture("assets/img/vancouver-skyline-false-creek",(480,800,1179),1179,965,"Vancouver skyline over False Creek at dusk in the fall, with downtown towers, marina boats in the foreground, and the North Shore mountains behind","place-img",eager=True,sizes_attr="100vw")}
+  {picture("assets/img/vancouver-skyline-false-creek-sunset",(480,800,1179,1600,2400),2400,1417,"Downtown Vancouver skyline at sunset, seen from the Granville Bridge across False Creek, with the Burrard Street Bridge, Granville Island, marina boats, and the North Shore mountains","place-img",eager=True,sizes_attr="100vw")}
+  <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Vancouver_Skyline,_Granville_Island_and_Burrard_St_Bridge_20240831_4.jpg" target="_blank" rel="noopener">DXR / Wikimedia Commons (CC BY-SA 4.0)</a></figcaption>
 </figure>
 <section class="hero">
   <div class="container hero-inner">
