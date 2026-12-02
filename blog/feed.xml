@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Tue, 01 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Your power bill in every province: B.C. is third cheapest</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-02-power-bill-by-province-bc-third-cheapest.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-02-power-bill-by-province-bc-third-cheapest.html</guid>
+    <pubDate>Wed, 02 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>On the same 1,000 kWh month, a Vancouver home pays about $126 before taxes and Calgary about $229. That is about $100 a month, or around $1,200 a year. B.C. is third cheapest.</description>
+  </item>
   <item>
     <title>Canada grew 2.2% last quarter. Markets lean to a hike</title>
     <link>https://devindesaulniers.ca/blog/2026-12-01-third-quarter-growth-and-december-rate-odds.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Buying a presale condo in Port Moody or Coquitlam means signing for a home that isn't built yet, with your deposit held in trust and a seven-day right to cancel after you get the disclosure statement. Here is what B.C.'s rules cover, the risks to weigh, and the questions I'd ask first.</description>
-  </item>
-  <item>
-    <title>Where Canadians are moving: B.C. and Alberta almost an even trade</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-13-where-canadians-are-moving-interprovincial-migration.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-13-where-canadians-are-moving-interprovincial-migration.html</guid>
-    <pubDate>Fri, 13 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>From April to June 2026, Alberta gained 5,893 people from the rest of Canada and B.C. was 2nd at 2,756, while Ontario lost 7,063. Here's the interprovincial migration map, and what it means if you're moving to Greater Vancouver.</description>
   </item>
 </channel>
 </rss>
