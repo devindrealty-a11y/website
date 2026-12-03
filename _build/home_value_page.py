@@ -110,16 +110,6 @@ def _assert_copy(*parts):
 
 
 def render():
-    types = ["Detached", "Townhouse", "Condo / apartment", "Half duplex", "Other"]
-    timelines = ["Just curious", "0-3 months", "3-6 months", "6-12 months", "12+ months"]
-    type_pills = "".join(
-        f'<label><input type="radio" name="Property type" value="{label}" required> {label}</label>'
-        for label in types
-    )
-    time_pills = "".join(
-        f'<label><input type="radio" name="Timeline" value="{label}" required> {label}</label>'
-        for label in timelines
-    )
     cities = [
         ("hv-city--coq", "coquitlam.html", _COQ, "Coquitlam", "Detached homes, townhouses and condo complexes.", "Coquitlam guide"),
         ("hv-city--poco", "port-coquitlam.html", _POCO, "Port Coquitlam", "North side, south side and downtown PoCo.", "Port Coquitlam guide"),
@@ -139,7 +129,7 @@ def render():
 <section class="lp-hero hv-hero">
   <div class="container lp-hero-inner hv-hero-inner">
     <div class="hv-hero-copy">
-      <span class="eyebrow">Past clients and sellers · Tri-Cities, BC</span>
+      <span class="eyebrow">Past clients and sellers · <span class="nw">Tri-Cities, BC</span></span>
       <h1>What's your home worth, and <em>what sold near you?</em></h1>
       <p class="lead">Send me your address. I'll look up recent MLS sales near your home in Coquitlam, Port Coquitlam or Port Moody, then walk you through them.</p>
       <div class="btn-row">
@@ -172,7 +162,7 @@ def render():
         <span class="icon">{I["home"]}</span>
         <span class="hv-n" aria-hidden="true">01</span>
         <h3>You ask</h3>
-        <p>Send your address, property type and timeline.</p>
+        <p>Send your address.</p>
       </li>
       <li>
         <span class="icon">{I["doc"]}</span>
@@ -195,7 +185,7 @@ def render():
     <div class="hv-request-copy">
       <span class="eyebrow">Your home</span>
       <h2>Request a walk-through</h2>
-      <p class="lead">Tell me the address, property type and when you might sell. I'll email you back to set up the call.</p>
+      <p class="lead">Send the address. I'll email you back to set up the call.</p>
     </div>
     <form class="offer-form hv-form" id="hv-form" data-form-key="homeValue" data-goat-event="form-home-value" action="#" method="POST">
       <input type="hidden" name="_subject" value="New home value request: Tri-Cities, BC">
@@ -204,39 +194,18 @@ def render():
       <input type="hidden" name="Page" value="{URL}">
       <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <div data-offer-fields>
-        <div class="form-grid cols-2">
-          <div class="field full">
-            <label for="hv-address">Property address <span class="req">*</span></label>
-            <input id="hv-address" name="Property address" autocomplete="street-address" required>
-          </div>
-          <fieldset class="field full">
-            <legend>Property type <span class="req">*</span></legend>
-            <div class="checks">{type_pills}</div>
-          </fieldset>
-          <fieldset class="field full">
-            <legend>Timeline <span class="req">*</span></legend>
-            <div class="checks">{time_pills}</div>
-          </fieldset>
-          <div class="field">
-            <label for="hv-name">Your name <span class="req">*</span></label>
-            <input id="hv-name" name="name" autocomplete="name" required>
-          </div>
+        <div class="form-grid">
           <div class="field">
             <label for="hv-email">Your email <span class="req">*</span></label>
             <input id="hv-email" name="email" type="email" inputmode="email" autocomplete="email" required>
           </div>
-          <div class="field full">
-            <label for="hv-phone">Phone <span class="req">*</span></label>
-            <input id="hv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          <div class="field">
+            <label for="hv-address">Property address <span class="req">*</span></label>
+            <input id="hv-address" name="Property address" autocomplete="street-address" required>
           </div>
-          <div class="field full">
-            <label class="hv-option">
-              <input type="checkbox" name="Wider neighbourhood sales" value="Yes">
-              <span>
-                <strong>Also send recent sales across my wider neighbourhood</strong>
-                <span class="hint">Same request. I'll add nearby sales beyond your street or complex.</span>
-              </span>
-            </label>
+          <div class="field">
+            <label for="hv-name">Your name <span class="hint">(optional)</span></label>
+            <input id="hv-name" name="name" autocomplete="name">
           </div>
           {consent("hv")}
           <div class="full">
@@ -251,7 +220,7 @@ def render():
         <p>Your request is in. I'll look up recent sales for that address and get back to you to set up the 15-minute call. Want to talk sooner? Call or text me.</p>
         <a class="btn btn-outline" href="{TEL}">{I["phone"]} Call or text {PHONE}</a>
       </div>
-      <p class="offer-note">This form is emailed to {EMAIL}. It is a walk-through of recent MLS sales. It is not an appraisal, and it is not a promise of a sale price. Devin Desaulniers, Real Estate Associate, Axford Real Estate.</p>
+      <p class="fine-print hv-disclaimer">This form is emailed to {EMAIL}. It is a walk-through of recent MLS sales. It is not an appraisal, and it is not a promise of a sale price. Devin Desaulniers, Real Estate Associate, Axford Real Estate.</p>
     </form>
   </div>
 </section>
@@ -268,7 +237,7 @@ def render():
       </div>
     </div>
     <div class="hv-cities">{city_cards}</div>
-    <p class="hv-city-note">Use the checkbox in the form, or call or text <a href="{TEL}">{PHONE}</a>.</p>
+    <p class="hv-city-note">Call or text <a href="{TEL}">{PHONE}</a>.</p>
   </div>
 </section>
 

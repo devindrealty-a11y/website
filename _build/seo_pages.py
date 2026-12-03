@@ -644,6 +644,7 @@ def _port_coquitlam():
       <div class="card"><h3>Paperwork</h3><p>Have flood documents, renovation permits and, for a strata, recent minutes, the depreciation report and the Form B ready early. Buyers' lenders and lawyers ask for them in the subject period.</p></div>
     </div>
     <p>I'll walk you through pricing, prep and a realistic timeline for your street or building. More detail: <a href="blog/2026-11-16-selling-a-townhouse-in-coquitlam.html">Selling a townhouse in Coquitlam</a>.</p>
+    <p>Want recent sales for a specific address in Port Coquitlam? Start on the <a href="home-value-tri-cities.html">home value page</a>.</p>
     {_book_row("selling")}
     ''')
     body += _section("relocating", "Moving here", "Relocating to Port Coquitlam from another province or country", f'''
