@@ -468,6 +468,7 @@ def foot(root=""):
           <li><a href="{root}selling.html">Selling</a></li>
           <li><a href="{root}market-report/">Tri-Cities, BC market report</a></li>{listings_footer_links(root)}
           <li><a href="{root}home-evaluation.html">Free home evaluation</a></li>
+          <li><a href="{root}home-value-tri-cities.html">What sold near you, Tri-Cities, BC</a></li>
           <li><a href="{root}buyer-opinion.html">Get an expert opinion</a></li>
           <li><a href="{root}tenants.html">Relocation rental service</a></li>
           <li><a href="{root}relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a></li>
