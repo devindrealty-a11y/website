@@ -37,6 +37,7 @@ RENTAL_BAR_PAGES = {
     "newcomer-rental-faqs.html",
     "relocation-rental-agent-vs-diy-vancouver.html",
     "moving-from-ontario.html",
+    "relocating-to-burnaby.html",
 }
 NAV_CHEVRON = (
     '<svg class="nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" '
@@ -82,7 +83,11 @@ def agent_jsonld(extra_same_as=None, knows_about=None):
         "email": "devin@axfordrealestate.ca",
         "address": addr,
         "parentOrganization": {"@type": "RealEstateAgent", "name": "Axford Real Estate", "address": addr},
-        "areaServed": [{"@type": "Place", "name": "Greater Vancouver"}, {"@type": "Place", "name": "Tri-Cities, BC"}],
+        "areaServed": [
+            {"@type": "Place", "name": "Greater Vancouver"},
+            {"@type": "Place", "name": "Tri-Cities, BC"},
+            {"@type": "Place", "name": "Burnaby"},
+        ],
         "sameAs": same,
     }
     if knows_about:
@@ -471,6 +476,7 @@ def foot(root=""):
           <li><a href="{root}buyer-opinion.html">Get an expert opinion</a></li>
           <li><a href="{root}tenants.html">Relocation rental service</a></li>
           <li><a href="{root}relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a></li>
+          <li><a href="{root}relocating-to-burnaby.html">Relocating to Burnaby, BC</a></li>
           <li><a href="{root}rental-before-you-arrive.html">Line up a rental before you arrive</a></li>
           <li><a href="{root}relocation-rental-agent-vs-diy-vancouver.html">Relocation rental agent vs doing it yourself</a></li>
           <li><a href="{root}burquitlam-neighbourhood-guide.html">Burquitlam neighbourhood guide</a></li>
