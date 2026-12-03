@@ -864,6 +864,534 @@
       "median": 2750,
       "average": 3614,
       "count": 1041
+    },
+    {
+      "week": "2026-11-16",
+      "week_end": "2026-11-22",
+      "prepared": "2026-11-16",
+      "feed_updated": "2026-11-16T21:49:48Z",
+      "feed_count": 1059,
+      "counted": 1039,
+      "excluded": 20,
+      "overall": {
+        "count": 1039,
+        "median": 2700,
+        "average": 3601
+      },
+      "by_city": {
+        "Abbotsford": {
+          "count": 5,
+          "median": 1800,
+          "average": 2000
+        },
+        "Anmore": {
+          "count": 1,
+          "median": 6500,
+          "average": 6500
+        },
+        "Bowen Island": {
+          "count": 2,
+          "median": 7475,
+          "average": 7475
+        },
+        "Burnaby": {
+          "count": 146,
+          "median": 2690,
+          "average": 2986
+        },
+        "Coquitlam": {
+          "count": 60,
+          "median": 2250,
+          "average": 2666
+        },
+        "Delta": {
+          "count": 11,
+          "median": 2850,
+          "average": 2704
+        },
+        "Gibsons": {
+          "count": 2,
+          "median": 3500,
+          "average": 3500
+        },
+        "Langdale": {
+          "count": 1,
+          "median": 5900,
+          "average": 5900
+        },
+        "Langley": {
+          "count": 42,
+          "median": 2225,
+          "average": 2406
+        },
+        "Lions Bay": {
+          "count": 2,
+          "median": 9650,
+          "average": 9650
+        },
+        "Maple Ridge": {
+          "count": 32,
+          "median": 1888,
+          "average": 2257
+        },
+        "Mission": {
+          "count": 7,
+          "median": 2050,
+          "average": 2078
+        },
+        "New Westminster": {
+          "count": 20,
+          "median": 2300,
+          "average": 2478
+        },
+        "North Vancouver": {
+          "count": 71,
+          "median": 3150,
+          "average": 3833
+        },
+        "Pitt Meadows": {
+          "count": 3,
+          "median": 2990,
+          "average": 2697
+        },
+        "Port Coquitlam": {
+          "count": 8,
+          "median": 3000,
+          "average": 3074
+        },
+        "Port Moody": {
+          "count": 20,
+          "median": 2575,
+          "average": 3097
+        },
+        "Richmond": {
+          "count": 71,
+          "median": 2878,
+          "average": 3151
+        },
+        "Sechelt": {
+          "count": 1,
+          "median": 3600,
+          "average": 3600
+        },
+        "Squamish": {
+          "count": 5,
+          "median": 2950,
+          "average": 3177
+        },
+        "Surrey": {
+          "count": 136,
+          "median": 2300,
+          "average": 2590
+        },
+        "Tsawwassen": {
+          "count": 6,
+          "median": 2680,
+          "average": 2673
+        },
+        "Vancouver": {
+          "count": 328,
+          "median": 3200,
+          "average": 4121
+        },
+        "West Vancouver": {
+          "count": 46,
+          "median": 7250,
+          "average": 9695
+        },
+        "White Rock": {
+          "count": 13,
+          "median": 2895,
+          "average": 2980
+        }
+      },
+      "by_beds": {
+        "0": {
+          "count": 20,
+          "median": 1900,
+          "average": 1934
+        },
+        "1": {
+          "count": 304,
+          "median": 2150,
+          "average": 2156
+        },
+        "2": {
+          "count": 403,
+          "median": 2700,
+          "average": 3066
+        },
+        "3": {
+          "count": 161,
+          "median": 3500,
+          "average": 4255
+        },
+        "4": {
+          "count": 88,
+          "median": 4295,
+          "average": 6061
+        },
+        "5+": {
+          "count": 63,
+          "median": 6950,
+          "average": 9415
+        }
+      },
+      "median": 2700,
+      "average": 3601,
+      "count": 1039
+    },
+    {
+      "week": "2026-11-23",
+      "week_end": "2026-11-29",
+      "prepared": "2026-11-23",
+      "feed_updated": "2026-11-23T23:39:24Z",
+      "feed_count": 1049,
+      "counted": 1034,
+      "excluded": 15,
+      "overall": {
+        "count": 1034,
+        "median": 2785,
+        "average": 3617
+      },
+      "by_city": {
+        "Abbotsford": {
+          "count": 7,
+          "median": 1975,
+          "average": 2325
+        },
+        "Anmore": {
+          "count": 1,
+          "median": 6500,
+          "average": 6500
+        },
+        "Bowen Island": {
+          "count": 2,
+          "median": 7475,
+          "average": 7475
+        },
+        "Burnaby": {
+          "count": 143,
+          "median": 2600,
+          "average": 2936
+        },
+        "Coquitlam": {
+          "count": 58,
+          "median": 2375,
+          "average": 2833
+        },
+        "Delta": {
+          "count": 11,
+          "median": 2850,
+          "average": 2695
+        },
+        "Gibsons": {
+          "count": 2,
+          "median": 3500,
+          "average": 3500
+        },
+        "Langdale": {
+          "count": 1,
+          "median": 5900,
+          "average": 5900
+        },
+        "Langley": {
+          "count": 46,
+          "median": 2050,
+          "average": 2362
+        },
+        "Lions Bay": {
+          "count": 2,
+          "median": 9650,
+          "average": 9650
+        },
+        "Maple Ridge": {
+          "count": 31,
+          "median": 1900,
+          "average": 2357
+        },
+        "Mission": {
+          "count": 8,
+          "median": 1900,
+          "average": 1899
+        },
+        "New Westminster": {
+          "count": 23,
+          "median": 2350,
+          "average": 2883
+        },
+        "North Vancouver": {
+          "count": 76,
+          "median": 3270,
+          "average": 3801
+        },
+        "Pitt Meadows": {
+          "count": 2,
+          "median": 2395,
+          "average": 2395
+        },
+        "Port Coquitlam": {
+          "count": 7,
+          "median": 3150,
+          "average": 3229
+        },
+        "Port Moody": {
+          "count": 20,
+          "median": 2575,
+          "average": 2987
+        },
+        "Richmond": {
+          "count": 75,
+          "median": 2800,
+          "average": 3121
+        },
+        "Sechelt": {
+          "count": 1,
+          "median": 3600,
+          "average": 3600
+        },
+        "Squamish": {
+          "count": 5,
+          "median": 2950,
+          "average": 3157
+        },
+        "Surrey": {
+          "count": 130,
+          "median": 2250,
+          "average": 2607
+        },
+        "Tsawwassen": {
+          "count": 6,
+          "median": 2680,
+          "average": 2640
+        },
+        "Vancouver": {
+          "count": 322,
+          "median": 3300,
+          "average": 4188
+        },
+        "West Vancouver": {
+          "count": 42,
+          "median": 9000,
+          "average": 10056
+        },
+        "White Rock": {
+          "count": 13,
+          "median": 2800,
+          "average": 2900
+        }
+      },
+      "by_beds": {
+        "0": {
+          "count": 18,
+          "median": 1865,
+          "average": 1939
+        },
+        "1": {
+          "count": 291,
+          "median": 2150,
+          "average": 2164
+        },
+        "2": {
+          "count": 421,
+          "median": 2750,
+          "average": 3055
+        },
+        "3": {
+          "count": 151,
+          "median": 3500,
+          "average": 4287
+        },
+        "4": {
+          "count": 84,
+          "median": 4270,
+          "average": 5802
+        },
+        "5+": {
+          "count": 69,
+          "median": 8000,
+          "average": 9483
+        }
+      },
+      "median": 2785,
+      "average": 3617,
+      "count": 1034
+    },
+    {
+      "week": "2026-11-30",
+      "week_end": "2026-12-06",
+      "prepared": "2026-11-30",
+      "feed_updated": "2026-12-01T01:32:10Z",
+      "feed_count": 1033,
+      "counted": 1020,
+      "excluded": 13,
+      "overall": {
+        "count": 1020,
+        "median": 2800,
+        "average": 3669
+      },
+      "by_city": {
+        "Abbotsford": {
+          "count": 10,
+          "median": 2150,
+          "average": 2403
+        },
+        "Anmore": {
+          "count": 1,
+          "median": 6500,
+          "average": 6500
+        },
+        "Bowen Island": {
+          "count": 2,
+          "median": 7475,
+          "average": 7475
+        },
+        "Burnaby": {
+          "count": 137,
+          "median": 2600,
+          "average": 2977
+        },
+        "Coquitlam": {
+          "count": 62,
+          "median": 2525,
+          "average": 2882
+        },
+        "Delta": {
+          "count": 10,
+          "median": 2900,
+          "average": 2830
+        },
+        "Gibsons": {
+          "count": 1,
+          "median": 5000,
+          "average": 5000
+        },
+        "Langdale": {
+          "count": 1,
+          "median": 5900,
+          "average": 5900
+        },
+        "Langley": {
+          "count": 48,
+          "median": 1988,
+          "average": 2332
+        },
+        "Lions Bay": {
+          "count": 2,
+          "median": 9650,
+          "average": 9650
+        },
+        "Maple Ridge": {
+          "count": 34,
+          "median": 1973,
+          "average": 2422
+        },
+        "Mission": {
+          "count": 8,
+          "median": 1650,
+          "average": 1805
+        },
+        "New Westminster": {
+          "count": 17,
+          "median": 2850,
+          "average": 3556
+        },
+        "North Vancouver": {
+          "count": 75,
+          "median": 3195,
+          "average": 3731
+        },
+        "Pitt Meadows": {
+          "count": 2,
+          "median": 2245,
+          "average": 2245
+        },
+        "Port Coquitlam": {
+          "count": 9,
+          "median": 3150,
+          "average": 3172
+        },
+        "Port Moody": {
+          "count": 20,
+          "median": 2398,
+          "average": 2821
+        },
+        "Richmond": {
+          "count": 67,
+          "median": 2700,
+          "average": 3018
+        },
+        "Sechelt": {
+          "count": 1,
+          "median": 3600,
+          "average": 3600
+        },
+        "Squamish": {
+          "count": 4,
+          "median": 2650,
+          "average": 2821
+        },
+        "Surrey": {
+          "count": 128,
+          "median": 2300,
+          "average": 2691
+        },
+        "Tsawwassen": {
+          "count": 6,
+          "median": 2630,
+          "average": 2440
+        },
+        "Vancouver": {
+          "count": 316,
+          "median": 3300,
+          "average": 4263
+        },
+        "West Vancouver": {
+          "count": 46,
+          "median": 8400,
+          "average": 9847
+        },
+        "White Rock": {
+          "count": 13,
+          "median": 2795,
+          "average": 2846
+        }
+      },
+      "by_beds": {
+        "0": {
+          "count": 15,
+          "median": 2245,
+          "average": 2132
+        },
+        "1": {
+          "count": 284,
+          "median": 2113,
+          "average": 2165
+        },
+        "2": {
+          "count": 423,
+          "median": 2795,
+          "average": 3116
+        },
+        "3": {
+          "count": 153,
+          "median": 3500,
+          "average": 4192
+        },
+        "4": {
+          "count": 77,
+          "median": 4300,
+          "average": 6114
+        },
+        "5+": {
+          "count": 68,
+          "median": 8500,
+          "average": 9785
+        }
+      },
+      "median": 2800,
+      "average": 3669,
+      "count": 1020
     }
   ]
 }

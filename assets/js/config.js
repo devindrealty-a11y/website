@@ -15,8 +15,11 @@
  */
 window.SITE_CONFIG = {
   forms: {
+    // Assistant copy. Not a form endpoint. Handlers add this as `_cc` only when
+    // the post URL is exactly https://formsubmit.co/ajax/devin@axfordrealestate.ca.
+    formCc: "devinassistant+webleads@mail.grokbot.com",
     buyerListings: "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // buyers.html "Send me listings"
-    tenantIntake:  "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // tenants.html relocation intake
+    tenantIntake:  "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // tenants.html, rental-before-you-arrive.html, moving-from-ontario.html
     listingInquiry: "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // listings.html detail inquiry (not test-submitted)
     rentalInquiry: "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // rentals.html detail inquiry (not test-submitted)
     homeEvaluation: "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // home-evaluation.html (not test-submitted)
@@ -32,6 +35,10 @@ window.SITE_CONFIG = {
     marketReport: "https://formsubmit.co/ajax/devin@axfordrealestate.ca", // market-report PDF gate (not test-submitted)
     // Mortgage rates page. Subject is "Mortgage intro request". Not test-submitted.
     // Devin introduces the client to a licensed mortgage professional. He does not underwrite.
-    mortgageIntro: "https://formsubmit.co/ajax/devin@axfordrealestate.ca"
+    mortgageIntro: "https://formsubmit.co/ajax/devin@axfordrealestate.ca",
+    // First-time buyer guide. Subject is set in assets/js/first-time-buyers.js.
+    firstTimeGuide: "https://formsubmit.co/ajax/devin@axfordrealestate.ca",
+    // Selling page. Subject is "Home maintenance guide request". Not test-submitted.
+    maintenanceGuide: "https://formsubmit.co/ajax/devin@axfordrealestate.ca"
   }
 };

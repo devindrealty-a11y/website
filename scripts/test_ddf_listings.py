@@ -301,9 +301,126 @@ def test_photo_urls_keeps_up_to_fifty():
 
 def test_builds_realtor_url_when_feed_omits_it():
     item = odata(ListingURL=None, ListingKey="12345678")
-    assert item["realtorUrl"] == "https://www.realtor.ca/real-estate/12345678"
+    assert item["realtorUrl"] == "https://www.realtor.ca/real-estate/12345678/100-sample-crescent-coquitlam"
     kept = odata()
-    assert kept["realtorUrl"].startswith("https://www.realtor.ca/")
+    assert kept["realtorUrl"] == "https://www.realtor.ca/real-estate/1/example"
+    assert "utm_source" not in kept["realtorUrl"]
+
+
+def test_realtor_slug_uses_property_id_not_mls_number():
+    assert ddf.address_slug("1307-595 AUSTIN AVE", "Coquitlam") == "1307-595-austin-ave-coquitlam"
+    assert ddf.address_slug("6531 NO. 2 Road", "Richmond") == "6531-no-2-road-richmond"
+    assert ddf.address_slug("2652 O'HARA Lane", "Surrey") == "2652-ohara-lane-surrey"
+    assert ddf.address_slug("74 East 37TH Avenue", "Vancouver") == "74-e-37th-avenue-vancouver"
+    assert ddf.address_slug("107-809 West 16TH Street", "North Vancouver") == "107-809-w-16th-street-north-vancouver"
+    assert ddf.address_slug("3303-488 Southwest MARINE Drive", "Vancouver") == "3303-488-sw-marine-drive-vancouver"
+    assert ddf.address_slug("9304 STELLER'S Way", "Whistler") == "9304-stellers-way-whistler"
+    item = odata(
+        ListingURL=None, ListingKey="30453805", ListingId="R3179251",
+        UnitNumber="1307", StreetNumber="595", StreetName="AUSTIN", StreetSuffix="AVE", City="Coquitlam",
+    )
+    assert item["address"] == "1307-595 AUSTIN AVE"
+    assert item["realtorUrl"] == "https://www.realtor.ca/real-estate/30453805/1307-595-austin-ave-coquitlam"
+    assert "R3179251" not in item["realtorUrl"]
+    exact = odata(
+        MoreInformationLink="https://www.realtor.ca/real-estate/100/from-the-feed?utm_source=ddf",
+        ListingURL="https://www.realtor.ca/real-estate/1/example",
+    )
+    assert exact["realtorUrl"] == "https://www.realtor.ca/real-estate/100/from-the-feed"
+    bare = odata(ListingURL="https://www.realtor.ca/real-estate/12345678")
+    assert bare["realtorUrl"] == "https://www.realtor.ca/real-estate/12345678/100-sample-crescent-coquitlam"
+    hidden = odata(ListingURL=None, InternetAddressDisplayYN=False)
+    assert hidden["address"] is None
+    assert hidden["realtorUrl"] == "https://www.realtor.ca/real-estate/100/coquitlam"
+    search = odata(ListingURL=None, ListingKey="not-numeric")
+    assert search["realtorUrl"].startswith("https://www.realtor.ca/map#")
+    assert "Keywords=R100" in search["realtorUrl"]
+    legacy = ddf.realtor_link(
+        "https://www.realtor.ca/PropertyDetails.aspx?PropertyId=30453805",
+        "999", "1307-595 AUSTIN AVE", "Coquitlam", "R3179251",
+    )
+    assert legacy == "https://www.realtor.ca/real-estate/30453805/1307-595-austin-ave-coquitlam"
+
+
+def test_link_checker_repairs_urls_and_drops_only_real_404s():
+    import check_realtor_links as links
+    assert links.classify(403, "Sorry, you have been blocked / Désolé, vous avez été bloqué") == "blocked"
+    assert links.classify(404, "Oh No! The page you are looking for does not exist.") == "dead"
+    assert links.classify(200, "<title>1307 595 AUSTIN AVE</title>") == "ok"
+    assert links.classify(0, "") == "error"
+    assert links.canonical_url(
+        '{"url": "https://www.realtor.ca/real-estate/30453805/1307-595-austin-ave-coquitlam"}',
+        "30453805",
+    ) == "https://www.realtor.ca/real-estate/30453805/1307-595-austin-ave-coquitlam"
+    assert links.canonical_url(
+        '{"url": "https://www.realtor.ca/real-estate/999/other"}',
+        "30453805",
+    ) == ""
+
+    def fake_fetch(url):
+        if url.endswith("/1307-595-austin-ave-coquitlam"):
+            return 404, "Oh No! The page you are looking for does not exist."
+        if "/10/" in url:
+            return 200, '{"url": "https://www.realtor.ca/real-estate/10/10-main-street-surrey"}'
+        return 403, "Sorry, you have been blocked"
+
+    original = links.fetch
+    links.fetch = fake_fetch
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "rentals.json")
+            austin_id = "30453805"
+            shard_dir = os.path.join(tmp, "rent")
+            os.makedirs(shard_dir)
+            shard_no = int(austin_id) % ddf.SHARD_COUNT
+            with open(os.path.join(shard_dir, f"{shard_no}.json"), "w", encoding="utf-8") as fh:
+                json.dump({austin_id: {"remarks": "Austin"}, "10": {"remarks": "Main"}}, fh)
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump({
+                    "count": 2,
+                    "listings": [
+                        {
+                            "id": austin_id, "mls": "R3179251",
+                            "address": "1307-595 AUSTIN AVE", "city": "Coquitlam",
+                            "realtorUrl": "https://www.realtor.ca/real-estate/30453805",
+                        },
+                        {
+                            "id": "10", "mls": "R10",
+                            "address": "10 Main Street", "city": "Surrey",
+                            "realtorUrl": "https://www.realtor.ca/real-estate/10",
+                        },
+                    ],
+                }, fh)
+            summary = links.process(path, http=True, limit=None)
+            assert summary["repaired"] == 2
+            assert summary["removed"] == 1
+            assert summary["dead"] == 1
+            assert summary["ok"] == 1
+            saved = json.loads(open(path, encoding="utf-8").read())
+            assert saved["count"] == 1
+            assert saved["listings"][0]["id"] == "10"
+            assert saved["listings"][0]["realtorUrl"] == "https://www.realtor.ca/real-estate/10/10-main-street-surrey"
+            shard = json.loads(open(os.path.join(shard_dir, f"{shard_no}.json"), encoding="utf-8").read())
+            assert austin_id not in shard
+            assert shard["10"]["remarks"] == "Main"
+
+            blocked_path = os.path.join(tmp, "data.json")
+            with open(blocked_path, "w", encoding="utf-8") as fh:
+                json.dump({
+                    "count": 1,
+                    "listings": [{
+                        "id": "55", "mls": "R55", "address": "55 Block Road", "city": "Burnaby",
+                        "realtorUrl": "https://www.realtor.ca/real-estate/55",
+                    }],
+                }, fh)
+            links.fetch = lambda url: (403, "<title>Sorry, you have been blocked</title>")
+            blocked = links.process(blocked_path, http=True, limit=None)
+            assert blocked["removed"] == 0
+            assert blocked["blocked"] == 1
+            kept = json.loads(open(blocked_path, encoding="utf-8").read())
+            assert kept["listings"][0]["realtorUrl"] == "https://www.realtor.ca/real-estate/55/55-block-road-burnaby"
+    finally:
+        links.fetch = original
 
 
 def test_property_select_uses_live_schema():
@@ -463,6 +580,204 @@ def test_rental_probe_reads_metadata_and_compact_rows():
     assert probe.amount_bucket(2400000) == "100000_plus"
     assert "for_rent_or_lease" in probe.remark_flags("Bright condo for rent.")
     assert probe.remark_flags(2400) == ("empty",)
+
+
+def test_manual_listing_survives_a_feed_rewrite_and_can_expire():
+    import manual_listings as manual
+    today = "2026-11-25"
+    rows = [
+        {
+            "id": "30357378",
+            "intent": "sale",
+            "mls": "10402551",
+            "price": 499000,
+            "address": "#204-3589 Skaha Lake Road",
+            "city": "Penticton",
+            "brokerage": "Summerland Realty Ltd.",
+            "realtorUrl": "https://www.realtor.ca/real-estate/30357378/3589-skaha-lake-road-unit-204-penticton-main-south",
+            "remarks": "Listing courtesy of Summerland Realty Ltd.",
+            "photos": ["/assets/img/manual-listings/skaha-lake-penticton.jpg"],
+            "photoCaption": "Skaha Lake and Penticton. Area photo, not this unit.",
+            "photoCredit": "Photo: Kiwibirdman / Wikimedia Commons",
+            "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skaha_Lake_and_Penticton_-_panoramio.jpg",
+            "photoLicense": "CC BY 3.0",
+            "photoLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        },
+        {
+            "id": "999",
+            "intent": "sale",
+            "mls": "999",
+            "address": "1 Old Road",
+            "city": "Penticton",
+            "brokerage": "Example Brokerage",
+            "expires": "2026-11-24",
+            "realtorUrl": "https://www.realtor.ca/real-estate/999/1-old-road-penticton",
+        },
+        {
+            "id": "1000",
+            "intent": "rent",
+            "active": False,
+            "mls": "1000",
+            "address": "2 Old Road",
+            "city": "Penticton",
+            "price": 2000,
+        },
+    ]
+    assert manual.page_relpath(
+        "30357378", "#204-3589 Skaha Lake Road", "Penticton", None
+    ) == "listings/30357378-204-3589-skaha-lake-road-penticton.html"
+    assert manual.is_active(rows[0], today)
+    assert not manual.is_active(rows[1], today)
+    assert not manual.is_active(rows[2], today)
+    item = manual.to_item(rows[0])
+    assert item["realtorUrl"] == rows[0]["realtorUrl"]
+    assert ddf.listing_realtor_url(item) == rows[0]["realtorUrl"]
+    assert "10402551" not in item["realtorUrl"]
+    merged = manual.merge_into(
+        [{"id": "2", "city": "Surrey", "price": 10, "remarks": "Feed row."}],
+        "sale",
+        rows,
+        today,
+    )
+    assert [row["id"] for row in merged] == ["2", "30357378"]
+    assert merged[1]["manual"] is True
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "data.json")
+        ddf.write_feed(path, "ddf-web-api", "9", merged)
+        saved = json.loads(open(path, encoding="utf-8").read())
+        card = next(row for row in saved["listings"] if row["id"] == "30357378")
+        assert card["brokerage"] == "Summerland Realty Ltd."
+        assert card["photo"] == "/assets/img/manual-listings/skaha-lake-penticton.jpg"
+        assert card["photoCaption"].startswith("Skaha Lake and Penticton")
+        assert "remarks" not in card
+        shard_no = int(card["id"]) % ddf.SHARD_COUNT
+        shard = json.loads(open(os.path.join(tmp, "sale", f"{shard_no}.json"), encoding="utf-8").read())
+        assert "Listing courtesy of Summerland Realty Ltd." in shard["30357378"]["remarks"]
+        ddf.write_feed(path, "ddf-web-api", "9", [{"id": "2", "city": "Surrey", "price": 10}])
+        wiped = json.loads(open(path, encoding="utf-8").read())
+        assert [row["id"] for row in wiped["listings"]] == ["2"]
+        manual.patch_feed_file(path, "sale", rows, today)
+        patched = json.loads(open(path, encoding="utf-8").read())
+        assert [row["id"] for row in patched["listings"]] == ["2", "30357378"]
+        assert manual.patch_feed_file(path, "sale", rows, today) == 1
+        again = json.loads(open(path, encoding="utf-8").read())
+        assert again == patched
+        manual.patch_feed_file(path, "sale", [], today)
+        dropped = json.loads(open(path, encoding="utf-8").read())
+        assert [row["id"] for row in dropped["listings"]] == ["2"]
+        shard_path = os.path.join(tmp, "sale", f"{shard_no}.json")
+        if os.path.isfile(shard_path):
+            dropped_shard = json.loads(open(shard_path, encoding="utf-8").read())
+            assert "30357378" not in dropped_shard
+        manual.patch_feed_file(path, "sale", rows, today)
+        pages = manual.write_pages(rows, tmp)
+        assert pages == ["listings/30357378-204-3589-skaha-lake-road-penticton.html"]
+        html = open(os.path.join(tmp, pages[0]), encoding="utf-8").read()
+        assert "Listing courtesy of Summerland Realty Ltd." in html
+        assert "Axford Real Estate" in html
+        assert "believed to be accurate but is not guaranteed and should be verified" in html
+        assert "Listing data via REALTOR.ca" in html
+        assert "View on REALTOR.ca" not in html
+        assert "Powered by REALTOR.ca" in html
+        assert "Ask Devin about this home" in html
+        assert "Book a showing" in html
+        assert "intent=buying" in html
+        assert "mls=10402551" in html
+        assert "listing=" in html
+        assert rows[0]["realtorUrl"] in html
+        assert "Area photo, not this unit." in html
+        assert "CC BY 3.0" in html
+        assert "Kiwibirdman" in html
+        assert "Call or text 604-809-1032" in html
+        assert 'href="../contact.html"' in html
+        low = html.lower()
+        assert "best realtor" not in low
+        assert "top agent" not in low
+        rows[0]["active"] = False
+        manual.write_pages(rows, tmp)
+        assert not os.path.exists(os.path.join(tmp, pages[0]))
+        manual.patch_feed_file(path, "sale", rows, today)
+        gone = json.loads(open(path, encoding="utf-8").read())
+        assert [row["id"] for row in gone["listings"]] == ["2"]
+
+
+def test_link_checker_keeps_manual_listings_on_a_404():
+    import check_realtor_links as links
+    import manual_listings as manual
+    listing_id = "30357378"
+    url = "https://www.realtor.ca/real-estate/30357378/3589-skaha-lake-road-unit-204-penticton-main-south"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "data.json")
+        manual_path = os.path.join(tmp, "manual-listings.json")
+        with open(manual_path, "w", encoding="utf-8") as fh:
+            json.dump({"listings": [{
+                "id": listing_id,
+                "address": "#204-3589 Skaha Lake Road",
+                "city": "Penticton",
+                "mls": "10402551",
+                "realtorUrl": url,
+                "manual": True,
+            }]}, fh)
+        shard_dir = os.path.join(tmp, "sale")
+        os.makedirs(shard_dir)
+        shard_no = int(listing_id) % ddf.SHARD_COUNT
+        with open(os.path.join(shard_dir, f"{shard_no}.json"), "w", encoding="utf-8") as fh:
+            json.dump({listing_id: {"remarks": "Keep me."}, "10": {"remarks": "Main"}}, fh)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({
+                "count": 2,
+                "listings": [
+                    {
+                        "id": listing_id, "mls": "10402551", "manual": True,
+                        "address": "#204-3589 Skaha Lake Road", "city": "Penticton",
+                        "realtorUrl": url,
+                    },
+                    {
+                        "id": "10", "mls": "R10",
+                        "address": "10 Main Street", "city": "Surrey",
+                        "realtorUrl": "https://www.realtor.ca/real-estate/10",
+                    },
+                ],
+            }, fh)
+        previous = os.environ.get("MANUAL_LISTINGS_PATH")
+        os.environ["MANUAL_LISTINGS_PATH"] = manual_path
+        original = links.fetch
+        links.fetch = lambda _url: (404, "Oh No! The page you are looking for does not exist.")
+        try:
+            summary = links.process(path, http=True, limit=None)
+            saved = json.loads(open(path, encoding="utf-8").read())
+            assert summary["removed"] == 1
+            assert [row["id"] for row in saved["listings"]] == [listing_id]
+            assert saved["listings"][0]["realtorUrl"] == url
+            shard = json.loads(open(os.path.join(shard_dir, f"{shard_no}.json"), encoding="utf-8").read())
+            assert shard[listing_id]["remarks"] == "Keep me."
+            assert "10" not in shard
+        finally:
+            links.fetch = original
+            if previous is None:
+                os.environ.pop("MANUAL_LISTINGS_PATH", None)
+            else:
+                os.environ["MANUAL_LISTINGS_PATH"] = previous
+        assert isinstance(manual.load_rows(), list)
+
+
+def test_penticton_listing_is_not_published():
+    import manual_listings as manual
+    rows = manual.load_rows()
+    assert rows == []
+    live = json.loads(open(os.path.join(ROOT, "listings", "data.json"), encoding="utf-8").read())
+    assert live["count"] == len(live["listings"])
+    assert all(row.get("id") != "30357378" for row in live["listings"])
+    assert all("Penticton" not in str(row.get("city") or "") for row in live["listings"])
+    shard_no = 30357378 % ddf.SHARD_COUNT
+    shard = json.loads(open(os.path.join(ROOT, "listings", "sale", f"{shard_no}.json"), encoding="utf-8").read())
+    assert "30357378" not in shard
+    page = os.path.join(ROOT, "listings", "30357378-204-3589-skaha-lake-road-penticton.html")
+    assert not os.path.exists(page)
+    photo = os.path.join(ROOT, "assets", "img", "manual-listings", "skaha-lake-penticton.jpg")
+    assert not os.path.exists(photo)
+    sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    assert "30357378" not in sitemap
 
 
 if __name__ == "__main__":

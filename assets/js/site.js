@@ -18,6 +18,32 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // Dropdowns: click and keyboard everywhere, hover on desktop via CSS.
+  function closeDrops(except) {
+    document.querySelectorAll('.nav-drop.is-open').forEach(function (drop) {
+      if (except && drop === except) return;
+      drop.classList.remove('is-open');
+      var btn = drop.querySelector('.nav-drop-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.querySelectorAll('.nav-drop').forEach(function (drop) {
+    var btn = drop.querySelector('.nav-drop-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      closeDrops();
+      if (!open) {
+        drop.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-drop')) closeDrops();
+  });
+
   // Mobile nav
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
@@ -25,6 +51,7 @@
     var main = document.getElementById('main');
     var footer = document.querySelector('.site-footer');
     var setOpen = function (open, returnFocus) {
+      if (!open) closeDrops();
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
@@ -48,7 +75,15 @@
       a.addEventListener('click', function () { setOpen(false, false); });
     });
     document.addEventListener('keydown', function (e) {
-      if ((e.key === 'Escape' || e.key === 'Esc') && nav.classList.contains('open')) setOpen(false, true);
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      var openDrop = nav.querySelector('.nav-drop.is-open');
+      if (openDrop) {
+        closeDrops();
+        var back = openDrop.querySelector('.nav-drop-btn');
+        if (back) back.focus();
+        return;
+      }
+      if (nav.classList.contains('open')) setOpen(false, true);
     });
     window.addEventListener('resize', function () {
       if (nav.classList.contains('open') && window.getComputedStyle(toggle).display === 'none') setOpen(false, false);
@@ -110,12 +145,20 @@
   }
   window.ddCountGoat = countGoat;
 
-  // Google Ads conversion hook. Paste the Conversion ID and label from
-  // Google Ads (Goals > Conversions), for example 'AW-1234567890/AbCdEfGhIjK'.
-  // Leave this empty to keep the hook inert: no gtag script is loaded and
-  // visitor pages stay unchanged.
-  var GOOGLE_ADS_CONVERSION_ID = '';
-  var gtagRequested = false;
+  // Google Ads conversion. The site-wide tag in each page <head> loads gtag.js.
+  // Paste the Conversion ID and label from Google Ads (Goals > Conversions),
+  // for example 'AW-1234567890/AbCdEfGhIjK'. Leave this empty to skip the event.
+  var GOOGLE_ADS_CONVERSION_ID = 'AW-18574169872/2psoCPiSjLgdEJCu7ZhF';
+  // Lead forms that should record a conversion after FormSubmit accepts them.
+  // tenantIntake: tenants.html and rental-before-you-arrive.html.
+  // buyerListings: buyers.html. homeEvaluation: home-evaluation.html.
+  // qualifiedLead: contact.html and the same form on the home page.
+  var LEAD_CONVERSION_FORMS = {
+    tenantIntake: true,
+    buyerListings: true,
+    homeEvaluation: true,
+    qualifiedLead: true
+  };
   function adsConversionId() {
     return (GOOGLE_ADS_CONVERSION_ID || '').trim();
   }
@@ -126,20 +169,18 @@
   function fireGoogleAdsConversion() {
     var sendTo = adsConversionId();
     if (!sendTo) return;
-    var account = adsAccountId(sendTo);
-    if (!account) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    if (!gtagRequested) {
-      gtagRequested = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(account);
-      document.head.appendChild(s);
-      window.gtag('js', new Date());
-      window.gtag('config', account);
-    }
-    window.gtag('event', 'conversion', { send_to: sendTo });
+    if (!adsAccountId(sendTo)) return;
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'conversion', {
+      send_to: sendTo,
+      value: 1.0,
+      currency: 'CAD'
+    });
+  }
+  window.ddFireGoogleAdsConversion = fireGoogleAdsConversion;
+  function fireLeadConversion(formKey) {
+    if (!LEAD_CONVERSION_FORMS[formKey]) return;
+    fireGoogleAdsConversion();
   }
   function formGoatEvent(form) {
     var eventName = (form.getAttribute('data-goat-event') || '').trim();
@@ -175,6 +216,10 @@
 
   // Forms: AJAX submit to the endpoint in config.js (FormSubmit), with on-page success message
   var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.forms) || {};
+  var FORMSUBMIT_DEVIN = "https://formsubmit.co/ajax/devin@axfordrealestate.ca";
+  function addFormCc(endpoint, data) {
+    if (cfg.formCc && endpoint === FORMSUBMIT_DEVIN) data._cc = cfg.formCc;
+  }
   document.querySelectorAll('form[data-form-key]').forEach(function (form) {
     if (form.hasAttribute('data-lead-form')) return;
     var endpoint = (cfg[form.getAttribute('data-form-key')] || '').trim();
@@ -206,6 +251,7 @@
       var data = {};
       fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
       if (data.email) data._replyto = data.email;
+      addFormCc(endpoint, data);
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
       // Count the submit only after FormSubmit accepts it, then post. A missing
       // or blocked counter must not stop the request; countGoat queues if needed.
@@ -217,7 +263,7 @@
           var ok = res.ok && String(res.j.success) !== 'false';
           if (ok) {
             countGoat(eventName);
-            if (formKey === 'tenantIntake') fireGoogleAdsConversion();
+            fireLeadConversion(formKey);
             form.reset();
             if (!revealThanks()) show('success', '<strong>Thanks — your request has been sent!</strong> Devin will be in touch soon. If it\'s urgent, call <a href="tel:+16048091032">604-809-1032</a>.');
           } else {
@@ -261,9 +307,13 @@
     document.querySelectorAll('[data-sticky-hide]').forEach(function (el) { stickyObserver.observe(el); });
   }
 
-  // Qualifying lead form. Events are fixed names only: lead-form-start, lead-form-step-N
-  // when that step is first shown, and lead-form-sent only after FormSubmit accepts it.
-  // Nothing typed into the form is sent to GoatCounter.
+  // Multi-step lead forms (data-lead-form). Events are fixed names only:
+  // lead-form-start, lead-form-step-N when that step is first shown, and
+  // lead-form-sent only after FormSubmit accepts it. Nothing typed into the
+  // form is sent to GoatCounter. The home/contact qualifier (qualifiedLead)
+  // keeps a tailored payload. Other keys, including tenantIntake on
+  // moving-from-ontario.html, send the form fields after a successful submit
+  // and still fire the Google Ads conversion when listed in LEAD_CONVERSION_FORMS.
   document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
     var endpoint = (cfg[form.getAttribute('data-form-key')] || '').trim();
     var steps = Array.prototype.slice.call(form.querySelectorAll('[data-lead-step]'));
@@ -281,6 +331,8 @@
     var budgetQInput = form.querySelector('input[name="budget_question"]');
     var pageInput = form.querySelector('input[name="page"]');
     var legend4 = form.querySelector('[data-lead-budget-legend]');
+    var formKey = form.getAttribute('data-form-key') || '';
+    var isQualified = formKey === 'qualifiedLead';
     var current = 1;
     var started = false;
     var seen = {};
@@ -292,13 +344,29 @@
     }
 
     var intentParam = '';
-    try {
-      intentParam = (new URLSearchParams(window.location.search).get('intent') || '').toLowerCase();
-    } catch (err) {}
-    var intentMap = { buying: 'Buying', selling: 'Selling', renting: 'Renting' };
-    if (intentMap[intentParam]) {
-      var preset = form.querySelector('input[name="intent"][value="' + intentMap[intentParam] + '"]');
-      if (preset) preset.checked = true;
+    if (isQualified) {
+      var queryParams = null;
+      try { queryParams = new URLSearchParams(window.location.search); } catch (err) {}
+      intentParam = queryParams ? (queryParams.get('intent') || '').toLowerCase() : '';
+      var intentMap = { buying: 'Buying', selling: 'Selling', renting: 'Renting' };
+      if (intentMap[intentParam]) {
+        var preset = form.querySelector('input[name="intent"][value="' + intentMap[intentParam] + '"]');
+        if (preset) preset.checked = true;
+      }
+      var listingNote = '';
+      if (queryParams) {
+        var presetMessage = (queryParams.get('message') || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
+        var listingName = (queryParams.get('listing') || '').replace(/[\u0000-\u001F]/g, ' ').replace(/\s+/g, ' ').trim();
+        var listingMls = (queryParams.get('mls') || '').replace(/[\u0000-\u001F]/g, '').trim();
+        if (presetMessage) listingNote = presetMessage;
+        else if (listingName || listingMls) {
+          listingNote = 'I would like to ask about ' + (listingName || 'this home');
+          if (listingMls) listingNote += ' (MLS® ' + listingMls.slice(0, 40) + ')';
+          listingNote += '.';
+        }
+      }
+      var messageField = form.querySelector('[name="message"]');
+      if (messageField && listingNote && !messageField.value) messageField.value = listingNote.slice(0, 500);
     }
 
     function track(name) {
@@ -338,6 +406,7 @@
     }
 
     function syncSubject() {
+      if (!isQualified) return '';
       var i = selected('intent');
       var a = selected('area');
       var t = selected('timeline');
@@ -347,6 +416,22 @@
       if (budgetInput) budgetInput.value = selected(groupName);
       if (budgetQInput) budgetQInput.value = i ? budgetQuestion(i) : '';
       return subject;
+    }
+
+    // Include values from hidden steps. Disabled inputs are omitted from FormData,
+    // so this walks every field, including radios on earlier steps.
+    function collectFields() {
+      var data = {};
+      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+        if (!el.name || el.type === 'button' || el.type === 'submit') return;
+        if (el.type === 'radio' || el.type === 'checkbox') {
+          if (!el.checked) return;
+        }
+        var v = el.value;
+        data[el.name] = data[el.name] ? data[el.name] + ', ' + v : v;
+      });
+      if (data.email) data._replyto = String(data.email).trim();
+      return data;
     }
 
     function showStatus(cls, html) {
@@ -467,27 +552,33 @@
         showStatus('error', 'This form is not connected right now, so nothing was sent. ' + fallback);
         return;
       }
-      syncSubject();
-      var email = fieldValue('email').trim();
-      var data = {
-        _subject: subjectInput ? subjectInput.value : 'New qualified lead',
-        _template: 'table',
-        _honey: '',
-        _replyto: email,
-        form: 'Qualified lead',
-        Intent: selected('intent'),
-        Area: selected('area'),
-        Timeline: selected('timeline'),
-        Budget: budgetInput ? budgetInput.value : '',
-        'Budget question': budgetQInput ? budgetQInput.value : '',
-        'Moving from': selected('moving_from'),
-        name: fieldValue('name').trim(),
-        email: email,
-        phone: fieldValue('phone').trim(),
-        message: fieldValue('message').trim(),
-        consent: 'yes',
-        Page: pageInput ? pageInput.value : ''
-      };
+      var data;
+      if (isQualified) {
+        syncSubject();
+        var email = fieldValue('email').trim();
+        data = {
+          _subject: subjectInput ? subjectInput.value : 'New qualified lead',
+          _template: 'table',
+          _honey: '',
+          _replyto: email,
+          form: 'Qualified lead',
+          Intent: selected('intent'),
+          Area: selected('area'),
+          Timeline: selected('timeline'),
+          Budget: budgetInput ? budgetInput.value : '',
+          'Budget question': budgetQInput ? budgetQInput.value : '',
+          'Moving from': selected('moving_from'),
+          name: fieldValue('name').trim(),
+          email: email,
+          phone: fieldValue('phone').trim(),
+          message: fieldValue('message').trim(),
+          consent: 'yes',
+          Page: pageInput ? pageInput.value : ''
+        };
+      } else {
+        data = collectFields();
+      }
+      addFormCc(endpoint, data);
       sending = true;
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -503,6 +594,7 @@
           var ok = res.ok && String(res.j.success) !== 'false';
           if (ok) {
             track('lead-form-sent');
+            fireLeadConversion(formKey);
             showThanks();
           } else {
             sending = false;

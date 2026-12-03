@@ -7,7 +7,9 @@
   var mode = (tag && tag.getAttribute("data-mode")) || "sale";
   var feedPath = (tag && tag.getAttribute("data-feed")) || "listings/data.json";
   var samplePath = (tag && tag.getAttribute("data-sample")) || "_fixtures/listings-sample.json";
-  var state = { listings: [], byId: {}, cities: {}, sample: false, destinationId: null, shown: PAGE_WIDE, photo: 0, current: null, lightbox: false };
+  var PHONE_TEL = "tel:+16048091032";
+  var PHONE_TEXT = "604-809-1032";
+  var state = { listings: [], byId: {}, cities: {}, sample: false, destinationId: null, shown: PAGE_WIDE, photo: 0, current: null, lightbox: false, scrollInquiry: false };
   var shardCache = {};
   var shardWait = {};
   var baseTitle = document.title;
@@ -225,17 +227,18 @@
     var broker = document.createElement("p");
     broker.className = "ls-broker";
     broker.textContent = brokerageLine(item);
-    var foot = document.createElement("div");
-    foot.className = "ls-card-foot";
-    var link = realtorLink(item, true);
-    link.classList.add("ls-realtor");
-    foot.appendChild(link);
-    foot.appendChild(badge(item));
     body.appendChild(price);
     body.appendChild(h);
     body.appendChild(meta);
+    if (item.photoCaption) {
+      var note = document.createElement("p");
+      note.className = "ls-photo-note";
+      note.textContent = item.photoCaption;
+      body.appendChild(note);
+    }
     body.appendChild(broker);
-    body.appendChild(foot);
+    body.appendChild(cardActions(item));
+    body.appendChild(sourceLine(item));
     article.appendChild(media);
     article.appendChild(body);
     return article;
@@ -251,7 +254,7 @@
     }
     var img = document.createElement("img");
     img.src = photos[index] || photos[0];
-    img.alt = "Photo of " + titleFor(item);
+    img.alt = item.photoCaption || ("Photo of " + titleFor(item));
     if (lazy) img.loading = "lazy";
     else if (index === 0) img.setAttribute("fetchpriority", "high");
     img.decoding = "async";
@@ -273,7 +276,9 @@
   function httpsPhotos(item) {
     var list = item.photos;
     if (!list || !list.length) list = item.photo ? [item.photo] : [];
-    return list.filter(function (url) { return typeof url === "string" && url.indexOf("https://") === 0; });
+    return list.filter(function (url) {
+      return typeof url === "string" && (url.indexOf("https://") === 0 || url.charAt(0) === "/");
+    });
   }
 
   function photoTotal(item) {
@@ -284,6 +289,43 @@
 
   function safeHttp(url) {
     return typeof url === "string" && url.indexOf("https://") === 0 ? url : "";
+  }
+
+  // REALTOR.ca detail routes are /real-estate/<property id>/<address-slug>.
+  // The id alone is the "page does not exist" 404. Direction words match
+  // scripts/fetch_ddf_listings.py address_slug.
+  var DIRECTION_SLUGS = {
+    east: "e", west: "w", north: "n", south: "s",
+    northeast: "ne", northwest: "nw", southeast: "se", southwest: "sw"
+  };
+
+  function slugTokens(value, abbreviate) {
+    var text = String(value || "").replace(/['’‘]/g, "").toLowerCase();
+    var parts = text.split(/[^a-z0-9]+/);
+    var tokens = [];
+    parts.forEach(function (token) {
+      if (!token) return;
+      tokens.push(abbreviate && DIRECTION_SLUGS[token] ? DIRECTION_SLUGS[token] : token);
+    });
+    return tokens;
+  }
+
+  function addressSlug(address, city) {
+    return slugTokens(address, true).concat(slugTokens(city, false)).join("-");
+  }
+
+  function withRealtorSlug(url, item) {
+    var match = String(url || "").match(/^https:\/\/(?:www\.)?realtor\.ca\/(real-estate|immobilier)\/(\d+)\/?(?:\?[^#]*)?$/i);
+    if (!match) return url;
+    var slug = addressSlug(item && item.address, item && item.city) || "home";
+    return "https://www.realtor.ca/" + match[1].toLowerCase() + "/" + match[2] + "/" + slug;
+  }
+
+  function realtorHref(item) {
+    var url = withRealtorSlug(safeHttp(item && item.realtorUrl), item);
+    if (url) return url;
+    if (item && item.mls) return "https://www.realtor.ca/map#Keywords=" + encodeURIComponent(item.mls);
+    return "https://www.realtor.ca/";
   }
 
   function titleFor(item) {
@@ -320,14 +362,54 @@
     return "Listing brokerage: " + (item.brokerage || "not supplied in the feed");
   }
 
-  function realtorLink(item, compact) {
+  function askLabel() {
+    return mode === "rent" ? "Ask Devin about this rental" : "Ask Devin about this home";
+  }
+
+  function cardActions(item) {
+    var actions = document.createElement("div");
+    actions.className = "ls-card-actions";
+    var ask = document.createElement("a");
+    ask.className = "btn btn-primary";
+    ask.href = "#" + encodeURIComponent(item.id);
+    ask.textContent = askLabel();
+    ask.addEventListener("click", function () { state.scrollInquiry = true; });
+    var book = document.createElement("a");
+    book.className = "btn btn-outline";
+    book.href = PHONE_TEL;
+    book.textContent = "Book a showing · " + PHONE_TEXT;
+    actions.appendChild(ask);
+    actions.appendChild(book);
+    return actions;
+  }
+
+  function sourceLine(item, sharePage) {
+    var source = document.createElement("p");
+    source.className = "ls-source";
+    var links = document.createElement("span");
+    links.className = "ls-source-links";
+    links.appendChild(realtorLink(item));
+    if (sharePage) {
+      links.appendChild(document.createTextNode(" · "));
+      var share = document.createElement("a");
+      share.className = "ls-share";
+      share.href = sharePage;
+      share.textContent = "Shareable page";
+      links.appendChild(share);
+    }
+    source.appendChild(links);
+    source.appendChild(badge(item));
+    return source;
+  }
+
+  function realtorLink(item) {
     var a = document.createElement("a");
+    a.className = "ls-source-link";
     a.target = "_blank";
     a.rel = "noopener";
-    a.href = safeHttp(item.realtorUrl) || "https://www.realtor.ca/";
-    a.textContent = safeHttp(item.realtorUrl)
-      ? (compact ? "View on REALTOR.ca" : "View this listing on REALTOR.ca")
-      : "REALTOR.ca";
+    a.href = realtorHref(item);
+    var named = safeHttp(item && item.realtorUrl) || (item && item.mls);
+    a.textContent = named ? "Listing data via REALTOR.ca" : "Source: REALTOR.ca";
     return a;
   }
 
@@ -336,22 +418,115 @@
     a.className = "powered-by";
     a.target = "_blank";
     a.rel = "noopener";
-    a.href = safeHttp(item.realtorUrl) || "https://www.realtor.ca/";
+    a.href = realtorHref(item);
     var img = document.createElement("img");
     img.src = BADGE_SRC;
-    img.alt = "";
-    img.width = 125;
-    img.height = 40;
-    img.addEventListener("error", function () { img.remove(); });
+    img.alt = "Powered by REALTOR.ca";
+    img.width = 88;
+    img.height = 28;
     var span = document.createElement("span");
     span.textContent = "Powered by REALTOR.ca";
+    span.hidden = true;
+    img.addEventListener("error", function () {
+      img.remove();
+      span.hidden = false;
+    });
     a.appendChild(img);
     a.appendChild(span);
     return a;
   }
 
+  function openInquiry() {
+    var inquiry = document.getElementById("ls-inquiry");
+    if (!inquiry) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    inquiry.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var name = document.getElementById("inq-name");
+    if (name) name.focus({ preventScroll: true });
+  }
+
+  function paintCta() {
+    var slot = document.getElementById("ls-cta");
+    if (!slot) return;
+    slot.replaceChildren();
+    var row = document.createElement("div");
+    row.className = "ls-cta-row";
+    var ask = document.createElement("a");
+    ask.className = "btn btn-primary";
+    ask.href = "#ls-inquiry";
+    ask.textContent = askLabel();
+    ask.addEventListener("click", function (e) {
+      e.preventDefault();
+      openInquiry();
+    });
+    var book = document.createElement("a");
+    book.className = "btn btn-outline";
+    book.href = PHONE_TEL;
+    book.textContent = "Book a showing · " + PHONE_TEXT;
+    row.appendChild(ask);
+    row.appendChild(book);
+    slot.appendChild(row);
+  }
+
+  function photoNoteEl() {
+    var note = document.getElementById("ls-photo-note");
+    if (note) return note;
+    note = document.createElement("p");
+    note.id = "ls-photo-note";
+    note.className = "ls-photo-note";
+    note.hidden = true;
+    var count = document.getElementById("ls-photo-count");
+    if (count && count.parentNode) count.parentNode.insertBefore(note, count.nextSibling);
+    return note;
+  }
+
+  function clearPhotoNote() {
+    var note = document.getElementById("ls-photo-note");
+    if (!note) return;
+    note.hidden = true;
+    note.replaceChildren();
+  }
+
+  function creditLink(href, text) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = text;
+    return a;
+  }
+
+  function paintPhotoNote(item) {
+    var note = photoNoteEl();
+    if (!note) return;
+    var has = item && (item.photoCaption || item.photoCredit || item.photoLicense || item.photoChange);
+    if (!has) {
+      clearPhotoNote();
+      return;
+    }
+    note.hidden = false;
+    note.replaceChildren();
+    if (item.photoCaption) note.appendChild(document.createTextNode(item.photoCaption + " "));
+    if (item.photoCredit) {
+      if (safeHttp(item.photoCreditUrl)) note.appendChild(creditLink(item.photoCreditUrl, item.photoCredit));
+      else note.appendChild(document.createTextNode(item.photoCredit));
+    }
+    if (item.photoLicense && safeHttp(item.photoLicenseUrl)) {
+      note.appendChild(document.createTextNode(" ("));
+      note.appendChild(creditLink(item.photoLicenseUrl, item.photoLicense));
+      note.appendChild(document.createTextNode(")"));
+    } else if (item.photoLicense) {
+      note.appendChild(document.createTextNode(" (" + item.photoLicense + ")"));
+    }
+    if (item.photoChange) {
+      var gap = (item.photoCredit || item.photoLicense) ? ". " : "";
+      note.appendChild(document.createTextNode(gap + item.photoChange));
+    }
+  }
+
   function showSearch() {
     closeLightbox();
+    clearPhotoNote();
     document.body.classList.remove("is-listing-open");
     detailEl.hidden = true;
     searchEl.hidden = false;
@@ -372,9 +547,12 @@
     ensureDetail(item, function () {
       if (state.current === item) paintDetail();
     });
+    var pendingInquiry = state.scrollInquiry;
+    state.scrollInquiry = false;
     var heading = document.getElementById("ls-heading");
-    if (heading) heading.focus();
-    window.scrollTo(0, 0);
+    if (heading) heading.focus({ preventScroll: true });
+    if (pendingInquiry) window.setTimeout(openInquiry, 80);
+    else window.scrollTo(0, 0);
     track(item);
   }
 
@@ -434,11 +612,14 @@
     document.getElementById("ls-agent").textContent = "";
     document.getElementById("ls-photo").replaceChildren();
     document.getElementById("ls-photo-count").textContent = "";
+    clearPhotoNote();
     document.getElementById("ls-thumbs").replaceChildren();
     document.getElementById("ls-remarks").replaceChildren();
     document.getElementById("ls-facts").replaceChildren();
     document.getElementById("ls-badge").replaceChildren();
     document.getElementById("ls-realtor-link").replaceChildren();
+    var cta = document.getElementById("ls-cta");
+    if (cta) cta.replaceChildren();
     document.getElementById("ls-prev").hidden = true;
     document.getElementById("ls-next").hidden = true;
     var inquiry = document.querySelector(".ls-inquiry");
@@ -480,9 +661,18 @@
     var multi = photos.length > 1;
     document.getElementById("ls-prev").hidden = !multi;
     document.getElementById("ls-next").hidden = !multi;
+    var sharePage = "";
+    if (item.page && typeof item.page === "string" && item.page.indexOf("listings/") === 0 && item.page.indexOf("..") === -1) {
+      sharePage = item.page;
+    }
     var linkSlot = document.getElementById("ls-realtor-link");
-    linkSlot.replaceChildren(realtorLink(item, false));
-    document.getElementById("ls-badge").replaceChildren(badge(item));
+    var source = sourceLine(item, sharePage);
+    linkSlot.replaceWith(source);
+    source.id = "ls-realtor-link";
+    var badgeSlot = document.getElementById("ls-badge");
+    if (badgeSlot) badgeSlot.replaceChildren();
+    paintPhotoNote(item);
+    paintCta();
     var facts = document.getElementById("ls-facts");
     facts.replaceChildren();
     [
@@ -524,7 +714,7 @@
     document.getElementById("inq-id").value = item.id || "";
     document.getElementById("inq-mls").value = item.mls || "";
     document.getElementById("inq-address").value = titleFor(item);
-    document.getElementById("inq-url").value = safeHttp(item.realtorUrl);
+    document.getElementById("inq-url").value = realtorHref(item);
   }
 
   function step(delta) {

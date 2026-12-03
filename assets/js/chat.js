@@ -533,6 +533,7 @@
     var data = {};
     fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ", " + v : v; });
     if (data.email) data._replyto = data.email;
+    if (cfg.formCc && endpoint === "https://formsubmit.co/ajax/devin@axfordrealestate.ca") data._cc = cfg.formCc;
     btn.disabled = true;
     var label = btn.textContent;
     btn.textContent = "Sending…";
@@ -546,6 +547,9 @@
         var ok = res.ok && String(res.j.success) !== "false";
         if (ok) {
           countEvent("chat-message-sent");
+          // Chat posts through its own FormSubmit handler, not site.js.
+          // Record the same lead conversion once FormSubmit accepts the message.
+          if (typeof window.ddFireGoogleAdsConversion === "function") window.ddFireGoogleAdsConversion();
           showThanks();
         } else showStatus(status, "error", "Sorry, something went wrong and your message may not have been sent. " + fallback);
       })
