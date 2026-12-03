@@ -63,7 +63,7 @@ SOCIAL = [
 ]
 import json as _json
 import re as _re
-def agent_jsonld(extra_same_as=None, knows_about=None):
+def agent_jsonld(extra_same_as=None, knows_about=None, description=None):
     addr = {"@type": "PostalAddress", "streetAddress": "2326 Clarke St", "addressLocality": "Port Moody",
             "addressRegion": "BC", "postalCode": "V3H 1Y8", "addressCountry": "CA"}
     same = [u for _, u in SOCIAL]
@@ -75,7 +75,7 @@ def agent_jsonld(extra_same_as=None, knows_about=None):
         "@type": "RealEstateAgent",
         "@id": SITE + "#devin-desaulniers",
         "name": "Devin Desaulniers",
-        "description": "Devin Desaulniers, Real Estate Associate with Axford Real Estate, helping relocating tenants and home buyers across Greater Vancouver, including the Tri-Cities, BC.",
+        "description": description or "Devin Desaulniers, Real Estate Associate with Axford Real Estate, helping relocating tenants and home buyers across Greater Vancouver, including the Tri-Cities, BC.",
         "url": SITE,
         "image": SITE + "assets/img/devin-headshot-800.jpg",
         "telephone": "604-809-1032",
@@ -371,7 +371,7 @@ class _HtmlPage(str):
             return relocate_tenant_promo(combined)
         return _HtmlPage(combined)
 
-def head(title, desc, active, og_image="assets/img/og-default.png", page_url="", body_class="", extra_head="", root="", og_type="website", show_tenant_bar=True, agent_same_as=None, agent_knows=None):
+def head(title, desc, active, og_image="assets/img/og-default.png", page_url="", body_class="", extra_head="", root="", og_type="website", show_tenant_bar=True, agent_same_as=None, agent_knows=None, agent_description=None):
     """root: relative prefix back to the site root ("" for top-level pages, "../" for pages in blog/)."""
     links = nav_links_html(root, nav_current_key(active))
     # Five top-level items plus the Contact button. No nav-long squeeze.
@@ -398,7 +398,7 @@ def head(title, desc, active, og_image="assets/img/og-default.png", page_url="",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/styles.css">
-{agent_jsonld(agent_same_as, agent_knows)}
+{agent_jsonld(agent_same_as, agent_knows, agent_description)}
 {extra_head}
 {GTAG}
 {GOATCOUNTER}

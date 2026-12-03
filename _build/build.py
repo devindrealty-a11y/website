@@ -72,9 +72,12 @@ HOME_SERVICES_ASIDE = """<p class="lead">Whether you're buying, curious what you
 HOME_PROCESS_ASIDE = """<p class="lead">Buying or renting, my job is to keep you informed and represent your interests at every step.</p>"""
 HOME_TOURS_ASIDE = f"<p>{YT_NOTE} Press play to watch here.</p>{TOURS_LINK}"
 
-home = head("Devin Desaulniers | Real Estate Associate, Axford Real Estate | Tri-Cities, BC",
-            "Devin Desaulniers, Real Estate Associate with Axford Real Estate, helping buyers and relocating tenants in Coquitlam, Port Coquitlam, Port Moody and Greater Vancouver.", "home",
-            extra_head=VIDEO_JSONLD + "\n" + blog.rss_link(""))
+HOME_TITLE = "Greater Vancouver Relocation Agent | Devin Desaulniers, Axford Real Estate, Port Moody"
+HOME_DESC = "Moving to Greater Vancouver? I'm Devin Desaulniers, a relocation agent with Axford Real Estate in Port Moody. I find rentals before you arrive and help relocating buyers in the Tri-Cities, BC. Book a free 15-minute call."
+home = head(HOME_TITLE, HOME_DESC, "home",
+            extra_head=VIDEO_JSONLD + "\n" + blog.rss_link(""),
+            agent_knows=["Relocation to Greater Vancouver", "Relocation rentals", "Tenant representation", "Tri-Cities, BC real estate"],
+            agent_description=HOME_DESC)
 home += f'''
 <figure class="place-band">
   {picture("assets/img/vancouver-skyline-false-creek-sunset",(480,800,1179,1600,2400),2400,1417,"Downtown Vancouver skyline at sunset, seen from the Granville Bridge across False Creek, with the Burrard Street Bridge, Granville Island, marina boats, and the North Shore mountains","place-img",eager=True,sizes_attr="100vw")}
@@ -84,10 +87,11 @@ home += f'''
   <div class="container hero-inner">
     <div class="hero-copy">
       <span class="eyebrow"><span class="nw">Coquitlam ·</span> <span class="nw">Port Coquitlam ·</span> <span class="nw">Port Moody</span></span>
-      <h1>Your <span class="nw">Tri-Cities, BC</span> real estate <em>neighbour</em>.</h1>
-      <p class="lead">I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, helping people buy and sell homes in Coquitlam, Port Coquitlam and Port Moody, and helping relocating tenants line up a rental anywhere in Greater Vancouver before they arrive.</p>
+      <h1>Relocation agent for people moving to Greater Vancouver</h1>
+      <p class="lead">Rentals before you arrive, and buying in Coquitlam, Port Coquitlam and Port Moody (Tri-Cities, BC)</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="buyers.html">I'm buying {I["arrow"]}</a>
+        <a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a>
+        <a class="btn btn-outline" href="buyers.html">I'm buying {I["arrow"]}</a>
         <a class="btn btn-outline" href="tenants.html">I'm relocating &amp; renting</a>
       </div>
       <p class="hero-call">{I["phone"]}<span>Prefer to talk? Call or text <a href="{TEL}">{PHONE}</a></span></p>

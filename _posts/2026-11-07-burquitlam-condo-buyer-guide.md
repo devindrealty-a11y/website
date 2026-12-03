@@ -46,7 +46,7 @@ sources:
 ---
 If you're buying a condo in Burquitlam, start with three things: how you'll use Burquitlam Station on the Millennium Line, what the City of Coquitlam's neighbourhood plan allows near that station, and what the strata documents say about the building—not just how the suite looks. Burquitlam is the southwest Coquitlam neighbourhood on the Burnaby border where SkyTrain access and ongoing redevelopment meet, so those checks matter more here than a generic "Coquitlam condo" search.
 
-I'm often asked by buyers and newcomers looking for a realtor in Burquitlam what to know before they write an offer. This is the short version. For more detail, see my [Burquitlam neighbourhood guide](/burquitlam-neighbourhood-guide.html) and [Coquitlam condo buyer page](/coquitlam-condo-buyer.html).
+I'm often asked by buyers and newcomers looking for a realtor in Burquitlam what to know before they write an offer. This is the short version. For more detail, see my [Moving to Coquitlam guide](/burquitlam-neighbourhood-guide.html) and [Coquitlam condo buyer page](/coquitlam-condo-buyer.html).
 
 ## SkyTrain is why most buyers look here
 

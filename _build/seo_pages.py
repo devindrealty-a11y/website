@@ -428,23 +428,41 @@ def _burquitlam():
         ],
     )
     cta = _cta(
-        "Want to talk through Burquitlam?",
+        "Moving to Coquitlam?",
         f"Call or text {PHONE}, or email {EMAIL}. I can walk a building, a street or a rental with you.",
-        f'<a class="btn btn-light" href="buyers.html">Buying a home {I["arrow"]}</a>'
+        f'<a class="btn btn-light" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a>'
+        f'<a class="btn btn-ghost-light" href="buyers.html">Buying a home</a>'
         f'<a class="btn btn-ghost-light" href="tenants.html">Tenant-side rental help</a>'
         + _phone_row(),
     )
+    page_title = "Moving to Coquitlam, BC: a local guide | Devin Desaulniers, Axford Real Estate"
+    page_desc = "Moving to Coquitlam, BC? I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody. This local guide covers Burquitlam: SkyTrain, homes, rentals and schools. Book a free 15-minute call."
+    webpage = '\n<script type="application/ld+json">\n' + json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": SITE + "burquitlam-neighbourhood-guide.html#webpage",
+        "url": SITE + "burquitlam-neighbourhood-guide.html",
+        "name": page_title,
+        "description": page_desc,
+        "inLanguage": "en-CA",
+        "isPartOf": {"@type": "WebSite", "name": "Devin Desaulniers", "url": SITE},
+        "author": {"@id": SITE + "#devin-desaulniers"},
+        "about": {"@type": "Place", "name": "Coquitlam, BC"},
+        "publisher": {"@type": "RealEstateAgent", "name": "Axford Real Estate"},
+    }, indent=2, ensure_ascii=False) + "\n</script>"
     return _page(
         "burquitlam-neighbourhood-guide.html",
-        "Burquitlam Neighbourhood Guide, Coquitlam BC | Devin",
-        "Living, buying or renting in Burquitlam, Coquitlam? SkyTrain, the neighbourhood plan, homes, rental rules, SD43 schools and parks. Devin Desaulniers, Real Estate Associate.",
-        "Neighbourhood guide · Coquitlam",
-        "Burquitlam, Coquitlam: a neighbourhood guide for buyers and renters",
-        "SkyTrain, the neighbourhood plan, the homes you'll find, rental rules, schools and parks.",
-        [("where", "Where"), ("skytrain", "SkyTrain"), ("plan", "The plan"), ("homes", "Homes"), ("renting", "Renting"), ("schools", "Schools"), ("parks", "Parks"), ("choosing", "Choosing an agent"), ("faq", "FAQ")],
+        page_title,
+        page_desc,
+        "Moving to Coquitlam",
+        "Moving to Coquitlam, BC: a local guide",
+        "Burquitlam is one neighbourhood people ask about when they move to Coquitlam. The sections below cover SkyTrain, the neighbourhood plan, homes, rental rules, schools and parks.",
+        [("where", "Burquitlam"), ("skytrain", "SkyTrain"), ("plan", "The plan"), ("homes", "Homes"), ("renting", "Renting"), ("schools", "Schools"), ("parks", "Parks"), ("choosing", "Choosing an agent"), ("faq", "FAQ")],
         "I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, licensed since 2020, with 28 years living in the Greater Vancouver area. I work with buyers and sellers in the Tri-Cities, BC, buyers relocating to the Vancouver area, and tenants relocating anywhere in Greater Vancouver who need a rental lined up before they arrive.",
-        f'<p>This page answers common questions about Burquitlam: where it is, how the SkyTrain works, what the City is planning, what kinds of homes you\'ll find, and what to know if you\'re renting there as a newcomer.</p><p>Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>',
-        body, "Burquitlam FAQ", faq, cta, sources,
+        f'<p>If you are moving to Coquitlam, start with Burquitlam, the southwest neighbourhood on the Burnaby border. This section answers where it is, how the SkyTrain works, what the City is planning, what kinds of homes you\'ll find, and what to know if you\'re renting there as a newcomer.</p><p>Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
+        f'<div class="btn-row"><a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a></div>',
+        body, "Burquitlam questions", faq, cta, sources,
+        extra_head=webpage,
     )
 
 
@@ -1352,7 +1370,7 @@ def _coquitlam_condo():
          "Burquitlam Station, Millennium Line",
          "Condos and townhomes, with high-rises close to the station and along North Road.",
          "SkyTrain toward Burnaby and Vancouver. Lougheed Town Centre, one stop west, connects to the Expo Line.",
-         "Older streets near the station can be designated for future towers under the Burquitlam-Lougheed plan and the provincial transit-oriented rules. Check the City's land-use map for the address. The <a href=\"burquitlam-neighbourhood-guide.html\">Burquitlam guide</a> has the planning detail."),
+         "Older streets near the station can be designated for future towers under the Burquitlam-Lougheed plan and the provincial transit-oriented rules. Check the City's land-use map for the address. The <a href=\"burquitlam-neighbourhood-guide.html\">Moving to Coquitlam guide</a> has the Burquitlam planning detail."),
         ("City Centre",
          "Lincoln and Lafarge Lake–Douglas. Coquitlam Central, between them, is also a West Coast Express stop.",
          "High-rise condos near the mall, Town Centre Park and Douglas College.",
