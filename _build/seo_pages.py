@@ -436,14 +436,15 @@ def _burquitlam():
     )
     return _page(
         "burquitlam-neighbourhood-guide.html",
-        "Burquitlam Neighbourhood Guide, Coquitlam BC | Devin",
-        "Living, buying or renting in Burquitlam, Coquitlam? SkyTrain, the neighbourhood plan, homes, rental rules, SD43 schools and parks. Devin Desaulniers, Real Estate Associate.",
+        "Burquitlam Realtor &amp; Neighbourhood Guide, Coquitlam BC | Devin Desaulniers",
+        "Burquitlam realtor Devin Desaulniers (Axford Real Estate) helps buyers, sellers and relocating renters near Burquitlam SkyTrain. SkyTrain, condos, rentals, schools. Book a free 15-minute call.",
         "Neighbourhood guide · Coquitlam",
-        "Burquitlam, Coquitlam: a neighbourhood guide for buyers and renters",
+        "Burquitlam realtor and neighbourhood guide",
         "SkyTrain, the neighbourhood plan, the homes you'll find, rental rules, schools and parks.",
         [("where", "Where"), ("skytrain", "SkyTrain"), ("plan", "The plan"), ("homes", "Homes"), ("renting", "Renting"), ("schools", "Schools"), ("parks", "Parks"), ("choosing", "Choosing an agent"), ("faq", "FAQ")],
-        "I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, licensed since 2020, with 28 years living in the Greater Vancouver area. I work with buyers and sellers in the Tri-Cities, BC, buyers relocating to the Vancouver area, and tenants relocating anywhere in Greater Vancouver who need a rental lined up before they arrive.",
-        f'<p>This page answers common questions about Burquitlam: where it is, how the SkyTrain works, what the City is planning, what kinds of homes you\'ll find, and what to know if you\'re renting there as a newcomer.</p><p>Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>',
+        "Looking for a realtor in Burquitlam? I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody, ten minutes from Burquitlam Station, and I help buyers, sellers and relocating renters here. I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, licensed since 2020, with 28 years living in the Greater Vancouver area. I work with buyers and sellers in the Tri-Cities, BC, buyers relocating to the Vancouver area, and tenants relocating anywhere in Greater Vancouver who need a rental lined up before they arrive.",
+        f'<p>This page answers common questions about Burquitlam: where it is, how the SkyTrain works, what the City is planning, what kinds of homes you\'ll find, and what to know if you\'re renting there as a newcomer.</p><p>Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
+        f'<div class="btn-row"><a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a></div>',
         body, "Burquitlam FAQ", faq, cta, sources,
     )
 
@@ -1350,7 +1351,7 @@ def _coquitlam_condo():
          "Burquitlam Station, Millennium Line",
          "Condos and townhomes, with high-rises close to the station and along North Road.",
          "SkyTrain toward Burnaby and Vancouver. Lougheed Town Centre, one stop west, connects to the Expo Line.",
-         "Older streets near the station can be designated for future towers under the Burquitlam-Lougheed plan and the provincial transit-oriented rules. Check the City's land-use map for the address. The <a href=\"burquitlam-neighbourhood-guide.html\">Burquitlam guide</a> has the planning detail."),
+         "Older streets near the station can be designated for future towers under the Burquitlam-Lougheed plan and the provincial transit-oriented rules. Check the City's land-use map for the address. The <a href=\"burquitlam-neighbourhood-guide.html\">Burquitlam guide</a> has the planning detail. I'm a <a href=\"burquitlam-neighbourhood-guide.html\">Burquitlam realtor</a> with Axford Real Estate in Port Moody."),
         ("City Centre",
          "Lincoln and Lafarge Lake–Douglas. Coquitlam Central, between them, is also a West Coast Express stop.",
          "High-rise condos near the mall, Town Centre Park and Douglas College.",
