@@ -825,6 +825,7 @@ gv += f"""
     <div class="area-grid">{areas_gv_html}</div>
     <h3 class="sub-h">Getting around</h3>
     <p>TransLink runs SkyTrain, buses, the SeaBus and the West Coast Express commuter rail (weekday rush-hour service between Mission and Waterfront Station in downtown Vancouver). Driving times vary a lot by bridge and time of day, so tell me where you'll work or study and I'll factor the commute into every shortlist. Buying in the Tri-Cities, BC? See my <a href="buyers.html#neighbourhoods">neighbourhood guides</a>, the <a href="burquitlam-neighbourhood-guide.html">Burquitlam neighbourhood guide</a>, the <a href="port-moody.html">Port Moody guide</a> and the <a href="port-coquitlam.html">Port Coquitlam guide</a>. Buying a first home? Read <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>. New to Canada and renting first? See the <a href="newcomer-rental-faqs.html">newcomer rental FAQs</a>, or read <a href="newcomer-buyers.html">buying a home as a newcomer to Canada</a>. Moving to Coquitlam? See the <a href="coquitlam.html">Coquitlam guide</a>.</p>
+    <p>Moving to Burnaby? See <a href="relocating-to-burnaby.html">Relocating to Burnaby, BC</a>.</p>
   </div>
 </section>
 
@@ -1251,6 +1252,7 @@ _sitemap_lastmod["port-moody.html"] = "2026-11-24"
 _sitemap_lastmod["port-coquitlam.html"] = "2026-11-24"
 _sitemap_lastmod["newcomer-buyers.html"] = "2026-11-24"
 _sitemap_lastmod["first-time-home-buyers.html"] = "2026-11-28"
+_sitemap_lastmod["relocating-to-burnaby.html"] = "2026-12-03"
 # links/ is an Instagram link-in-bio page (noindex). It is not in the nav, footer, homepage, or sitemap.
 # links.html is a noindex redirect to links/ and stays out of the sitemap too.
 open(os.path.join(OUT,"sitemap.xml"),"w").write(blog.sitemap_xml(STATIC_PAGES, POSTS, _sitemap_lastmod))
