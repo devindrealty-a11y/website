@@ -512,7 +512,7 @@ def _port_moody():
       <li><strong>Renting first?</strong> If you're relocating and want a rental lined up before you arrive, I also offer a tenant-side relocation rental service ($1,500 + GST, paid by the tenant in two parts). Details are on the <a href="tenants.html">tenants page</a>.</li>
     </ul>
     <p>Buying your first home in the Tri-Cities, BC? Start with <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions</a>, then the <a href="buyers.html">buyers page</a>.</p>
-    <p>Selling in Port Moody? I can walk through recent MLS sales for your street or complex on a free 15-minute call. Start on the <a href="home-value-tri-cities.html">home value page</a>.</p>
+    <p>Selling or renting out a home in Port Moody? I can walk through recent MLS sales or rents for your street or complex on a free 15-minute call. Start on the <a href="home-value-tri-cities.html">home value page</a>.</p>
     ''', paper=True)
     body += _section("selling", "Selling", "Selling in Port Moody", f'''
     {_credit_photo(
@@ -644,7 +644,7 @@ def _port_coquitlam():
       <div class="card"><h3>Paperwork</h3><p>Have flood documents, renovation permits and, for a strata, recent minutes, the depreciation report and the Form B ready early. Buyers' lenders and lawyers ask for them in the subject period.</p></div>
     </div>
     <p>I'll walk you through pricing, prep and a realistic timeline for your street or building. More detail: <a href="blog/2026-11-16-selling-a-townhouse-in-coquitlam.html">Selling a townhouse in Coquitlam</a>.</p>
-    <p>Want recent sales for a specific address in Port Coquitlam? Start on the <a href="home-value-tri-cities.html">home value page</a>.</p>
+    <p>Selling or renting out a home in Port Coquitlam? Start on the <a href="home-value-tri-cities.html">home value page</a>.</p>
     {_book_row("selling")}
     ''')
     body += _section("relocating", "Moving here", "Relocating to Port Coquitlam from another province or country", f'''

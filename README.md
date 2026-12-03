@@ -7,7 +7,7 @@ Pages:
 - `contact.html` — the same qualifying form, plus phone, email, and brokerage details
 - `buyers.html` — buyer info, neighbourhood guides, "Send me listings" form
 - `home-evaluation.html` — free market evaluation: email and property address
-- `home-value-tri-cities.html` — visual home-value and nearby-sales request for past clients and Tri-Cities, BC sellers (Coquitlam, Port Coquitlam, Port Moody). No automated price. Form key `homeValue`, subject `New home value request: Tri-Cities, BC`, GoatCounter event `form-home-value` after FormSubmit accepts it. Not test-submitted.
+- `home-value-tri-cities.html` — request a walk-through for a home you want to sell or rent out in the Tri-Cities, BC (Coquitlam, Port Coquitlam, Port Moody). The form asks whether it is for sale or for rent, plus email, address, and an optional name. No price and no rent on the page. Form key `homeValue`, subject `New home value request: Tri-Cities, BC`, GoatCounter event `form-home-value` after FormSubmit accepts it. Not test-submitted.
 - `buyer-opinion.html` — his take on a property you're considering
 - `tenants.html` — standalone landing page for the $1,500 tenant-paid relocation rental service (link this from ads/social)
 - `moving-from-ontario.html` — short Google/Meta landing page for people moving from Ontario: a 90-second multi-step form and the free Ontario-to-Greater-Vancouver renter's guide. Not in the main nav. Built from `_moving_from_ontario()` in `_build/seo_pages.py`.

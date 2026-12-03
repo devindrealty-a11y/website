@@ -1,6 +1,6 @@
-"""Home value and nearby sales for the Tri-Cities, BC.
+"""Home value for a sale or a rental in the Tri-Cities, BC.
 
-A visual request page. No automated price, no invented market numbers.
+A visual request page. No automated price, no rent figure, no invented market numbers.
 Copy rules: write "Tri-Cities, BC", and do not use "best", "top", or "expert".
 """
 import json
@@ -22,11 +22,11 @@ PAGE = "home-value-tri-cities.html"
 URL = SITE + PAGE
 I = ICONS
 
-TITLE = "What Is My Home Worth in Coquitlam? | Recent Sales, Tri-Cities, BC"
+TITLE = "Selling or Renting Out a Home in the Tri-Cities, BC | Axford Real Estate"
 DESC = (
-    "What is my home worth in Coquitlam, Port Coquitlam or Port Moody? "
-    "Recent home sales in the Tri-Cities, BC, walked through on a free 15-minute call "
-    "with Devin Desaulniers at Axford Real Estate."
+    "Selling or renting out a home in Coquitlam, Port Coquitlam or Port Moody? "
+    "Devin Desaulniers at Axford Real Estate walks through recent MLS sales or rents "
+    "on a free 15-minute call. No price and no rent on this page."
 )
 
 _BARE_TRI = re.compile(r"Tri-Cities(?!\s*,\s*BC)")
@@ -129,9 +129,9 @@ def render():
 <section class="lp-hero hv-hero">
   <div class="container lp-hero-inner hv-hero-inner">
     <div class="hv-hero-copy">
-      <span class="eyebrow">Past clients and sellers · <span class="nw">Tri-Cities, BC</span></span>
-      <h1>What's your home worth, and <em>what sold near you?</em></h1>
-      <p class="lead">Send me your address. I'll look up recent MLS sales near your home in Coquitlam, Port Coquitlam or Port Moody, then walk you through them.</p>
+      <span class="eyebrow">Owners and landlords · <span class="nw">Tri-Cities, BC</span></span>
+      <h1>Selling, or <em>renting it out?</em></h1>
+      <p class="lead">Send the address and say whether the home is for sale or for rent. I'll look up recent MLS sales or rents near it in Coquitlam, Port Coquitlam or Port Moody, then walk you through them.</p>
       <div class="btn-row">
         <a class="btn btn-light" href="{TEL}">{I["phone"]} Book a free 15-minute call</a>
         <a class="btn btn-ghost-light" href="#request">Start with your address {I["arrow"]}</a>
@@ -141,9 +141,9 @@ def render():
     <aside class="hv-panel" aria-label="What you get">
       <h2>What you get</h2>
       <ol class="hv-gets">
-        <li><span class="icon">{I["doc"]}</span><span>Recent sales on your street or in your complex</span></li>
+        <li><span class="icon">{I["doc"]}</span><span>Recent sales or rents on your street or in your complex</span></li>
         <li><span class="icon">{I["phone"]}</span><span>A personal walk-through on a 15-minute call</span></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><span>I don't calculate a price on this page.</span></li>
+        <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><span>I don't put a price or a rent on this page.</span></li>
       </ol>
     </aside>
   </div>
@@ -162,19 +162,19 @@ def render():
         <span class="icon">{I["home"]}</span>
         <span class="hv-n" aria-hidden="true">01</span>
         <h3>You ask</h3>
-        <p>Send your address.</p>
+        <p>Send the address, and say if it is for sale or for rent.</p>
       </li>
       <li>
         <span class="icon">{I["doc"]}</span>
         <span class="hv-n" aria-hidden="true">02</span>
-        <h3>Recent MLS sales</h3>
-        <p>I pull real recent sales for your street or complex.</p>
+        <h3>Recent sales or rents</h3>
+        <p>I look up recent MLS sales or rents for that street or complex.</p>
       </li>
       <li>
         <span class="icon">{I["phone"]}</span>
         <span class="hv-n" aria-hidden="true">03</span>
         <h3>A 15-minute call</h3>
-        <p>I walk you through them. Asking doesn't mean you have to list.</p>
+        <p>I walk you through them. Asking doesn't mean you have to list or rent it out.</p>
       </li>
     </ol>
   </div>
@@ -185,16 +185,23 @@ def render():
     <div class="hv-request-copy">
       <span class="eyebrow">Your home</span>
       <h2>Request a walk-through</h2>
-      <p class="lead">Send the address. I'll email you back to set up the call.</p>
+      <p class="lead">Say if the home is for sale or for rent, and send the address. I'll email you back to set up the call.</p>
     </div>
     <form class="offer-form hv-form" id="hv-form" data-form-key="homeValue" data-goat-event="form-home-value" action="#" method="POST">
       <input type="hidden" name="_subject" value="New home value request: Tri-Cities, BC">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="form" value="Home value and nearby sales — Tri-Cities, BC">
+      <input type="hidden" name="form" value="Home value, sale or rent — Tri-Cities, BC">
       <input type="hidden" name="Page" value="{URL}">
       <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <div data-offer-fields>
         <div class="form-grid">
+          <fieldset class="field">
+            <legend>Is this for sale or for rent? <span class="req">*</span></legend>
+            <div class="checks">
+              <label for="hv-sale"><input id="hv-sale" type="radio" name="For sale or for rent" value="For sale" required> For sale</label>
+              <label for="hv-rent"><input id="hv-rent" type="radio" name="For sale or for rent" value="For rent" required> For rent</label>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="hv-email">Your email <span class="req">*</span></label>
             <input id="hv-email" name="email" type="email" inputmode="email" autocomplete="email" required>
@@ -217,10 +224,10 @@ def render():
       <div class="offer-thanks" data-offer-thanks hidden role="status" tabindex="-1">
         <span class="offer-thanks-mark">{_CHECK}</span>
         <h2>Thanks, I'll take a look.</h2>
-        <p>Your request is in. I'll look up recent sales for that address and get back to you to set up the 15-minute call. Want to talk sooner? Call or text me.</p>
+        <p>Your request is in. I'll look up recent sales or rents for that address and get back to you to set up the 15-minute call. Want to talk sooner? Call or text me.</p>
         <a class="btn btn-outline" href="{TEL}">{I["phone"]} Call or text {PHONE}</a>
       </div>
-      <p class="fine-print hv-disclaimer">This form is emailed to {EMAIL}. It is a walk-through of recent MLS sales. It is not an appraisal, and it is not a promise of a sale price. Devin Desaulniers, Real Estate Associate, Axford Real Estate.</p>
+      <p class="fine-print hv-disclaimer">This form is emailed to {EMAIL}. It is a walk-through of recent MLS sales or rents. It is not an appraisal, and it is not a promise of a sale price or a rent. Devin Desaulniers, Real Estate Associate, Axford Real Estate.</p>
     </form>
   </div>
 </section>
@@ -229,11 +236,11 @@ def render():
   <div class="container">
     <div class="sec-head">
       <div>
-        <span class="eyebrow">What's sold near you</span>
-        <h2>Recent sales in the Tri-Cities, BC</h2>
+        <span class="eyebrow">What's nearby</span>
+        <h2>Recent sales and rents in the Tri-Cities, BC</h2>
       </div>
       <div class="sec-head-aside">
-        <p class="lead">Ask for recent sales on your street or in your complex, in any of these three cities.</p>
+        <p class="lead">Ask for recent sales or rents on your street or in your complex, in any of these three cities.</p>
       </div>
     </div>
     <div class="hv-cities">{city_cards}</div>
@@ -245,7 +252,7 @@ def render():
   <div class="container center">
     <span class="eyebrow">Axford Real Estate</span>
     <h2>Ready for a 15-minute call?</h2>
-    <p class="lead">I pull the recent MLS sales. Then I explain what they mean for your home.</p>
+    <p class="lead">I look up the recent MLS sales or rents. Then I explain what they mean for your home.</p>
     <div class="btn-row">
       <a class="btn btn-light" href="{TEL}">{I["phone"]} Book a free 15-minute call</a>
       <a class="btn btn-ghost-light" href="#request">Start with your address {I["arrow"]}</a>

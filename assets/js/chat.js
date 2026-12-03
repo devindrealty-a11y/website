@@ -112,7 +112,7 @@
           links: [{ href: "home-evaluation.html", label: "Free home evaluation" }]
         },
         {
-          text: "In the Tri-Cities, BC, you can also ask what sold on your street or in your complex. That page has no automated price. Devin walks through the recent MLS sales on a free 15-minute call.",
+          text: "In the Tri-Cities, BC, you can also ask what sold or rented on your street or in your complex, whether you want to sell or rent the home out. That page has no price and no rent on it. Devin walks through the recent MLS sales or rents on a free 15-minute call.",
           links: [{ href: "home-value-tri-cities.html", label: "What sold near you" }]
         },
         {

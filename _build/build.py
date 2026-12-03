@@ -136,9 +136,9 @@ home += f'''
         <span class="offer-link-d">Send me your address and I'll email you a market evaluation.</span>
       </a>
       <a class="offer-link" href="home-value-tri-cities.html">
-        <span class="offer-link-k">Tri-Cities, BC sellers</span>
-        <span class="offer-link-t">What sold near you</span>
-        <span class="offer-link-d">Recent MLS sales for your street or complex, then a free 15-minute call.</span>
+        <span class="offer-link-k">Tri-Cities, BC</span>
+        <span class="offer-link-t">Selling or renting it out</span>
+        <span class="offer-link-d">Recent MLS sales or rents for your street or complex, then a free 15-minute call.</span>
       </a>
       <a class="offer-link" href="buyer-opinion.html">
         <span class="offer-link-k">Looking at a property</span>
@@ -230,7 +230,7 @@ home += f'''
     <div class="contact-lead">
       <div class="contact-form-col">
         {lead_form("home", "h3")}
-        <p class="lead-also">For a specific request: <a href="buyers.html#listings">send me listings</a>, <a href="home-evaluation.html">a free home evaluation</a>, <a href="home-value-tri-cities.html">what sold near you in the Tri-Cities, BC</a>, <a href="buyer-opinion.html">an expert opinion on a property</a>, or <a href="tenants.html#intake">a rental search</a>.</p>
+        <p class="lead-also">For a specific request: <a href="buyers.html#listings">send me listings</a>, <a href="home-evaluation.html">a free home evaluation</a>, <a href="home-value-tri-cities.html">selling or renting out in the Tri-Cities, BC</a>, <a href="buyer-opinion.html">an expert opinion on a property</a>, or <a href="tenants.html#intake">a rental search</a>.</p>
       </div>
       <div class="contact-aside">
         <ul class="contact-list">
@@ -982,7 +982,7 @@ privacy += f"""
   <div class="container narrow-wide">
     <div class="post-body">
       <p>This site is operated by Devin Desaulniers, Real Estate Associate with Axford Real Estate, {BROKERAGE_ADDR}. The sections below explain, in plain language, where the information you send me goes.</p>
-      <p>This site uses GoatCounter for visit counts, with no cookies and no personal tracking. The button labelled “Want me to find yours? Tenant Relocation Service $1,500 + GST” also sends an event named <span class="nw">cta-tenant-relocation</span> when you click it. That event is the button name and the page you were on. It does not include what you type into a form. The qualifying form sends <span class="nw">lead-form-start</span> when you begin it, <span class="nw">lead-form-step-1</span> through <span class="nw">lead-form-step-6</span> when you reach that step, and <span class="nw">lead-form-sent</span> only after the message is accepted. Those names are the step only. They do not include your name, email, phone, message, or the answers you choose. The market-report download sends <span class="nw">report-download</span> only after the request is accepted. That name does not include your name or email. The true-cost guide sign-up sends <span class="nw">true-cost-signup</span> only after the signup is accepted. That name does not include your name or email. The first-time buyer guide request sends <span class="nw">first-time-guide</span> only after the request is accepted. That name does not include your name or email. The mortgage intro form sends <span class="nw">form-mortgage-intro</span> only after the request is accepted. That name does not include your name, email, phone, message, or the rate you were looking at. The home maintenance guide form sends <span class="nw">form-maintenance-guide</span> only after the request is accepted. That name does not include your name or email. The home value form sends <span class="nw">form-home-value</span> only after the request is accepted. That name does not include the address, name, or email. The chat widget sends the events named in the chat section below. Those events do not include what you type into a form.</p>
+      <p>This site uses GoatCounter for visit counts, with no cookies and no personal tracking. The button labelled “Want me to find yours? Tenant Relocation Service $1,500 + GST” also sends an event named <span class="nw">cta-tenant-relocation</span> when you click it. That event is the button name and the page you were on. It does not include what you type into a form. The qualifying form sends <span class="nw">lead-form-start</span> when you begin it, <span class="nw">lead-form-step-1</span> through <span class="nw">lead-form-step-6</span> when you reach that step, and <span class="nw">lead-form-sent</span> only after the message is accepted. Those names are the step only. They do not include your name, email, phone, message, or the answers you choose. The market-report download sends <span class="nw">report-download</span> only after the request is accepted. That name does not include your name or email. The true-cost guide sign-up sends <span class="nw">true-cost-signup</span> only after the signup is accepted. That name does not include your name or email. The first-time buyer guide request sends <span class="nw">first-time-guide</span> only after the request is accepted. That name does not include your name or email. The mortgage intro form sends <span class="nw">form-mortgage-intro</span> only after the request is accepted. That name does not include your name, email, phone, message, or the rate you were looking at. The home maintenance guide form sends <span class="nw">form-maintenance-guide</span> only after the request is accepted. That name does not include your name or email. The home value form sends <span class="nw">form-home-value</span> only after the request is accepted. That name does not include the address, name, email, or whether the home is for sale or for rent. The chat widget sends the events named in the chat section below. Those events do not include what you type into a form.</p>
       <p>This site uses Google Ads conversion tracking (cookies) to measure ad results.</p>
       <p>This site uses Google Analytics to understand visits (cookies, aggregated).</p>
 
@@ -992,7 +992,8 @@ privacy += f"""
       <ul>
         <li>your name and email, and your phone number if you add it;</li>
         <li>on the qualifying form: whether you are buying, selling, or renting; the area; your timeline; your budget, monthly rent budget, or approximate home value; where you are moving from; and a message if you add one;</li>
-        <li>on the home evaluation, the home value page for the Tri-Cities, BC, and the expert opinion forms: your email, the property address, and your name if you add it;</li>
+        <li>on the home evaluation and the expert opinion forms: your email, the property address, and your name if you add it;</li>
+        <li>on the home value page for the Tri-Cities, BC: your email, the property address, whether the home is for sale or for rent, and your name if you add it;</li>
         <li>on the listings form: the areas you're interested in, property type, price range, bedrooms and bathrooms, your timeline, whether you're pre-approved for a mortgage, and any notes;</li>
         <li>on the rental intake: your target move-in date, how you'd like to be contacted, where you're moving from, your monthly rent budget, bedrooms, preferred areas, pets, your work or school location, and any notes; the short form on the before-you-arrive page also asks whether you currently live in Greater Vancouver and whether you would like professional help managing your rental search;</li>
         <li>on a listing or rental inquiry: the listing id, MLS® number, address and REALTOR.ca link for the home you opened, and your message;</li>
@@ -1049,7 +1050,7 @@ contact += f'''
   <div class="container contact-lead">
     <div class="contact-form-col">
       {lead_form("contact", "h2")}
-      <p class="lead-also">For a specific request: <a href="buyers.html#listings">send me listings</a>, <a href="home-evaluation.html">a free home evaluation</a>, <a href="home-value-tri-cities.html">what sold near you in the Tri-Cities, BC</a>, <a href="buyer-opinion.html">an expert opinion on a property</a>, or <a href="tenants.html#intake">a rental search</a>.</p>
+      <p class="lead-also">For a specific request: <a href="buyers.html#listings">send me listings</a>, <a href="home-evaluation.html">a free home evaluation</a>, <a href="home-value-tri-cities.html">selling or renting out in the Tri-Cities, BC</a>, <a href="buyer-opinion.html">an expert opinion on a property</a>, or <a href="tenants.html#intake">a rental search</a>.</p>
     </div>
     <div class="contact-aside">
       <h2>Call, text, or email</h2>
