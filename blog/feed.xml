@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 03 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Vancouver is the 5th least affordable of 96 markets</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-04-vancouver-5th-least-affordable-housing-market.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-04-vancouver-5th-least-affordable-housing-market.html</guid>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Demographia's 2026 report puts Vancouver at 10.8, the 5th least affordable of the 96 major markets it surveyed. The data is Q3 2025. None of the 96 reached the 3.0 affordable line.</description>
+  </item>
   <item>
     <title>Moving to Port Moody with kids: a newcomer family guide</title>
     <link>https://devindesaulniers.ca/blog/2026-12-03-moving-to-port-moody-with-kids.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Thinking about living near Moody Centre Station in Port Moody? Rocky Point Park is about a 10-minute walk and the St. Johns Street shops about 8, with SkyTrain and the West Coast Express at the same station. Here's what newcomers should know.</description>
-  </item>
-  <item>
-    <title>Port Moody eases 2027 energy rules for 2,474 homes in the pipeline</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-15-port-moody-eases-step-code-for-projects-in-pipeline.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-15-port-moody-eases-step-code-for-projects-in-pipeline.html</guid>
-    <pubDate>Sun, 15 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Buying</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Port Moody council voted to let 20 projects already in the works skip the next step of the BC Energy Step Code in 2027. Here's what that could mean for presale and new-home buyers and renters in the Tri-Cities, BC.</description>
   </item>
 </channel>
 </rss>
