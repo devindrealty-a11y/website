@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Fri, 04 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Coquitlam before and after SkyTrain</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-07-coquitlam-before-and-after-skytrain.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-07-coquitlam-before-and-after-skytrain.html</guid>
+    <pubDate>Mon, 07 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Buying</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>On December 2, 2016, the Evergreen Extension opened: 11 km of Millennium Line and six new stations. The photos show Coquitlam before and after, and what I tell people moving to the Tri-Cities, BC.</description>
+  </item>
   <item>
     <title>Vancouver is the 5th least affordable of 96 markets</title>
     <link>https://devindesaulniers.ca/blog/2026-12-04-vancouver-5th-least-affordable-housing-market.html</link>
@@ -267,15 +276,6 @@
     <category>Renting</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>liv.rent's November 2026 report shows Metro Vancouver one-bedroom asking rents down 3.2% from a year ago, but Coquitlam is one of only two cities above last year, with two- and three-bedroom rents jumping about 6% in a month. Here's what that means if you're renting or moving to the Tri-Cities, BC.</description>
-  </item>
-  <item>
-    <title>Selling a townhouse in Coquitlam: what should you know?</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-16-selling-a-townhouse-in-coquitlam.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-16-selling-a-townhouse-in-coquitlam.html</guid>
-    <pubDate>Mon, 16 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Selling</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Selling a townhouse in Coquitlam right now means pricing against a benchmark of $962,600, down 6.6% from a year ago, and having your strata paperwork ready before buyers ask. Here's what the latest numbers show and how I'd prepare.</description>
   </item>
 </channel>
 </rss>
