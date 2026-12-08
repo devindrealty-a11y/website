@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 07 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Vancouver rents nearly flat, three-bedrooms still rising</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-08-vancouver-rents-nearly-flat-november.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-08-vancouver-rents-nearly-flat-november.html</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Rentals.ca and Urbanation put Vancouver apartment and condo asking rents at $2,685 in November, down 0.3% from a year ago. One- and two-bedrooms are still lower. Three-bedrooms are up 4.5%.</description>
+  </item>
   <item>
     <title>Tenant rights in BC: what newcomers to the Tri-Cities, BC should know</title>
     <link>https://devindesaulniers.ca/blog/2026-12-07-tenant-rights-in-bc-newcomers-tri-cities.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Moving to BC from overseas? Your first steps in the Tri-Cities, BC: arrange private health insurance for the MSP wait, list your belongings for the border, get a SIN, open a bank account, switch your licence within 90 days, and know BC's half-month deposit limit.</description>
-  </item>
-  <item>
-    <title>SD43 school registration for newcomers to the Tri-Cities, BC</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-17-sd43-school-registration-newcomers-tri-cities-bc.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-17-sd43-school-registration-newcomers-tri-cities-bc.html</guid>
-    <pubDate>Tue, 17 Nov 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>SD43 school registration for newcomers: most families register at their catchment school with three proofs of a BC address, plus guardianship and ID papers. A long-term lease counts as the main address document, so housing comes first.</description>
   </item>
 </channel>
 </rss>
