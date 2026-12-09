@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Canada's biggest cities, 1951 versus today</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-09-canadas-biggest-cities-1951-vs-today.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-09-canadas-biggest-cities-1951-vs-today.html</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Winnipeg was Canada's 4th-biggest metro area in 1951 and is 8th now. Vancouver stayed #3. The census metropolitan area grew from 586,172 people to 2,642,825.</description>
+  </item>
   <item>
     <title>Vancouver rents nearly flat, three-bedrooms still rising</title>
     <link>https://devindesaulniers.ca/blog/2026-12-08-vancouver-rents-nearly-flat-november.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Living near Lafarge Lake–Douglas Station puts Town Centre Park, City Hall and the pool at the Coquitlam end of the Millennium Line. The train to Commercial–Broadway is 35 minutes, before a transfer downtown.</description>
-  </item>
-  <item>
-    <title>Vancouver real estate in 2026: strangers are buying houses together</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-18-strangers-buying-houses-together-vancouver.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-18-strangers-buying-houses-together-vancouver.html</guid>
-    <pubDate>Wed, 18 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Buying</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Two Vancouver families who'd never met teamed up on a $1.85M house, with their own suites and kitchens and a shared basement, yard and freezer. Here's why I like the idea, and what I'd tell any client thinking about co-owning.</description>
   </item>
 </channel>
 </rss>
