@@ -408,6 +408,7 @@ def _burquitlam():
       <li><div><h3>Communication that fits your situation</h3><p>If you're relocating, ask about live video tours and how quickly they respond. I work in English and use a translation app when a client needs another language.</p></div></li>
     </ol>
     <p class="after-steps">Related reading: the <a href="coquitlam.html">Coquitlam guide</a>, the <a href="port-moody.html">Port Moody guide</a>, the <a href="port-coquitlam.html">Port Coquitlam guide</a>, <a href="relocating-to-greater-vancouver.html">relocating to Greater Vancouver</a>, and the <a href="blog/">blog</a>. You can also try my free <a href="{CALC}" target="_blank" rel="noopener">mortgage affordability calculator</a>.</p>
+    <p>Lougheed Town Centre, the next SkyTrain stop west, is on the Burnaby side. See <a href="relocating-to-burnaby.html">Relocating to Burnaby, BC</a>.</p>
     ''', paper=True)
     sources = _sources(
         "Area facts were checked against City of Coquitlam, TransLink, SD43, the Province of BC, BCFSA and Greater Vancouver REALTORS® sources on Oct 7, 2026. Plans, schedules and prices change, so check the latest details before you decide.",
@@ -856,7 +857,7 @@ def _agent_jsonld(url, name_suffix=""):
         "parentOrganization": {"@type": "Organization", "name": "Axford Real Estate"},
         "address": {"@type": "PostalAddress", "streetAddress": "2326 Clarke St", "addressLocality": "Port Moody",
                     "addressRegion": "BC", "addressCountry": "CA"},
-        "areaServed": [{"@type": "City", "name": n} for n in ("Coquitlam", "Port Coquitlam", "Port Moody")],
+        "areaServed": [{"@type": "City", "name": n} for n in ("Coquitlam", "Port Coquitlam", "Port Moody", "Burnaby")],
     }, indent=2, ensure_ascii=False) + "\n</script>"
 
 
@@ -1606,7 +1607,7 @@ def _relocation_compare():
       <div class="card"><h3>Hire a relocation rental agent</h3><p>If you can't view homes in person, you're new to Canada or BC tenancy rules, or you need a place by a fixed start date. I search, do live video walkthroughs, share floor plans, and review and negotiate the lease with you.</p></div>
       <div class="card"><h3>Search on your own</h3><p>If you're already in the Lower Mainland, can view in person, and are comfortable with BC tenancy agreements. The property managers and landlords you meet represent the owner's side.</p></div>
     </div>
-    <p class="after-steps">More on the service itself is on the <a href="tenants.html">tenants page</a>. Timing and scam checks are on <a href="rental-before-you-arrive.html">how to line up a rental before you arrive</a>. Area context is in the <a href="relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a>.</p>
+    <p class="after-steps">More on the service itself is on the <a href="tenants.html">tenants page</a>. Timing and scam checks are on <a href="rental-before-you-arrive.html">how to line up a rental before you arrive</a>. Area context is in the <a href="relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a>. For Burnaby, see <a href="relocating-to-burnaby.html">Relocating to Burnaby, BC</a>.</p>
     """
     body += _section(
         "when",
@@ -1968,10 +1969,180 @@ def _moving_from_ontario():
     return filename, html
 
 
+def _headshot():
+    return f'''<figure class="hero-photo">
+      {picture("assets/img/devin-headshot", (480, 800), 800, 1000, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "hero-img", eager=True, sizes_attr="(max-width: 959px) 100vw, 46vw")}
+      <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
+    </figure>'''
+
+
+def _relocating_to_burnaby():
+    """Burnaby relocation page. Neighbourhood cards stay factual: SkyTrain line or 'Details coming soon'."""
+    filename = "relocating-to-burnaby.html"
+    title = "Relocating to Burnaby, BC | Relocation Realtor &amp; Rental Help | Devin Desaulniers"
+    desc = "Moving to Burnaby? I help newcomers rent before they arrive or buy a first home in Burnaby and Tri-Cities, BC. Book a free 15-minute call."
+    book = f'<a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a>'
+    book_light = f'<a class="btn btn-light" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a>'
+    phone_outline = f'<a class="btn btn-outline" href="{TEL}">{I["phone"]} {PHONE}</a>'
+    email_outline = f'<a class="btn btn-outline" href="mailto:{EMAIL}">{EMAIL}</a>'
+    hoods = [
+        ("Metrotown", "Expo Line"),
+        ("Brentwood", "Millennium Line"),
+        ("Edmonds", "Expo Line"),
+        ("Lougheed", "Millennium Line; connects to Expo Line", "Burnaby side, next to Burquitlam"),
+        ("Burnaby Heights / The Heights", None),
+        ("Capitol Hill", None),
+        ("SFU / UniverCity", None),
+    ]
+    cards = []
+    for item in hoods:
+        name, line = item[0], item[1]
+        place = item[2] if len(item) > 2 else ""
+        place_html = f"<p>{place}</p>" if place else ""
+        if line:
+            note = f'<p class="transit">{line}</p>'
+        else:
+            note = "<p><em>Details coming soon</em></p>"
+        cards.append(f'<article class="area-card"><h3>{name}</h3>{place_html}{note}</article>')
+    rent = (
+        "<p>I shortlist rentals and view them for you, with live video walkthroughs if you're still out of province. "
+        "I help you put together a strong application and go over the lease with you before you sign. "
+        'My fee is $1,500 total + GST. See the <a href="tenants.html">relocation rental service</a>.</p>'
+    )
+    buy = (
+        '<p>I\'ll help you sort out neighbourhood fit, commute, schools, strata documents and the offer. '
+        'See the <a href="first-time-home-buyers.html">first-time home buyer guide</a>.</p>'
+    )
+    ways = f'''<div class="card-grid-2">
+      <article class="card"><div class="icon">{I["key"]}</div><h3>Rent first</h3>{rent}</article>
+      <article class="card"><div class="icon">{I["home"]}</div><h3>Buy</h3>{buy}</article>
+    </div>'''
+    body = _section(
+        "ways", "How I help", "Two ways I help", ways,
+    ).replace("container narrow-wide", "container", 1)
+    body += _section(
+        "neighbourhoods", "Neighbourhoods", "Burnaby neighbourhoods at a glance",
+        '<p>Each part of Burnaby feels different, so here\'s a quick look at a few of them.</p>'
+        f'<div class="area-grid">{"".join(cards)}</div>',
+        paper=True,
+    ).replace("container narrow-wide", "container", 1)
+    compare = '''<div class="table-wrap" role="region" aria-label="Burnaby and Tri-Cities, BC side by side">
+      <table class="price-table">
+        <caption>SkyTrain, housing mix, and how the two areas sit next to each other.</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Burnaby</th><th scope="col">Tri-Cities, BC</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">SkyTrain access</th>
+            <td>Expo Line and Millennium Line stations.</td>
+            <td>Millennium Line stations in Coquitlam and Port Moody. Port Coquitlam has a West Coast Express station and no SkyTrain station.</td>
+          </tr>
+          <tr>
+            <th scope="row">Housing mix</th>
+            <td>Towers near several SkyTrain stations, and townhouses and houses farther from the stations.</td>
+            <td>Towers near some stations, and townhouses and houses in other neighbourhoods.</td>
+          </tr>
+          <tr>
+            <th scope="row">Feel</th>
+            <td>A city between Vancouver and the Tri-Cities, BC, with station areas and house streets in the same city.</td>
+            <td>Three cities beside Burnaby: Coquitlam, Port Coquitlam and Port Moody.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Guides for the Tri-Cities, BC: the <a href="coquitlam.html">Coquitlam</a> guide, the <a href="port-moody.html">Port Moody</a> guide and the <a href="port-coquitlam.html">Port Coquitlam</a> guide.</p>'''
+    body += _section(
+        "compare", "Side by side", "Burnaby and Tri-Cities, BC side by side", compare,
+    ).replace("container narrow-wide", "container", 1)
+    faq = [
+        ("Can someone help me find a rental in Burnaby before I move?",
+         "<p>Yes. I view rentals for you and help you apply, so you can sign a lease before you land.</p>"),
+        ("Do I need a realtor to rent in Burnaby?",
+         "<p>No, you don't. But the property manager on a listing works for the landlord. With your own agent, someone is on your side when you compare units and go over the lease.</p>"),
+        ("Is Burnaby or Coquitlam better for newcomers?",
+         '<p>It depends on your commute and budget. <a href="contact.html#qualify">Book a free 15-minute call</a> and I\'ll walk you through both.</p>'),
+        ("Can I buy a home in Burnaby as a newcomer to Canada?",
+         '<p>It depends on your status. Foreign-buyer rules apply, so check your eligibility with a lawyer before you start. More on my <a href="newcomer-buyers.html">newcomer buyer page</a>.</p>'),
+        ("What areas near Burnaby do you also cover?",
+         '<p><a href="coquitlam.html">Coquitlam</a>, <a href="port-coquitlam.html">Port Coquitlam</a>, <a href="port-moody.html">Port Moody</a> and the rest of Greater Vancouver.</p>'),
+    ]
+    sources = _sources(
+        "SkyTrain line names follow TransLink. This page does not quote prices or rents.",
+        [("SkyTrain", "https://www.translink.ca/schedules-and-maps/skytrain", "TransLink")],
+    )
+    cta = _cta(
+        "Book a free 15-minute call",
+        f'Call or text <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>. Devin Desaulniers, Real Estate Associate with Axford Real Estate.',
+        book_light + _phone_row().replace("Email Devin", EMAIL).replace(f"Call or text {PHONE}", PHONE),
+    ).replace(
+        '<section class="section section--night cta-band">',
+        '<section class="section section--night cta-band" id="intake" data-sticky-hide>',
+        1,
+    )
+    crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://devindesaulniers.ca/"},
+            {"@type": "ListItem", "position": 2, "name": "Relocating to Burnaby, BC",
+             "item": "https://devindesaulniers.ca/relocating-to-burnaby.html"},
+        ],
+    }
+    webpage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Relocating to Burnaby, BC",
+        "url": "https://devindesaulniers.ca/relocating-to-burnaby.html",
+        "description": desc,
+        "isPartOf": {"@type": "WebSite", "name": "Devin Desaulniers", "url": "https://devindesaulniers.ca/"},
+        "about": {"@id": "https://devindesaulniers.ca/#devin-desaulniers"},
+    }
+    extra = (
+        '<script type="application/ld+json">\n' + json.dumps(webpage, indent=2, ensure_ascii=False) + "\n</script>\n"
+        + '<script type="application/ld+json">\n' + json.dumps(crumb, indent=2, ensure_ascii=False) + "\n</script>\n"
+    )
+    sticky = f'''<div class="sticky-cta sticky-cta--book" data-sticky-cta>
+  <a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call</a>
+  <a class="sc-call" href="{TEL}" aria-label="Call Devin at {PHONE}">{I["phone"]}</a>
+  <div class="sc-text"><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+</div>'''
+    html = head(
+        title, desc, "area-guide", page_url=filename, body_class="has-sticky",
+        extra_head=faq_jsonld(faq) + "\n" + extra,
+        agent_knows=["Burnaby relocation", "Relocation rentals", "First-time home buying"],
+    )
+    html += f'''
+<section class="hero" data-sticky-hide>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Relocation guide · Burnaby</span>
+      <h1>Relocating to Burnaby, BC: Your Local Relocation Agent</h1>
+      <p class="lead">Moving to Burnaby, BC for work, school or family? I'm Devin Desaulniers, a Real Estate Associate with Axford Real Estate in Port Moody.</p>
+      <p>I help people relocating to Greater Vancouver in two ways. I can line up a rental before you arrive, and I work for you, the tenant, not the landlord. Or I can help you buy your first home in Burnaby, Coquitlam, Port Coquitlam or Port Moody.</p>
+      <div class="btn-row">{book}{phone_outline}{email_outline}</div>
+    </div>
+  </div>
+  {_headshot()}
+</section>
+{page_nav([("ways", "Two ways I help"), ("neighbourhoods", "Neighbourhoods"), ("compare", "Side by side"), ("faq", "FAQ")])}
+<article class="guide">
+{body}
+{_acc_faq("Burnaby relocation questions", faq)}
+{sources}
+</article>
+{cta}
+{sticky}
+'''
+    html += foot()
+    assert_copy(html, filename)
+    return filename, html
+
+
 def write_pages():
     for item in TENANT_FAQ_PREPEND:
         assert_copy(item[0] + item[1], "tenants FAQ")
     for item in RENT_FAQS:
         assert_copy(item[0] + item[1], "rent FAQ")
-    pages = [_burquitlam(), _port_moody(), _port_coquitlam(), _newcomer(), _rental_before(), _moving_from_ontario(), _relocation_compare(), _first_time(), _coquitlam(), _coquitlam_condo(), _newcomer_buyers()]
+    pages = [_relocating_to_burnaby(), _burquitlam(), _port_moody(), _port_coquitlam(), _newcomer(), _rental_before(), _moving_from_ontario(), _relocation_compare(), _first_time(), _coquitlam(), _coquitlam_condo(), _newcomer_buyers()]
     return pages
