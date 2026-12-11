@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 10 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>What a 2-bedroom apartment costs in every province</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-11-what-rent-costs-in-every-province.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-11-what-rent-costs-in-every-province.html</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Renting</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>CMHC's October 2026 survey puts B.C.'s average purpose-built 2-bedroom at $2,092 a month, second highest in Canada. The Canada-wide average is $1,597.</description>
+  </item>
   <item>
     <title>Moving to Anmore, BC or Belcarra: a newcomer guide</title>
     <link>https://devindesaulniers.ca/blog/2026-12-10-moving-to-anmore-belcarra-bc-newcomers.html</link>
@@ -267,15 +276,6 @@
     <category>Market news</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>On November 18, Kalibrate put regular gas in Vancouver at 183.7¢/L, second to Victoria at 186.3¢. A 60 L tank still costs about $39 more than in Edmonton. What that means if you're moving to the Tri-Cities, BC.</description>
-  </item>
-  <item>
-    <title>What is winter in the Tri-Cities, BC like?</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-20-winter-in-the-tri-cities-bc-weather-guide.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-20-winter-in-the-tri-cities-bc-weather-guide.html</guid>
-    <pubDate>Fri, 20 Nov 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Winter in the Tri-Cities, BC is mild and wet. Port Moody Glenayre’s 1971–2000 normals put a typical January day at 3.0°C, with 1,955.3 mm of precipitation a year, mostly rain. A newcomer checklist for tires, sidewalks, damp and outages.</description>
   </item>
 </channel>
 </rss>
