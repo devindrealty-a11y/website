@@ -171,7 +171,6 @@ button.btn{font-family:var(--font-head)}
 .nav-drop.is-open > .nav-drop-panel{display:block}
 .nav-drop-panel a{display:flex;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);font-family:var(--font-head);font-size:1.05rem;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none}
 .nav-drop-panel a[aria-current="page"]{color:var(--blue-dark)}
-.nav-drop-label{margin:10px 0 0;padding:12px 0 2px;border-top:1px solid var(--line);font-family:var(--font-head);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
 .nav-phone{display:flex;align-items:center;gap:10px;min-height:56px;margin-top:18px;font-family:var(--font-head);font-weight:600;color:var(--ink);text-decoration:none}
 .nav-phone svg{width:20px;height:20px;color:var(--blue-dark)}
 .nav-cta{width:100%;margin-top:8px}
@@ -195,7 +194,6 @@ html.nav-open .sticky-cta{display:none}
   .site-header:not(.nav-long) .nav-drop-panel a:hover,.site-header:not(.nav-long) .nav-drop-panel a:focus-visible{background:var(--blue-50)}
   .site-header:not(.nav-long) .nav-drop-panel a::after{content:none}
   .site-header:not(.nav-long) .nav-drop--align-end > .nav-drop-panel{left:auto;right:0}
-  .site-header:not(.nav-long) .nav-drop-label{margin:6px 4px 0;padding:10px 12px 4px}
   .site-header:not(.nav-long) .nav-phone{display:none}
   .site-header:not(.nav-long) .nav-cta{width:auto;min-height:44px;margin:0 0 0 14px;padding:0 20px}
   .site-header:not(.nav-long) .nav-toggle,.site-header:not(.nav-long) .header-call{display:none}
@@ -220,7 +218,6 @@ html.nav-open .sticky-cta{display:none}
   .nav-long .nav-drop-panel a{min-height:44px;padding:8px 12px;border:0;border-radius:var(--radius-sm);font-size:.9rem}
   .nav-long .nav-drop-panel a::after{content:none}
   .nav-long .nav-drop--align-end > .nav-drop-panel{left:auto;right:0}
-  .nav-long .nav-drop-label{margin:6px 4px 0;padding:10px 12px 4px}
   .nav-long .nav-phone{display:none}
   .nav-long .nav-cta{width:auto;min-height:44px;margin:0 0 0 8px;padding:0 16px}
   .nav-long .nav-toggle,.nav-long .header-call{display:none}

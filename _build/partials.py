@@ -252,15 +252,18 @@ def _nav_drop(drop_id, label, items, root, current):
 # NEIGHBOURHOOD_PREVIEW = False (the committed default) links each city to its
 # movingto*.com relocation site. Those domains are the real targets. They are
 # not live yet.
-# NEIGHBOURHOOD_PREVIEW = True links the same five items to the GitHub Pages
+# NEIGHBOURHOOD_PREVIEW = True links the same items to the GitHub Pages
 # previews under NEIGHBOURHOOD_PREVIEW_BASE. Set it True, then rebuild
 # (`cd _build && python3 build.py`) to preview. Set it back to False before
 # committing. Do not commit True.
 #
 # Order is the menu order. Change a URL here only; every page nav is generated
-# from this list. GoatCounter counts a click when count.js sees
-# data-goatcounter-click (same attribute as the tenant CTA and the Ontario
-# guide download). Event names stay the same in either switch position.
+# from this list. Comment a row out to hide that city, and uncomment it to put
+# it back. GoatCounter counts a click when count.js sees data-goatcounter-click
+# (same attribute as the tenant CTA and the Ontario guide download). Event
+# names stay the same in either switch position.
+# On-site city guides stay in the footer and on the Buyers page. They are not
+# in this menu.
 NEIGHBOURHOOD_PREVIEW = False
 NEIGHBOURHOOD_PREVIEW_BASE = "https://devindrealty-a11y.github.io/movingto-preview/"
 # (label, production URL, preview path under NEIGHBOURHOOD_PREVIEW_BASE, event name)
@@ -268,23 +271,10 @@ NEIGHBOURHOODS = [
     ("Coquitlam", "https://movingtocoquitlam.com/", "coquitlam/", "nav-neighbourhood-coquitlam"),
     ("Port Moody", "https://movingtoportmoody.com/", "port-moody/", "nav-neighbourhood-port-moody"),
     ("Port Coquitlam", "https://movingtoportcoquitlam.com/", "port-coquitlam/", "nav-neighbourhood-port-coquitlam"),
-    ("Burnaby", "https://movingtoburnaby.com/", "burnaby/", "nav-neighbourhood-burnaby"),
+    # Burnaby is held back for now. Uncomment to show it between Port Coquitlam and Greater Vancouver.
+    # ("Burnaby", "https://movingtoburnaby.com/", "burnaby/", "nav-neighbourhood-burnaby"),
     ("Greater Vancouver", "https://movingtogreatervancouver.com/", "greater-vancouver/", "nav-neighbourhood-greater-vancouver"),
 ]
-# On-site city and neighbourhood pages. There is no neighbourhoods dropdown
-# today and no Burnaby guide page. These stay in this menu, the footer, and
-# the Buyers page (#neighbourhoods) so the shorter guides remain reachable
-# while the five cities above point at the separate relocation sites.
-# (href, label, current-page key). Greater Vancouver's on-site page is also
-# "Relocation services" under Renting; that item keeps the current-page mark.
-ONSITE_NEIGHBOURHOOD_GUIDES = [
-    ("coquitlam.html", "Coquitlam guide", "hood-coquitlam"),
-    ("port-moody.html", "Port Moody guide", "hood-port-moody"),
-    ("port-coquitlam.html", "Port Coquitlam guide", "hood-port-coquitlam"),
-    ("burquitlam-neighbourhood-guide.html", "Burquitlam guide", "hood-burquitlam"),
-    ("relocating-to-greater-vancouver.html", "Greater Vancouver guide", "hood-greater-vancouver"),
-]
-_HOOD_PAGE_KEYS = {href: key for href, _label, key in ONSITE_NEIGHBOURHOOD_GUIDES if key != "hood-greater-vancouver"}
 
 
 def neighbourhood_href(prod_url, preview_path):
@@ -303,21 +293,12 @@ def _nav_neighbourhood_external(label, href, event):
     )
 
 
-def _nav_neighbourhoods(root, current):
-    external = "".join(
+def _nav_neighbourhoods(_root, _current):
+    links = "".join(
         _nav_neighbourhood_external(label, neighbourhood_href(prod, preview), event)
         for label, prod, preview, event in NEIGHBOURHOODS
     )
-    guides = "".join(
-        _nav_a(root, href, text, key, current) for href, text, key in ONSITE_NEIGHBOURHOOD_GUIDES
-    )
-    current_cls = " is-current" if any(key == current for _href, _text, key in ONSITE_NEIGHBOURHOOD_GUIDES) else ""
-    links = (
-        external
-        + '<p class="nav-drop-label" id="nav-neighbourhoods-onsite">Guides on this site</p>'
-        + f'<div role="group" aria-labelledby="nav-neighbourhoods-onsite">{guides}</div>'
-    )
-    return _nav_drop_wrap("nav-neighbourhoods", "Neighbourhoods", links, current_cls, " nav-drop--align-end")
+    return _nav_drop_wrap("nav-neighbourhoods", "Neighbourhoods", links, "", " nav-drop--align-end")
 
 
 def nav_links_html(root, current):
@@ -351,10 +332,9 @@ def nav_links_html(root, current):
 
 
 def nav_current_key(active, page_url=""):
-    path = (page_url or "").split("#", 1)[0].split("?", 1)[0].strip("/")
-    name = path.rsplit("/", 1)[-1]
-    if name in _HOOD_PAGE_KEYS:
-        return _HOOD_PAGE_KEYS[name]
+    # page_url is accepted so head() can pass it. Neighbourhood links are
+    # external, so a city guide on this site does not mark that menu current.
+    del page_url
     mapped = {
         "home": "home",
         "buyers": "buyers",

@@ -28,16 +28,16 @@ cd _build && python3 build.py
 (Or edit the HTML files directly if you prefer — just don't re-run the build afterwards.)
 
 ## Neighbourhoods menu
-The header item **Neighbourhoods** is built from `NEIGHBOURHOODS` in `_build/partials.py`. That list is the only place the five city links are written. Order: Coquitlam, Port Moody, Port Coquitlam, Burnaby, Greater Vancouver. Each click is a GoatCounter event (`data-goatcounter-click="nav-neighbourhood-…"`, title `Neighbourhoods menu: …`). count.js already counts that attribute; the same pattern is used for the tenant call-to-action and the Ontario guide download. The links open in the same tab.
+The header item **Neighbourhoods** is built from `NEIGHBOURHOODS` in `_build/partials.py`. That list is the only place these city links are written. Order: Coquitlam, Port Moody, Port Coquitlam, Greater Vancouver. Burnaby is commented out in that list; uncomment that row to put it back between Port Coquitlam and Greater Vancouver. Each click is a GoatCounter event (`data-goatcounter-click="nav-neighbourhood-…"`, title `Neighbourhoods menu: …`). count.js already counts that attribute; the same pattern is used for the tenant call-to-action and the Ontario guide download. The links open in the same tab.
 
 **Switch.** `NEIGHBOURHOOD_PREVIEW` sits directly above that list.
 
-- `False` (committed default): the real domains `https://movingtocoquitlam.com/`, `https://movingtoportmoody.com/`, `https://movingtoportcoquitlam.com/`, `https://movingtoburnaby.com/`, and `https://movingtogreatervancouver.com/`. Those domains are not live yet.
-- `True`: the same five items point at `https://devindrealty-a11y.github.io/movingto-preview/` plus `coquitlam/`, `port-moody/`, `port-coquitlam/`, `burnaby/`, and `greater-vancouver/`.
+- `False` (committed default): the real domains `https://movingtocoquitlam.com/`, `https://movingtoportmoody.com/`, `https://movingtoportcoquitlam.com/`, and `https://movingtogreatervancouver.com/`. The commented Burnaby row is `https://movingtoburnaby.com/`. Those domains are not live yet.
+- `True`: the same items point at `https://devindrealty-a11y.github.io/movingto-preview/` plus `coquitlam/`, `port-moody/`, `port-coquitlam/`, and `greater-vancouver/`. The commented Burnaby preview path is `burnaby/`.
 
 To preview the unpublished sites, set `NEIGHBOURHOOD_PREVIEW = True`, run `cd _build && python3 build.py`, and look at the menu. Set it back to `False` and rebuild before committing. Do not commit `True`.
 
-Under **Guides on this site** in the same menu: `coquitlam.html`, `port-moody.html`, `port-coquitlam.html`, `burquitlam-neighbourhood-guide.html`, and `relocating-to-greater-vancouver.html`. There is no Burnaby guide on this site. The Buyers page section `#neighbourhoods` (Coquitlam, Port Coquitlam, Port Moody, Anmore and Belcarra) stays where it is, and the footer links to the same guides. The Axford brokerage bar is not part of this menu.
+The on-site guides (`coquitlam.html`, `port-moody.html`, `port-coquitlam.html`, `burquitlam-neighbourhood-guide.html`, `relocating-to-greater-vancouver.html`) stay in the footer and on the Buyers page (`#neighbourhoods`). They are not in this menu. The Axford brokerage bar is not part of this menu.
 
 No placeholders remain: the footer disclaimer, the privacy page (`privacy.html`, built from `PRIVACY_URL` / `privacy` in `_build/build.py`), the Axford disclosure in the tenant FAQ, the buyer services list and the neighbourhood notes are all written. If you add or change a form, the chat widget or another third-party service, update `privacy.html` to match.
 
