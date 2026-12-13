@@ -230,21 +230,98 @@ def _nav_a(root, href, label, key, current):
     return f'<a href="{root}{href}"{cur}>{label}</a>'
 
 
-def _nav_drop(drop_id, label, items, root, current):
-    """items: (href, label, key). Selling links point at selling.html, built in a separate PR."""
-    current_cls = " is-current" if any(key == current for _, _, key in items) else ""
-    links = "".join(_nav_a(root, href, text, key, current) for href, text, key in items)
+def _nav_drop_wrap(drop_id, label, links, current_cls="", extra_cls=""):
     return (
-        f'<div class="nav-drop{current_cls}">'
+        f'<div class="nav-drop{current_cls}{extra_cls}">'
         f'<button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="{drop_id}">'
-        f'<span>{label}</span>{NAV_CHEVRON}</button>'
-        f'<div class="nav-drop-panel" id="{drop_id}" role="group" aria-label="{label}">{links}</div>'
+        f'<span>{_h.escape(label)}</span>{NAV_CHEVRON}</button>'
+        f'<div class="nav-drop-panel" id="{drop_id}" role="group" aria-label="{_h.escape(label)}">{links}</div>'
         f'</div>'
     )
 
 
+def _nav_drop(drop_id, label, items, root, current):
+    """items: (href, label, key). Selling links point at selling.html, built in a separate PR."""
+    current_cls = " is-current" if any(key == current for _, _, key in items) else ""
+    links = "".join(_nav_a(root, href, text, key, current) for href, text, key in items)
+    return _nav_drop_wrap(drop_id, label, links, current_cls)
+
+
+# Neighbourhoods menu. One list, one switch.
+#
+# NEIGHBOURHOOD_PREVIEW = False (the committed default) links each city to its
+# movingto*.com relocation site. Those domains are the real targets. They are
+# not live yet.
+# NEIGHBOURHOOD_PREVIEW = True links the same five items to the GitHub Pages
+# previews under NEIGHBOURHOOD_PREVIEW_BASE. Set it True, then rebuild
+# (`cd _build && python3 build.py`) to preview. Set it back to False before
+# committing. Do not commit True.
+#
+# Order is the menu order. Change a URL here only; every page nav is generated
+# from this list. GoatCounter counts a click when count.js sees
+# data-goatcounter-click (same attribute as the tenant CTA and the Ontario
+# guide download). Event names stay the same in either switch position.
+NEIGHBOURHOOD_PREVIEW = False
+NEIGHBOURHOOD_PREVIEW_BASE = "https://devindrealty-a11y.github.io/movingto-preview/"
+# (label, production URL, preview path under NEIGHBOURHOOD_PREVIEW_BASE, event name)
+NEIGHBOURHOODS = [
+    ("Coquitlam", "https://movingtocoquitlam.com/", "coquitlam/", "nav-neighbourhood-coquitlam"),
+    ("Port Moody", "https://movingtoportmoody.com/", "port-moody/", "nav-neighbourhood-port-moody"),
+    ("Port Coquitlam", "https://movingtoportcoquitlam.com/", "port-coquitlam/", "nav-neighbourhood-port-coquitlam"),
+    ("Burnaby", "https://movingtoburnaby.com/", "burnaby/", "nav-neighbourhood-burnaby"),
+    ("Greater Vancouver", "https://movingtogreatervancouver.com/", "greater-vancouver/", "nav-neighbourhood-greater-vancouver"),
+]
+# On-site city and neighbourhood pages. There is no neighbourhoods dropdown
+# today and no Burnaby guide page. These stay in this menu, the footer, and
+# the Buyers page (#neighbourhoods) so the shorter guides remain reachable
+# while the five cities above point at the separate relocation sites.
+# (href, label, current-page key). Greater Vancouver's on-site page is also
+# "Relocation services" under Renting; that item keeps the current-page mark.
+ONSITE_NEIGHBOURHOOD_GUIDES = [
+    ("coquitlam.html", "Coquitlam guide", "hood-coquitlam"),
+    ("port-moody.html", "Port Moody guide", "hood-port-moody"),
+    ("port-coquitlam.html", "Port Coquitlam guide", "hood-port-coquitlam"),
+    ("burquitlam-neighbourhood-guide.html", "Burquitlam guide", "hood-burquitlam"),
+    ("relocating-to-greater-vancouver.html", "Greater Vancouver guide", "hood-greater-vancouver"),
+]
+_HOOD_PAGE_KEYS = {href: key for href, _label, key in ONSITE_NEIGHBOURHOOD_GUIDES if key != "hood-greater-vancouver"}
+
+
+def neighbourhood_href(prod_url, preview_path):
+    """The URL the Neighbourhoods menu should use for one city."""
+    if NEIGHBOURHOOD_PREVIEW:
+        return NEIGHBOURHOOD_PREVIEW_BASE + preview_path
+    return prod_url
+
+
+def _nav_neighbourhood_external(label, href, event):
+    title = "Neighbourhoods menu: " + label
+    return (
+        f'<a href="{_h.escape(href, quote=True)}" '
+        f'data-goatcounter-click="{_h.escape(event, quote=True)}" '
+        f'data-goatcounter-title="{_h.escape(title, quote=True)}">{_h.escape(label)}</a>'
+    )
+
+
+def _nav_neighbourhoods(root, current):
+    external = "".join(
+        _nav_neighbourhood_external(label, neighbourhood_href(prod, preview), event)
+        for label, prod, preview, event in NEIGHBOURHOODS
+    )
+    guides = "".join(
+        _nav_a(root, href, text, key, current) for href, text, key in ONSITE_NEIGHBOURHOOD_GUIDES
+    )
+    current_cls = " is-current" if any(key == current for _href, _text, key in ONSITE_NEIGHBOURHOOD_GUIDES) else ""
+    links = (
+        external
+        + '<p class="nav-drop-label" id="nav-neighbourhoods-onsite">Guides on this site</p>'
+        + f'<div role="group" aria-labelledby="nav-neighbourhoods-onsite">{guides}</div>'
+    )
+    return _nav_drop_wrap("nav-neighbourhoods", "Neighbourhoods", links, current_cls, " nav-drop--align-end")
+
+
 def nav_links_html(root, current):
-    """Top level: Home, Buying, Selling, Renting, Blog. Contact stays the header button."""
+    """Top level: Home, Buying, Selling, Renting, Neighbourhoods, Blog. Contact stays the header button."""
     buying = [
         ("buyers.html", "Buyers overview", "buyers"),
         ("first-time-home-buyers.html", "First-time home buyers", "ftb"),
@@ -268,11 +345,16 @@ def nav_links_html(root, current):
         _nav_drop("nav-buying", "Buying", buying, root, current),
         _nav_drop("nav-selling", "Selling", selling, root, current),
         _nav_drop("nav-renting", "Renting", renting, root, current),
+        _nav_neighbourhoods(root, current),
         _nav_a(root, "blog/", "Blog", "blog", current),
     ])
 
 
-def nav_current_key(active):
+def nav_current_key(active, page_url=""):
+    path = (page_url or "").split("#", 1)[0].split("?", 1)[0].strip("/")
+    name = path.rsplit("/", 1)[-1]
+    if name in _HOOD_PAGE_KEYS:
+        return _HOOD_PAGE_KEYS[name]
     mapped = {
         "home": "home",
         "buyers": "buyers",
@@ -373,8 +455,9 @@ class _HtmlPage(str):
 
 def head(title, desc, active, og_image="assets/img/og-default.png", page_url="", body_class="", extra_head="", root="", og_type="website", show_tenant_bar=True, agent_same_as=None, agent_knows=None, agent_description=None):
     """root: relative prefix back to the site root ("" for top-level pages, "../" for pages in blog/)."""
-    links = nav_links_html(root, nav_current_key(active))
-    # Five top-level items plus the Contact button. No nav-long squeeze.
+    links = nav_links_html(root, nav_current_key(active, page_url))
+    # Home, Buying, Selling, Renting, Neighbourhoods, Blog, plus the Contact button.
+    # No nav-long squeeze. The Axford brokerage bar above this row is separate.
     header_cls = "site-header"
     bar_url = page_url or ("index.html" if active == "home" else "")
     tenant_bar = tenant_cta_bar(root, bar_url) if (show_tenant_bar and page_keeps_tenant_bar(bar_url)) else ""
