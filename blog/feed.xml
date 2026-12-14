@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Fri, 11 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>What a 2-bedroom actually costs in Metro Vancouver</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-14-what-a-2-bedroom-costs-in-metro-vancouver.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-14-what-a-2-bedroom-costs-in-metro-vancouver.html</guid>
+    <pubDate>Mon, 14 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Renting</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>November 2026 average asking rent for a 2-bedroom was $3,220 in Vancouver and $2,609 in Coquitlam, $611 a month less. Surrey was $2,187. Port Moody, Port Coquitlam and Richmond have no published figure.</description>
+  </item>
   <item>
     <title>What a 2-bedroom apartment costs in every province</title>
     <link>https://devindesaulniers.ca/blog/2026-12-11-what-rent-costs-in-every-province.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Living near Coquitlam Central Station puts the mall, a large bus exchange and the weekday West Coast Express beside Millennium Line SkyTrain. The commuter train to Waterfront is 30 minutes.</description>
-  </item>
-  <item>
-    <title>Is Port Moody a good place to live?</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-23-is-port-moody-a-good-place-to-live.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-23-is-port-moody-a-good-place-to-live.html</guid>
-    <pubDate>Mon, 23 Nov 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Is Port Moody a good place to live? The draw is the inlet, trails and SkyTrain in a smaller city in the Tri-Cities, BC. The trade-offs are steep hills, a small purpose-built rental stock and a zone 3 commute.</description>
   </item>
 </channel>
 </rss>
