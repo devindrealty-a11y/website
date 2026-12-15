@@ -75,7 +75,7 @@ FortisBC Energy lists Port Moody in its gas service area. A meter is a separate 
 
 ## Water, carts and internet
 
-The [City of Port Moody](https://www.portmoody.ca/home-and-property/property-taxes-and-utility-fees/) bills water, sewer, recycling, green waste, glass and garbage on a utility bill, separate from property tax. Utility bills are due in February and property taxes in July. The [2026 bill](https://www.portmoody.ca/home-and-property/property-taxes-and-utility-fees/utility-bills/) is due Friday, February 27, then a 5% penalty, and another 5% after March 31. Change the notice address through BC Assessment, and ask what the rent includes.
+The [City of Port Moody](https://www.portmoody.ca/home-and-property/property-taxes-and-utility-fees/) bills water, sewer, recycling, green waste, glass and garbage on a utility bill, separate from property tax. Utility bills are due in February and property taxes in July. The [2026 bill](https://www.portmoody.ca/home-and-property/property-taxes-and-utility-fees/utility-bills/) is due Friday, February 27, 2026, then a 5% penalty, and another 5% after March 31, 2026. Change the notice address through BC Assessment, and ask what the rent includes.
 
 2026 yearly totals on that bill: **$1,892** single-family, **$1,662** townhouse, **$1,116** for a condo with full collection, and **$864** for water and sewer only. Those are not a monthly rent. A water-and-sewer-only apartment is not on full city collection.
 
