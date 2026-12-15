@@ -177,7 +177,7 @@ button.btn{font-family:var(--font-head)}
 html.nav-open{overflow:hidden}
 html.nav-open .sticky-cta{display:none}
 
-/* Desktop nav. Home, Buying, Selling, Renting, Blog, and the Contact button fit from 1024px. */
+/* Desktop nav. Home, Buying, Selling, Renting, Neighbourhoods, Blog, and the Contact button fit from 1024px. */
 @media (min-width:1024px){
   .site-header:not(.nav-long) .header-inner{min-height:70px;gap:24px}
   .site-header:not(.nav-long) .brand img{height:42px}
@@ -189,10 +189,11 @@ html.nav-open .sticky-cta{display:none}
   .site-header:not(.nav-long) .nav-links > a::after,.site-header:not(.nav-long) .nav-drop-btn::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;width:auto;height:2px;margin:0;border-radius:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
   .site-header:not(.nav-long) .nav-links > a:hover::after,.site-header:not(.nav-long) .nav-links > a[aria-current="page"]::after,.site-header:not(.nav-long) .nav-drop:hover > .nav-drop-btn::after,.site-header:not(.nav-long) .nav-drop.is-open > .nav-drop-btn::after,.site-header:not(.nav-long) .nav-drop.is-current > .nav-drop-btn::after{transform:scaleX(1)}
   .site-header:not(.nav-long) .nav-drop-panel{position:absolute;top:calc(100% - 4px);left:0;z-index:70;display:none;min-width:248px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .site-header:not(.nav-long) .nav-drop:hover > .nav-drop-panel,.site-header:not(.nav-long) .nav-drop:focus-within > .nav-drop-panel,.site-header:not(.nav-long) .nav-drop.is-open > .nav-drop-panel{display:block}
+  .site-header:not(.nav-long) .nav-drop:hover > .nav-drop-panel,.site-header:not(.nav-long) .nav-drop.is-open > .nav-drop-panel{display:block}
   .site-header:not(.nav-long) .nav-drop-panel a{min-height:44px;padding:8px 12px;border:0;border-radius:var(--radius-sm);font-size:.9rem;white-space:nowrap}
   .site-header:not(.nav-long) .nav-drop-panel a:hover,.site-header:not(.nav-long) .nav-drop-panel a:focus-visible{background:var(--blue-50)}
   .site-header:not(.nav-long) .nav-drop-panel a::after{content:none}
+  .site-header:not(.nav-long) .nav-drop--align-end > .nav-drop-panel{left:auto;right:0}
   .site-header:not(.nav-long) .nav-phone{display:none}
   .site-header:not(.nav-long) .nav-cta{width:auto;min-height:44px;margin:0 0 0 14px;padding:0 20px}
   .site-header:not(.nav-long) .nav-toggle,.site-header:not(.nav-long) .header-call{display:none}
@@ -213,9 +214,10 @@ html.nav-open .sticky-cta{display:none}
   .nav-long .nav-links > a::after,.nav-long .nav-drop-btn::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;width:auto;height:2px;margin:0;border-radius:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
   .nav-long .nav-links > a:hover::after,.nav-long .nav-links > a[aria-current="page"]::after,.nav-long .nav-drop:hover > .nav-drop-btn::after,.nav-long .nav-drop.is-open > .nav-drop-btn::after,.nav-long .nav-drop.is-current > .nav-drop-btn::after{transform:scaleX(1)}
   .nav-long .nav-drop-panel{position:absolute;top:calc(100% - 4px);left:0;z-index:70;display:none;min-width:248px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .nav-long .nav-drop:hover > .nav-drop-panel,.nav-long .nav-drop:focus-within > .nav-drop-panel,.nav-long .nav-drop.is-open > .nav-drop-panel{display:block}
+  .nav-long .nav-drop:hover > .nav-drop-panel,.nav-long .nav-drop.is-open > .nav-drop-panel{display:block}
   .nav-long .nav-drop-panel a{min-height:44px;padding:8px 12px;border:0;border-radius:var(--radius-sm);font-size:.9rem}
   .nav-long .nav-drop-panel a::after{content:none}
+  .nav-long .nav-drop--align-end > .nav-drop-panel{left:auto;right:0}
   .nav-long .nav-phone{display:none}
   .nav-long .nav-cta{width:auto;min-height:44px;margin:0 0 0 8px;padding:0 16px}
   .nav-long .nav-toggle,.nav-long .header-call{display:none}

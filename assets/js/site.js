@@ -19,12 +19,23 @@
   }
 
   // Dropdowns: click and keyboard everywhere, hover on desktop via CSS.
+  // aria-expanded follows what is actually open: pinned (.is-open) or, on
+  // desktop, the pointer resting on the menu. Click pins and unpins. Hover
+  // alone does not pin, so the panel closes when the pointer leaves.
+  function desktopNav() {
+    return window.matchMedia('(min-width: 1024px)').matches;
+  }
+  function syncDrop(drop) {
+    var btn = drop.querySelector('.nav-drop-btn');
+    if (!btn) return;
+    var shown = drop.classList.contains('is-open') || (desktopNav() && drop.matches(':hover'));
+    btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
+  }
   function closeDrops(except) {
     document.querySelectorAll('.nav-drop.is-open').forEach(function (drop) {
       if (except && drop === except) return;
       drop.classList.remove('is-open');
-      var btn = drop.querySelector('.nav-drop-btn');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
+      syncDrop(drop);
     });
   }
   document.querySelectorAll('.nav-drop').forEach(function (drop) {
@@ -32,13 +43,13 @@
     if (!btn) return;
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var open = btn.getAttribute('aria-expanded') === 'true';
+      var pinned = drop.classList.contains('is-open');
       closeDrops();
-      if (!open) {
-        drop.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      if (!pinned) drop.classList.add('is-open');
+      document.querySelectorAll('.nav-drop').forEach(syncDrop);
     });
+    drop.addEventListener('mouseenter', function () { syncDrop(drop); });
+    drop.addEventListener('mouseleave', function () { syncDrop(drop); });
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.nav-drop')) closeDrops();
