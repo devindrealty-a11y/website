@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 14 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Coquitlam approves Burke Mountain townhouses and a North Road rental</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-15-burke-mountain-townhouses-north-road-rental.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-15-burke-mountain-townhouses-north-road-rental.html</guid>
+    <pubDate>Tue, 15 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Coquitlam council has given final approval to 48 townhouses at 1378 Pollard Street on Burke Mountain, 41 of them four-bedroom, and on Monday to a six-storey rental at 727 North Road. These homes are not move-in ready.</description>
+  </item>
   <item>
     <title>What a 2-bedroom actually costs in Metro Vancouver</title>
     <link>https://devindesaulniers.ca/blog/2026-12-14-what-a-2-bedroom-costs-in-metro-vancouver.html</link>
@@ -267,15 +276,6 @@
     <category>Renting</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>QUAY Construction, a Vancouver renovation contractor, shared a guide for rental property owners on catching small problems early. Here's their advice, and what it means for renters in the Tri-Cities, BC.</description>
-  </item>
-  <item>
-    <title>Port Coquitlam may pause new multiplex applications</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-24-port-coquitlam-multiplex-application-pause.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-24-port-coquitlam-multiplex-application-pause.html</guid>
-    <pubDate>Tue, 24 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Port Coquitlam council meets tonight with a recommendation to pause new applications that rely on the province's multiplex rules. Nothing has been voted on yet. What that could mean in the Tri-Cities, BC.</description>
   </item>
 </channel>
 </rss>
