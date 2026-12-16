@@ -117,7 +117,6 @@ _SHOTS = {
     "cat-desk": ((480, 800, 1280), 1280, 1706),
     "cat-balcony": ((480, 800, 1280), 1280, 1706),
     "wedding": ((480, 800, 1280), 1280, 854),
-    "hike-lake-rock": ((480, 800, 1280), 1280, 1706),
     "hike-boardwalk": ((480, 800, 1280), 1280, 1706),
     "hike-turquoise-lake": ((480, 800, 1280), 1280, 1706),
     "hike-boat": ((480, 800, 1280), 1280, 1706),
@@ -186,6 +185,8 @@ def _check(html):
         raise SystemExit("about: video comment missing")
     if "coming soon" in plain.lower():
         raise SystemExit("about: coming-soon tile still on the page")
+    if "hike-lake-rock" in html:
+        raise SystemExit("about: shirtless lake photo must not be on the page")
     if "Nemesis Coffee" not in plain or "Black Sugar Coffee House" not in plain:
         raise SystemExit("about: coffee caption missing")
     if "youtube.com/embed" in html or "youtube-nocookie.com/embed/" in html.split(VIDEO_COMMENT, 1)[-1][:800]:
@@ -228,7 +229,6 @@ def render():
             ("wedding", "Devin Desaulniers and his wife on their wedding day, standing forehead to forehead outdoors", wide),
         ]),
         _cluster("hike", "Big hiker. I've done a lot of hikes around BC.", [
-            ("hike-lake-rock", "Devin Desaulniers standing on a rock above a clear green lake on a hike in BC", hike),
             ("hike-boardwalk", "Two people walking a wooden boardwalk through a mountain meadow on a hike in BC", hike),
             ("hike-turquoise-lake", "A rocky path beside a turquoise lake on a hike in BC", hike),
             ("hike-boat", "Devin Desaulniers with a group of hikers on a boat, backpacks beside them", hike),
