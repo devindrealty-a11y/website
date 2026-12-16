@@ -4,6 +4,7 @@ Static site for GitHub Pages, custom domain **https://devindesaulniers.ca/** (CN
 
 Pages:
 - `index.html` — home / profile, with the qualifying form in the contact section
+- `about.html` — Meet Devin. Business photos first (black-and-white headshot, kitchen, Axford), then an Off the clock photo gallery. The video spot stays hidden until a YouTube id is pasted into `data-youtube-id` (see the `VIDEO: paste YouTube ID` comment). Photos live in `assets/img/about/`. No tenant fee on this page.
 - `contact.html` — the same qualifying form, plus phone, email, and brokerage details
 - `buyers.html` — buyer info, neighbourhood guides, "Send me listings" form
 - `home-evaluation.html` — free market evaluation: email and property address

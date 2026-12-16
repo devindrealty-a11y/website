@@ -177,7 +177,7 @@ button.btn{font-family:var(--font-head)}
 html.nav-open{overflow:hidden}
 html.nav-open .sticky-cta{display:none}
 
-/* Desktop nav. Home, Buying, Selling, Renting, Blog, and the Contact button fit from 1024px. */
+/* Desktop nav. Home, About, Buying, Selling, Renting, Blog, and the Contact button fit from 1024px. */
 @media (min-width:1024px){
   .site-header:not(.nav-long) .header-inner{min-height:70px;gap:24px}
   .site-header:not(.nav-long) .brand img{height:42px}
@@ -1569,6 +1569,63 @@ html.dd-chat-open{overflow:hidden}
 .hv-city .card-link{margin-top:auto;color:var(--blue-dark)}
 .hv-city-note{margin:22px 0 0}
 .hv-broker{margin:28px auto 0;max-width:28rem;color:var(--on-night)}
+
+/* ===== Meet Devin (about.html) ===== */
+.about-more{margin-top:28px}
+.meet-hero .lead{margin-bottom:.35em}
+.meet-hello{max-width:35rem;margin:0 0 28px;color:var(--text)}
+.meet-video-slot:has(.meet-video[hidden]){display:none}
+.meet-video{margin:0}
+.meet-video[hidden]{display:none !important}
+.meet-exp-copy{max-width:40rem}
+@media (min-width:960px){
+  .meet-exp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.72fr);gap:72px;align-items:start}
+  .meet-exp .facts{grid-template-columns:1fr;margin-top:2.2rem}
+  .meet-exp .facts li:nth-child(even):not(.fact-wide){padding-left:0;border-left:0}
+}
+.meet-help-layout{display:grid;gap:22px;align-items:start}
+.meet-axford{margin:0}
+.meet-axford img{width:100%;height:auto;border-radius:var(--radius);background:#e4e4e4}
+.meet-axford figcaption{margin-top:10px;font-size:.88rem;line-height:1.4;color:var(--muted)}
+@media (min-width:900px){
+  .meet-help-layout{grid-template-columns:minmax(220px,.7fr) minmax(0,1.45fr);gap:28px}
+  .meet-axford{position:sticky;top:calc(var(--hdr-h) + 24px)}
+}
+.meet-help{display:grid;gap:16px}
+.meet-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:100%;padding:22px 22px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:inherit;text-decoration:none}
+.meet-card:hover{border-color:var(--blue-dark);color:inherit}
+.meet-card-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:8px;border-radius:50%;background:var(--blue-light);color:var(--blue-dark)}
+.meet-card-icon svg{width:22px;height:22px}
+.meet-card-k{font-family:var(--font-head);font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark)}
+.meet-card-t{font-family:var(--font-display);font-weight:500;font-size:clamp(1.45rem,1.2rem + .6vw,1.7rem);line-height:1.15;color:var(--ink)}
+.meet-card-d{font-size:.95rem;line-height:1.45;color:var(--muted)}
+@media (min-width:700px){.meet-help{grid-template-columns:1fr 1fr;gap:20px}}
+.meet-fun{display:grid;gap:clamp(32px,5vw,52px)}
+.meet-cluster,.meet-one{margin:0}
+.meet-mosaic{display:grid;gap:10px}
+.meet-mosaic picture{min-width:0}
+.meet-mosaic img,.meet-one img{width:100%;height:auto;border-radius:var(--radius);background:#e8e8e8}
+.meet-mosaic--pair,.meet-mosaic--cats,.meet-mosaic--hike{grid-template-columns:1fr 1fr}
+.meet-mosaic--solo{grid-template-columns:1fr}
+.meet-mosaic--cats picture:last-child,.meet-mosaic--hike picture:last-child{grid-column:1/-1}
+.meet-cluster figcaption,.meet-one figcaption{margin:12px 0 0;max-width:36rem;font-family:var(--font-display);font-size:clamp(1.15rem,1.05rem + .4vw,1.35rem);line-height:1.35;color:var(--ink)}
+.meet-trio{display:grid;gap:22px}
+.meet-shot--soon{max-width:240px}
+@media (min-width:760px){
+  .meet-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .meet-mosaic--wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:800px){
+  .meet-mosaic--hike{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .meet-mosaic--hike picture{grid-column:span 2}
+  .meet-mosaic--hike picture:nth-child(4),.meet-mosaic--hike picture:nth-child(5){grid-column:span 3}
+}
+.meet-shot{margin:0}
+.meet-shot-frame{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#e4e4e4}
+.meet-shot-ph{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 16%, #f6f6f6, #d7d7d7 74%);color:rgba(19,38,57,.4)}
+.meet-shot-ph::before{content:"D";position:absolute;font-family:var(--font-display);font-weight:500;font-size:clamp(4.2rem,10vw,6.2rem);line-height:1;color:rgba(19,38,57,.07);pointer-events:none}
+.meet-shot-ph svg{position:relative}
+.meet-shot figcaption{margin-top:10px;font-size:.88rem;line-height:1.4;color:var(--muted)}
 @media (min-width:800px){
   .hv-steps,.hv-cities{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .hv-request{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}

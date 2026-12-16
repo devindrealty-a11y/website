@@ -349,7 +349,7 @@ def author_box(root):
             f'<span class="eyebrow">About the author</span>'
             f'<h2>Devin Desaulniers</h2>'
             f'<p>Real Estate Associate with <strong>Axford Real Estate</strong> in Port Moody, licensed since 2020. I\'ve lived in Greater Vancouver for 28 years and help buyers, sellers and newcomers relocating to Greater Vancouver and the Tri-Cities, BC.</p>'
-            f'<p class="author-contact">Call or text <a href="{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{root}index.html#about">More about me</a></p>'
+            f'<p class="author-contact">Call or text <a href="{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{root}about.html">More about me</a></p>'
             f'</div><img class="author-brokerage" src="{root}assets/img/axford-logo.png" alt="Axford Real Estate" width="120" height="26" loading="lazy"></aside>')
 
 # ---------------------------------------------------------------- pages
