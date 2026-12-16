@@ -29,3 +29,5 @@ A coffee shop photo is still to come from Devin, so leave a spot for it if usefu
 Notes:
 - headshot-kitchen.jpg: smiling portrait in a black shirt.
 - Several photos include other people (friends, wedding). They are Devin's own photos.
+
+- coffee-nemesis.jpg: fun. Caption: "Big coffee advocate. My current favourites are Nemesis Coffee in Coquitlam and Black Sugar Coffee House in Port Moody."
