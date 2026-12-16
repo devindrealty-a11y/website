@@ -106,6 +106,27 @@
     });
   });
 
+  // Meet Devin: a 16:9 youtube-nocookie player, lazy-loaded, only after a YouTube id is set.
+  document.querySelectorAll('[data-youtube-id]').forEach(function (slot) {
+    var id = (slot.getAttribute('data-youtube-id') || '').trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+    iframe.title = slot.getAttribute('data-youtube-title') || 'Video';
+    iframe.loading = 'lazy';
+    iframe.setAttribute('width', '1280');
+    iframe.setAttribute('height', '720');
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    var frame = document.createElement('div');
+    frame.className = 'yt-frame';
+    frame.appendChild(iframe);
+    slot.textContent = '';
+    slot.appendChild(frame);
+    slot.hidden = false;
+  });
+
   // Year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

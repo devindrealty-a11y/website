@@ -265,6 +265,7 @@ def nav_links_html(root, current):
     ]
     return "".join([
         _nav_a(root, "index.html", "Home", "home", current),
+        _nav_a(root, "about.html", "About", "about", current),
         _nav_drop("nav-buying", "Buying", buying, root, current),
         _nav_drop("nav-selling", "Selling", selling, root, current),
         _nav_drop("nav-renting", "Renting", renting, root, current),
@@ -275,6 +276,7 @@ def nav_links_html(root, current):
 def nav_current_key(active):
     mapped = {
         "home": "home",
+        "about": "about",
         "buyers": "buyers",
         "rates": "rates",
         "listings": "listings",
@@ -464,6 +466,7 @@ def foot(root=""):
         <h2 class="footer-h">Explore</h2>
         <ul>
           <li><a href="{root}index.html">Home</a></li>
+          <li><a href="{root}about.html">About</a></li>
           <li><a href="{root}buyers.html">Buyers &amp; neighbourhoods</a></li>
           <li><a href="{root}selling.html">Selling</a></li>
           <li><a href="{root}market-report/">Tri-Cities, BC market report</a></li>{listings_footer_links(root)}

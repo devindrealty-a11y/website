@@ -212,6 +212,7 @@ home += f'''
       </ul>
       <p class="inline-links">Area guides: <a href="coquitlam.html">Coquitlam</a> · <a href="port-moody.html">Port Moody</a> · <a href="port-coquitlam.html">Port Coquitlam</a> · <a href="burquitlam-neighbourhood-guide.html">Burquitlam</a> · <a href="newcomer-buyers.html">Newcomer buyers</a></p>
       {social_row()}
+      <p class="about-more"><a class="btn btn-outline" href="about.html">More about me {I["arrow"]}</a></p>
     </div>
   </div>
 </section>
@@ -710,7 +711,7 @@ tenants += f"""
       <h2>Hi, I'm Devin.</h2>
       <p>I've lived in the Greater Vancouver area for 28 years. I work in Port Moody, and I play soccer on a Port Coquitlam team and pickleball around the Tri-Cities, BC. I know this region as a local, so I can tell you what a neighbourhood is actually like, not just what the listing says.</p>
       <p>For the last seven years I've been helping people relocate to and from Vancouver. I've been licensed in real estate since 2020, and today I'm a Real Estate Associate with <strong>Axford Real Estate</strong>.</p>
-      <p class="inline-links"><a href="{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="index.html#about">More about me</a> · <a href="relocating-to-greater-vancouver.html">Moving to Greater Vancouver?</a> · <a href="newcomer-rental-faqs.html">New to Canada?</a> · <a href="newcomer-buyers.html">Newcomer buyers</a> · <a href="coquitlam.html">Coquitlam guide</a></p>
+      <p class="inline-links"><a href="{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="about.html">More about me</a> · <a href="relocating-to-greater-vancouver.html">Moving to Greater Vancouver?</a> · <a href="newcomer-rental-faqs.html">New to Canada?</a> · <a href="newcomer-buyers.html">Newcomer buyers</a> · <a href="coquitlam.html">Coquitlam guide</a></p>
       {social_row("Look me up")}
     </div>
     <figure class="portrait">
@@ -991,7 +992,7 @@ privacy += f"""
       <p>This site uses Google Analytics to understand visits (cookies, aggregated).</p>
 
       <h2 id="forms">Contact forms</h2>
-      <p>There are fifteen forms on this site: the first-time buyer guide request on the <a href="first-time-home-buyers.html#guide">first-time home buyers page</a>, the qualifying form on the <a href="index.html#qualify">home page</a> and the <a href="contact.html#qualify">contact page</a> (the same questions on both), the “Send me listings” form on the <a href="buyers.html#listings">buyers page</a>, the relocation rental intake on the <a href="tenants.html#intake">tenants page</a>, on <a href="rental-before-you-arrive.html#intake">how to line up a rental before you arrive</a>, and on <a href="moving-from-ontario.html#intake">moving from Ontario to Greater Vancouver</a>, the <a href="home-evaluation.html">free home evaluation</a>, the <a href="home-value-tri-cities.html">home value and nearby sales</a> page for the Tri-Cities, BC, the <a href="buyer-opinion.html">expert opinion</a> on a property you're considering, the inquiry on a home at <a href="listings.html">homes for sale</a> or <a href="rentals.html">homes for rent</a>, the PDF download on the <a href="market-report/">Tri-Cities, BC market report</a>, the message form in the chat widget, the email sign-up on <a href="true-cost-of-owning-a-home-bc.html#signup">the true cost of owning a home in BC</a>, the lender-introduction form on the <a href="mortgage-rates.html#intro">mortgage rates</a> page, and the home maintenance guide request on the <a href="selling.html">selling page</a>. When you press Send, the form is sent through FormSubmit (formsubmit.co), which emails your submission to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly.</p>
+      <p>There are fifteen forms on this site: the first-time buyer guide request on the <a href="first-time-home-buyers.html#guide">first-time home buyers page</a>, the qualifying form on the <a href="index.html#qualify">home page</a>, the <a href="about.html#qualify">about page</a>, and the <a href="contact.html#qualify">contact page</a> (the same questions on each), the “Send me listings” form on the <a href="buyers.html#listings">buyers page</a>, the relocation rental intake on the <a href="tenants.html#intake">tenants page</a>, on <a href="rental-before-you-arrive.html#intake">how to line up a rental before you arrive</a>, and on <a href="moving-from-ontario.html#intake">moving from Ontario to Greater Vancouver</a>, the <a href="home-evaluation.html">free home evaluation</a>, the <a href="home-value-tri-cities.html">home value and nearby sales</a> page for the Tri-Cities, BC, the <a href="buyer-opinion.html">expert opinion</a> on a property you're considering, the inquiry on a home at <a href="listings.html">homes for sale</a> or <a href="rentals.html">homes for rent</a>, the PDF download on the <a href="market-report/">Tri-Cities, BC market report</a>, the message form in the chat widget, the email sign-up on <a href="true-cost-of-owning-a-home-bc.html#signup">the true cost of owning a home in BC</a>, the lender-introduction form on the <a href="mortgage-rates.html#intro">mortgage rates</a> page, and the home maintenance guide request on the <a href="selling.html">selling page</a>. When you press Send, the form is sent through FormSubmit (formsubmit.co), which emails your submission to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly.</p>
       <p>The forms ask for:</p>
       <ul>
         <li>your name and email, and your phone number if you add it;</li>
@@ -1021,7 +1022,7 @@ privacy += f"""
       <p>Information you send through FormSubmit, including a message from the chat widget, the market-report download, the true-cost guide sign-up, the mortgage intro form, and the home maintenance guide request, may be processed outside Canada. A GoatCounter page visit or event may also be processed outside Canada. If you'd rather not use the forms or the chat, you can call or text me at <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
       <h2 id="video-tours">Video tours</h2>
-      <p>The YouTube video tours on this site show a preview image from YouTube, and the YouTube player itself loads only after you press play. The services video on the <a href="videos.html">videos page</a> is a file hosted on this site. It does not contact Facebook unless you open the link to the reel.</p>
+      <p>The YouTube video tours on this site show a preview image from YouTube, and the YouTube player itself loads only after you press play. The services video on the <a href="videos.html">videos page</a> is a file hosted on this site. It does not contact Facebook unless you open the link to the reel. The <a href="about.html">about page</a> has a video spot that stays empty until a YouTube id is added. When an id is there, the player loads from youtube-nocookie.com as you reach that part of the page.</p>
 
       <h2 id="requests">Privacy questions and requests</h2>
       <p>For a privacy question or request, contact me at my brokerage:</p>
@@ -1235,7 +1236,9 @@ import first_time_home_buyers_page
 open(os.path.join(OUT, first_time_home_buyers_page.PAGE), "w").write(first_time_home_buyers_page.render())
 import selling_page
 open(os.path.join(OUT, selling_page.PAGE), "w").write(selling_page.render())
-STATIC_PAGES = ["", "contact.html", "tenants.html", "buyers.html", "home-evaluation.html", home_value_page.PAGE, "buyer-opinion.html", GV_URL, "videos.html", PRIVACY_URL, terms_page.PAGE]
+import about_page
+open(os.path.join(OUT, about_page.PAGE), "w").write(about_page.render())
+STATIC_PAGES = ["", "about.html", "contact.html", "tenants.html", "buyers.html", "home-evaluation.html", home_value_page.PAGE, "buyer-opinion.html", GV_URL, "videos.html", PRIVACY_URL, terms_page.PAGE]
 if LISTINGS_LIVE:
     STATIC_PAGES[1:1] = ["listings.html", "rentals.html", "rent-report.html"]
 guide_at = STATIC_PAGES.index(GV_URL) + 1
@@ -1252,6 +1255,7 @@ _report_lastmod = rent_report.published_lastmod(OUT)
 _sitemap_lastmod = {"rent-report.html": _report_lastmod} if _report_lastmod else {}
 _sitemap_lastmod[mortgage_rates_page.PAGE] = mortgage_rates_page.lastmod()
 _sitemap_lastmod[selling_page.PAGE] = "2026-11-28"
+_sitemap_lastmod[about_page.PAGE] = "2026-12-15"
 _mr_entries = market_report.write_reports(OUT)
 _mr_at = STATIC_PAGES.index("rent-report.html") + 1 if "rent-report.html" in STATIC_PAGES else STATIC_PAGES.index("buyers.html") + 1
 for _offset, (_path, _lm) in enumerate(_mr_entries):
