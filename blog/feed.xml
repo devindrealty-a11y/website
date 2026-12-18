@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 17 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Where Canada is building the most homes per person</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-18-where-canada-is-building-the-most-homes.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-18-where-canada-is-building-the-most-homes.html</guid>
+    <pubDate>Fri, 18 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Yukon approved 1,178 new homes per 100,000 residents from November 2025 to October 2026, the highest rate in Canada. B.C. was 751, a bit above the national figure of 705.</description>
+  </item>
   <item>
     <title>Coquitlam pauses new multiplex applications</title>
     <link>https://devindesaulniers.ca/blog/2026-12-17-coquitlam-pauses-small-scale-multiplex-applications.html</link>
@@ -267,15 +276,6 @@
     <category>Buying</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Equifax and TransUnion don’t publish official averages by province. Borrowell’s 2026 city scores put Canada at 679, Quebec near 707 and B.C. near 684. N.B., P.E.I., N.L. and the territories have no data.</description>
-  </item>
-  <item>
-    <title>Vancouver homeowners are falling behind on other bills</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-26-vancouver-homeowners-other-bills.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-26-vancouver-homeowners-other-bills.html</guid>
-    <pubDate>Thu, 26 Nov 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Equifax puts Canada’s 90-day mortgage delinquency at 0.32% in Q3 2026, a 13-year high. In Vancouver, missed payments on other loans rose 35.2% among mortgage holders. What to check if you own or buy.</description>
   </item>
 </channel>
 </rss>
