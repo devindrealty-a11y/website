@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 21 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Port Moody is still processing small-home applications</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-22-port-moody-still-processing-small-home-applications.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-22-port-moody-still-processing-small-home-applications.html</guid>
+    <pubDate>Tue, 22 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Port Moody council voted on December 15 to keep processing applications for small homes on house lots under current rules, while staff study possible changes. Coquitlam is still pausing new files.</description>
+  </item>
   <item>
     <title>It takes 9.9 years of income to buy a typical B.C. home</title>
     <link>https://devindesaulniers.ca/blog/2026-12-21-years-of-income-to-buy-a-home-by-province.html</link>
@@ -267,15 +276,6 @@
     <category>Renting</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Rental scams in BC often target a newcomer renting in the Tri-Cities, BC before they arrive. See the unit, confirm who you are paying, and stay inside the half-month deposit cap.</description>
-  </item>
-  <item>
-    <title>Port Coquitlam neighbourhoods: a newcomer's guide to PoCo in the Tri-Cities, BC</title>
-    <link>https://devindesaulniers.ca/blog/2026-11-30-port-coquitlam-neighbourhoods-for-newcomers.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-11-30-port-coquitlam-neighbourhoods-for-newcomers.html</guid>
-    <pubDate>Mon, 30 Nov 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Port Coquitlam neighbourhoods for a newcomer split at the rail line: Downtown on Shaughnessy Street, 1950s Lincoln Park and Mary Hill, and 1980s–90s Riverwood and Citadel Heights.</description>
   </item>
 </channel>
 </rss>
