@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Tue, 22 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>How common is a $100K income in Canada?</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-23-how-common-is-100k-income-in-canada.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-23-how-common-is-100k-income-in-canada.html</guid>
+    <pubDate>Wed, 23 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>In 2023, 14.8% of people with income in Canada earned $100,000 or more. Alberta was 18.4%, B.C. 15.9%, and the Vancouver metro area 16.9%. Prince Edward Island was 8.9%.</description>
+  </item>
   <item>
     <title>Port Moody vs Coquitlam vs Port Coquitlam for newcomers</title>
     <link>https://devindesaulniers.ca/blog/2026-12-22-port-moody-vs-coquitlam-vs-port-coquitlam.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Port Moody parks and trails for a newcomer: the Shoreline Trail to Old Orchard, Bert Flinn leash rules, and December hours and closures at Sasamat Lake and Buntzen Lake.</description>
-  </item>
-  <item>
-    <title>Canada grew 2.2% last quarter. Markets lean to a hike</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-01-third-quarter-growth-and-december-rate-odds.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-01-third-quarter-growth-and-december-rate-odds.html</guid>
-    <pubDate>Tue, 01 Dec 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Statistics Canada says the economy grew 0.5% in the third quarter, 2.2% annualized, a bit faster than private forecasts. CBC News says markets put an 85.4% chance on a Bank of Canada hike December 9. What that means in the Tri-Cities, BC.</description>
   </item>
 </channel>
 </rss>
