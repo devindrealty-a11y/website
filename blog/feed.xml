@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>RBC: Vancouver housing still takes 83.6% of income</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-24-vancouver-housing-affordability-rbc-q3-2026.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-24-vancouver-housing-affordability-rbc-q3-2026.html</guid>
+    <pubDate>Thu, 24 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>RBC Economics says ownership costs took a larger share of income in all 14 markets it tracks in Q3 2026. Vancouver stayed at 83.6% of median pre-tax household income, with detached homes up 1.8 points and condos down 0.5.</description>
+  </item>
   <item>
     <title>Strata living in Port Moody: what newcomers should ask</title>
     <link>https://devindesaulniers.ca/blog/2026-12-23-strata-living-in-port-moody-newcomers.html</link>
@@ -267,15 +276,6 @@
     <category>Market news</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Greater Vancouver REALTORS® reports 1,741 Metro Vancouver home sales in November 2026, down 5.7% from a year ago and 23.4% below the 10-year average. What a buyer's-leaning month means in the Tri-Cities, BC.</description>
-  </item>
-  <item>
-    <title>Your power bill in every province: B.C. is third cheapest</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-02-power-bill-by-province-bc-third-cheapest.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-02-power-bill-by-province-bc-third-cheapest.html</guid>
-    <pubDate>Wed, 02 Dec 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>On the same 1,000 kWh month, a Vancouver home pays about $126 before taxes and Calgary about $229. That is about $100 a month, or around $1,200 a year. B.C. is third cheapest.</description>
   </item>
 </channel>
 </rss>
