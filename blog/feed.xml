@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 24 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>How Many Days a Year Does It Rain in Canadian Cities?</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-25-how-many-days-a-year-does-it-rain-in-canadian-cities.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-25-how-many-days-a-year-does-it-rain-in-canadian-cities.html</guid>
+    <pubDate>Fri, 25 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Vancouver averages 165 rain days a year, two more than St. John's at 163. Victoria is 152, Calgary is 68, and Yellowknife is 51. Environment Canada 1981–2010 airport normals, plus what a rain day means if you are relocating to Greater Vancouver.</description>
+  </item>
   <item>
     <title>RBC: Vancouver housing still takes 83.6% of income</title>
     <link>https://devindesaulniers.ca/blog/2026-12-24-vancouver-housing-affordability-rbc-q3-2026.html</link>
@@ -267,15 +276,6 @@
     <category>Renting</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Rental application documents in the Tri-Cities, BC start with photo ID to show, a past-landlord reference, and proof of income if references are thin. There is no application fee, and your SIN should be optional.</description>
-  </item>
-  <item>
-    <title>Moving to Port Moody with kids: a newcomer family guide</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-03-moving-to-port-moody-with-kids.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-03-moving-to-port-moody-with-kids.html</guid>
-    <pubDate>Thu, 03 Dec 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Moving to Port Moody with kids starts with the address: it sets the SD43 catchment, and child care is a separate provincial search. Children 12 and under ride TransLink free.</description>
   </item>
 </channel>
 </rss>
