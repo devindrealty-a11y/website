@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Fri, 25 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Where are rentals hardest to find in Canada right now?</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-28-where-rentals-are-hardest-to-find-in-canada.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-28-where-rentals-are-hardest-to-find-in-canada.html</guid>
+    <pubDate>Mon, 28 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Renting</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Where are rentals hardest to find in Canada right now? CMHC's 2026 Rental Market Report puts the national purpose-built apartment vacancy rate at 4.2%. Halifax is 2.5%, Vancouver CMA is 3.6%, and Calgary is 6.6%.</description>
+  </item>
   <item>
     <title>How much deposit can a landlord ask for in BC?</title>
     <link>https://devindesaulniers.ca/blog/2026-12-25-how-much-deposit-can-a-landlord-ask-for-in-bc.html</link>
@@ -267,15 +276,6 @@
     <category>Buying</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>On December 2, 2016, the Evergreen Extension opened: 11 km of Millennium Line and six new stations. The photos show Coquitlam before and after, and what I tell people moving to the Tri-Cities, BC.</description>
-  </item>
-  <item>
-    <title>Vancouver is the 5th least affordable of 96 markets</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-04-vancouver-5th-least-affordable-housing-market.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-04-vancouver-5th-least-affordable-housing-market.html</guid>
-    <pubDate>Fri, 04 Dec 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Demographia's 2026 report puts Vancouver at 10.8, the 5th least affordable of the 96 major markets it surveyed. The data is Q3 2025. None of the 96 reached the 3.0 affordable line.</description>
   </item>
 </channel>
 </rss>
