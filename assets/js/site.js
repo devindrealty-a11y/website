@@ -1,5 +1,49 @@
 (function () {
   document.documentElement.classList.add('js');
+
+  // GA4 lead tracking (ddLeadTracking). Fires generate_lead when FormSubmit accepts any
+  // form post, and phone_click / email_click when a tel: or mailto: link is tapped.
+  // No copy or design change. Key events are marked in GA4 admin.
+  (function () {
+    function ga(name, params) {
+      if (typeof window.gtag !== 'function') return;
+      try { window.gtag('event', name, params); } catch (e) {}
+    }
+    window.ddGaEvent = ga;
+    if (window.fetch && !window.fetch.__ddWrapped) {
+      var origFetch = window.fetch;
+      var wrapped = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+        var p = origFetch.apply(this, arguments);
+        if (method === 'POST' && /formsubmit\.co\//.test(url)) {
+          var subject = '';
+          try {
+            var b = init && init.body;
+            if (typeof b === 'string') subject = (JSON.parse(b)._subject || '');
+            else if (b && typeof b.get === 'function') subject = (b.get('_subject') || '');
+          } catch (e) {}
+          p.then(function (res) {
+            if (res && res.ok) ga('generate_lead', {
+              lead_source: 'website_form',
+              form_subject: String(subject).slice(0, 100),
+              page_path: location.pathname
+            });
+          }, function () {});
+        }
+        return p;
+      };
+      wrapped.__ddWrapped = true;
+      window.fetch = wrapped;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = (a.getAttribute('href') || '').trim().toLowerCase();
+      if (href.indexOf('tel:') === 0) ga('phone_click', { link_url: href, page_path: location.pathname });
+      else if (href.indexOf('mailto:') === 0) ga('email_click', { link_url: href.split('?')[0], page_path: location.pathname });
+    }, true);
+  })();
   var root = document.documentElement;
   var header = document.querySelector('.site-header');
 
