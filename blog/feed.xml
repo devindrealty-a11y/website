@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 28 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>Thousands of finished Vancouver condos sit empty</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-29-finished-vancouver-condos-unsold.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-29-finished-vancouver-condos-unsold.html</guid>
+    <pubDate>Tue, 29 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>CMHC counted 5,300 finished apartments in the Vancouver area still unsold in November 2026, up 43.1% from a year earlier. What that inventory, and fewer housing starts, can mean for buyers and renters heading into 2027.</description>
+  </item>
   <item>
     <title>Where are rentals hardest to find in Canada right now?</title>
     <link>https://devindesaulniers.ca/blog/2026-12-28-where-rentals-are-hardest-to-find-in-canada.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Mundy Park Coquitlam is a 178-hectare urban forest with a 5.5 km path. Como Lake's loop is one kilometre. A newcomer's look at both parks and Austin Heights.</description>
-  </item>
-  <item>
-    <title>Tenant rights in BC: what newcomers to the Tri-Cities, BC should know</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-07-tenant-rights-in-bc-newcomers-tri-cities.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-07-tenant-rights-in-bc-newcomers-tri-cities.html</guid>
-    <pubDate>Mon, 07 Dec 2026 08:00:00 -0700</pubDate>
-    <category>Renting</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Tenant rights in BC for a newcomer in the Tri-Cities, BC start with a written agreement, a move-in inspection, and a once-a-year rent increase. A landlord needs 24 hours' written notice to enter, and 15 days to return a deposit after a forwarding address.</description>
   </item>
 </channel>
 </rss>
