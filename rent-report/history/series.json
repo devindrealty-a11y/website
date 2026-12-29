@@ -1915,6 +1915,187 @@
       "median": 2700,
       "average": 3529,
       "count": 1021
+    },
+    {
+      "week": "2026-12-28",
+      "week_end": "2027-01-03",
+      "prepared": "2026-12-28",
+      "feed_updated": "2026-12-28T22:11:29Z",
+      "feed_count": 1042,
+      "counted": 1032,
+      "excluded": 10,
+      "overall": {
+        "count": 1032,
+        "median": 2700,
+        "average": 3513
+      },
+      "by_city": {
+        "Abbotsford": {
+          "count": 14,
+          "median": 2150,
+          "average": 2316
+        },
+        "Anmore": {
+          "count": 1,
+          "median": 6500,
+          "average": 6500
+        },
+        "BC V7K 2W9": {
+          "count": 1,
+          "median": 3290,
+          "average": 3290
+        },
+        "Burnaby": {
+          "count": 124,
+          "median": 2400,
+          "average": 2786
+        },
+        "Coquitlam": {
+          "count": 64,
+          "median": 2400,
+          "average": 2656
+        },
+        "Delta": {
+          "count": 12,
+          "median": 2725,
+          "average": 2670
+        },
+        "Gibsons": {
+          "count": 1,
+          "median": 5000,
+          "average": 5000
+        },
+        "Langdale": {
+          "count": 1,
+          "median": 5900,
+          "average": 5900
+        },
+        "Langley": {
+          "count": 48,
+          "median": 1870,
+          "average": 2266
+        },
+        "Lions Bay": {
+          "count": 2,
+          "median": 7750,
+          "average": 7750
+        },
+        "Maple Ridge": {
+          "count": 29,
+          "median": 2000,
+          "average": 2643
+        },
+        "Mission": {
+          "count": 9,
+          "median": 1695,
+          "average": 1721
+        },
+        "New Westminster": {
+          "count": 20,
+          "median": 2175,
+          "average": 3128
+        },
+        "North Vancouver": {
+          "count": 72,
+          "median": 3198,
+          "average": 3903
+        },
+        "Pitt Meadows": {
+          "count": 4,
+          "median": 2833,
+          "average": 2716
+        },
+        "Port Coquitlam": {
+          "count": 11,
+          "median": 3200,
+          "average": 3127
+        },
+        "Port Moody": {
+          "count": 22,
+          "median": 2350,
+          "average": 3133
+        },
+        "Richmond": {
+          "count": 75,
+          "median": 2600,
+          "average": 2963
+        },
+        "Sechelt": {
+          "count": 1,
+          "median": 3600,
+          "average": 3600
+        },
+        "Squamish": {
+          "count": 2,
+          "median": 3000,
+          "average": 3000
+        },
+        "Surrey": {
+          "count": 129,
+          "median": 2200,
+          "average": 2739
+        },
+        "Tsawwassen": {
+          "count": 5,
+          "median": 2680,
+          "average": 2472
+        },
+        "Valemount - Town": {
+          "count": 1,
+          "median": 2450,
+          "average": 2450
+        },
+        "Vancouver": {
+          "count": 336,
+          "median": 3195,
+          "average": 4028
+        },
+        "West Vancouver": {
+          "count": 37,
+          "median": 6800,
+          "average": 9928
+        },
+        "White Rock": {
+          "count": 11,
+          "median": 2750,
+          "average": 2740
+        }
+      },
+      "by_beds": {
+        "0": {
+          "count": 21,
+          "median": 2050,
+          "average": 2040
+        },
+        "1": {
+          "count": 316,
+          "median": 2100,
+          "average": 2130
+        },
+        "2": {
+          "count": 408,
+          "median": 2750,
+          "average": 3110
+        },
+        "3": {
+          "count": 147,
+          "median": 3490,
+          "average": 4065
+        },
+        "4": {
+          "count": 72,
+          "median": 4175,
+          "average": 5596
+        },
+        "5+": {
+          "count": 68,
+          "median": 7250,
+          "average": 9420
+        }
+      },
+      "median": 2700,
+      "average": 3513,
+      "count": 1032
     }
   ]
 }

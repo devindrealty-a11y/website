@@ -1,64 +1,63 @@
 MOVING TO GREATER VANCOUVER: WEEKLY RENT REPORT
-Week of December 21–27, 2026
-Prepared December 21, 2026
+Week of December 28, 2026 – January 3, 2027
+Prepared December 28, 2026
 
 Want me to find yours? Tenant Relocation Service $1,500 + GST
 https://devindesaulniers.ca/tenants.html#intake
 
-Median asking rent: $2,700 a month (No change). Average: $3,529 (Up $31
-(0.9%)). Listings counted: 1021. New this week: 101.
+Median asking rent: $2,700 a month (No change). Average: $3,513 (Down
+$16 (0.5%)). Listings counted: 1032. New this week: 100.
 
-101 listing ids are in this week's feed and were not in the December 14,
-2026 snapshot. 100 have a city and a rent I can show. Here are 8 of the
-newest.
+100 listing ids are in this week's feed and were not in the December 21,
+2026 snapshot. Here are 8 of the newest.
 
 BY CITY
-Change compares this median with the December 14, 2026 snapshot. A dash
+Change compares this median with the December 21, 2026 snapshot. A dash
 means one of the two weeks has fewer than five homes, so one listing
 could swing it.
-Coquitlam — median $2,500, average $2,696, 63 homes, Up $100 (4.2%)
-Port Moody — median $2,175, average $3,060, 22 homes, Down $25 (1.1%)
-Port Coquitlam — median $3,200, average $3,100, 11 homes, Up $50 (1.6%)
-Burnaby — median $2,450, average $2,814, 125 homes, Down $50 (2%)
-Vancouver — median $3,200, average $4,098, 325 homes, Down $100 (3%)
-Surrey — median $2,150, average $2,674, 130 homes, Down $50 (2.3%)
-Langley — median $1,950, average $2,304, 49 homes, Up $25 (1.3%)
-Richmond — median $2,700, average $3,030, 75 homes, Down $25 (0.9%)
-New Westminster — median $2,300, average $3,100, 19 homes, No change
-Maple Ridge — median $1,973, average $2,506, 28 homes, Down $22 (1.1%)
+Coquitlam — median $2,400, average $2,656, 64 homes, Down $100 (4%)
+Port Moody — median $2,350, average $3,133, 22 homes, Up $175 (8%)
+Port Coquitlam — median $3,200, average $3,127, 11 homes, No change
+Burnaby — median $2,400, average $2,786, 124 homes, Down $50 (2%)
+Vancouver — median $3,195, average $4,028, 336 homes, Down $5 (0.2%)
+Surrey — median $2,200, average $2,739, 129 homes, Up $50 (2.3%)
+Langley — median $1,870, average $2,266, 48 homes, Down $80 (4.1%)
+Richmond — median $2,600, average $2,963, 75 homes, Down $100 (3.7%)
+New Westminster — median $2,175, average $3,128, 20 homes, Down $125 (5.4%)
+Maple Ridge — median $2,000, average $2,643, 29 homes, Up $27 (1.4%)
 Abbotsford — median $2,150, average $2,316, 14 homes, No change
-Delta — median $2,850, average $2,623, 11 homes, No change
-Mission — median $1,800, average $1,793, 9 homes, Down $50 (2.7%)
-North Vancouver — median $3,225, average $3,939, 72 homes, Up $25 (0.8%)
+Delta — median $2,725, average $2,670, 12 homes, Down $125 (4.4%)
+Mission — median $1,695, average $1,721, 9 homes, Down $105 (5.8%)
+North Vancouver — median $3,198, average $3,903, 72 homes, Down $27 (0.8%)
 Tsawwassen — median $2,680, average $2,472, 5 homes, No change
-West Vancouver — median $6,750, average $9,800, 38 homes, Up $150 (2.3%)
-White Rock — median $2,300, average $2,534, 13 homes, Up $102 (4.6%)
+West Vancouver — median $6,800, average $9,928, 37 homes, Up $50 (0.7%)
+White Rock — median $2,750, average $2,740, 11 homes, Up $450 (19.6%)
 
 BY BEDROOM
-Studio — median $2,050, average $2,059, 21 homes, Up $125 (6.5%)
-1 bedroom — median $2,000, average $2,112, 301 homes, Down $50 (2.4%)
-2 bedrooms — median $2,700, average $3,096, 411 homes, Down $50 (1.8%)
-3 bedrooms — median $3,438, average $4,060, 150 homes, Down $57 (1.6%)
-4 bedrooms — median $4,200, average $5,739, 69 homes, No change
-5+ bedrooms — median $7,000, average $9,379, 69 homes, Up $100 (1.4%)
+Studio — median $2,050, average $2,040, 21 homes, No change
+1 bedroom — median $2,100, average $2,130, 316 homes, Up $100 (5%)
+2 bedrooms — median $2,750, average $3,110, 408 homes, Up $50 (1.9%)
+3 bedrooms — median $3,490, average $4,065, 147 homes, Up $52 (1.5%)
+4 bedrooms — median $4,175, average $5,596, 72 homes, Down $25 (0.6%)
+5+ bedrooms — median $7,250, average $9,420, 68 homes, Up $250 (3.6%)
 
 NEW LISTINGS
-- 401-1455 ROBSON Street, Vancouver — 2 bedrooms, $2,400/month
-  https://devindesaulniers.ca/rentals.html?id=30607774
-- 3XX-14968 101A AVE, Surrey — 1 bedroom, $1,600/month
-  https://devindesaulniers.ca/rentals.html?id=30607616
-- 3-49XX MACDONALD STREET, Vancouver — 3 bedrooms, $4,600/month
-  https://devindesaulniers.ca/rentals.html?id=30607606
-- 1802-602 COMO LAKE Avenue, Coquitlam — 2 bedrooms, $2,600/month
-  https://devindesaulniers.ca/rentals.html?id=30607605
-- 403-2002 SAINT JOHN Street, Port Moody — 2 bedrooms, $2,950/month
-  https://devindesaulniers.ca/rentals.html?id=30607406
-- 105-1777 West 7TH Avenue, Vancouver — Studio, $2,550/month
-  https://devindesaulniers.ca/rentals.html?id=30607405
-- 1176 THURLOW Street, Vancouver — 6 bedrooms, $5,500/month
-  https://devindesaulniers.ca/rentals.html?id=30606839
-- 1940 SPRINGER Avenue, Burnaby — 3 bedrooms, $2,800/month
-  https://devindesaulniers.ca/rentals.html?id=30606838
+- 2404-13768 100 Avenue, Surrey — 1 bedroom, $1,800/month
+  https://devindesaulniers.ca/rentals.html?id=30610193
+- PH01-1188 RICHARDS Street, Vancouver — 1 bedroom, $3,195/month
+  https://devindesaulniers.ca/rentals.html?id=30613927
+- 194-1310 MITCHELL Street, Coquitlam — 3 bedrooms, $3,800/month
+  https://devindesaulniers.ca/rentals.html?id=30613926
+- 918-13350 CENTRAL Avenue, Surrey — Studio, $1,500/month
+  https://devindesaulniers.ca/rentals.html?id=30608477
+- 216-888 GAUTHIER Avenue, Coquitlam — 1 bedroom, $1,900/month
+  https://devindesaulniers.ca/rentals.html?id=30613860
+- 114-55 KLAHANIE, Port Moody — 2 bedrooms, $3,000/month
+  https://devindesaulniers.ca/rentals.html?id=30613765
+- 306-20061 FRASER Highway, Langley — 1 bedroom, $1,790/month
+  https://devindesaulniers.ca/rentals.html?id=30613589
+- 1908-6468 WILLINGDON Avenue, Burnaby — 1 bedroom, $2,250/month
+  https://devindesaulniers.ca/rentals.html?id=30613545
 
 BEST-VALUE RENTALS
 1. 5227 CHESHAM Street, Burnaby — 2 bedrooms, $1,000/month, 800 sq ft, 59% under the Burnaby 2 bedrooms median
@@ -67,16 +66,16 @@ BEST-VALUE RENTALS
 2. 555 GREENWAY Avenue, North Vancouver — 1 bedroom, $1,900/month, 1,200 sq ft, 58% under the North Vancouver 1 bedroom median
    Listing brokerage: Orca Realty Inc.
    https://devindesaulniers.ca/rentals.html?id=30256142
-3. BSMT-1327 JORDAN Street, Coquitlam — 1 bedroom, $1,700/month, 1,026 sq ft, 57% under the Coquitlam 1 bedroom median
-   Listing brokerage: Sincere Real Estate Services
-   https://devindesaulniers.ca/rentals.html?id=30587020
-4. 7141 10 Avenue, Burnaby — 1 bedroom, $1,700/month, 1,000 sq ft, 54% under the Burnaby 1 bedroom median
+3. 7141 10 Avenue, Burnaby — 1 bedroom, $1,700/month, 1,000 sq ft, 56% under the Burnaby 1 bedroom median
    Listing brokerage: Royal Pacific Tri-Cities Realty
    https://devindesaulniers.ca/rentals.html?id=30412813
-5. 3000 PRINCETON Avenue, Coquitlam — 1 bedroom, $1,600/month, 900 sq ft, 54% under the Coquitlam 1 bedroom median
+4. BSMT-1327 JORDAN Street, Coquitlam — 1 bedroom, $1,700/month, 1,026 sq ft, 56% under the Coquitlam 1 bedroom median
+   Listing brokerage: Sincere Real Estate Services
+   https://devindesaulniers.ca/rentals.html?id=30587020
+5. 3000 PRINCETON Avenue, Coquitlam — 1 bedroom, $1,600/month, 900 sq ft, 53% under the Coquitlam 1 bedroom median
    Listing brokerage: RE/MAX City Realty
    https://devindesaulniers.ca/rentals.html?id=30555865
-6. 4000 WEST 9TH Avenue, Vancouver — 1 bedroom, $2,100/month, 1,000 sq ft, 49% under the Vancouver 1 bedroom median
+6. 4000 WEST 9TH Avenue, Vancouver — 1 bedroom, $2,100/month, 1,000 sq ft, 50% under the Vancouver 1 bedroom median
    Listing brokerage: RE/MAX City Realty
    https://devindesaulniers.ca/rentals.html?id=30440947
 7. 26XX West 23 Avenue, Vancouver — 2 bedrooms, $2,000/month, 1,000 sq ft, 49% under the Vancouver 2 bedrooms median
