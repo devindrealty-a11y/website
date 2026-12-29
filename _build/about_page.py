@@ -218,22 +218,24 @@ def render():
     hike = "(max-width: 799px) 46vw, 280px"
     wide = "(max-width: 799px) 92vw, 400px"
     trio = "(max-width: 699px) 92vw, 360px"
+    big = "(max-width: 799px) 92vw, 640px"
     fun = "".join([
-        _cluster("pair", "I'm an avid board game person. Games night is a must.", [
-            ("games-night-1", "A board game covering a dining table during games night", pair),
-            ("games-night-2", "A fantasy board game with cards, dice and miniatures", pair),
+        _cluster("pair", "This is my cat, Roy.", [
+            ("cat-desk", "Devin's tabby cat Roy standing on a kitchen counter beside an open laptop", pair),
+            ("cat-balcony", "Devin's tabby cat Roy lying in the sun on a balcony", pair),
         ]),
-        _cluster("cats", "I love hanging out with my cat and my wife.", [
-            ("cat-desk", "A tabby cat standing on a kitchen counter beside an open laptop", pair),
-            ("cat-balcony", "A tabby cat lying in the sun on a balcony", pair),
+        _cluster("solo", "My wife and me on our wedding day.", [
             ("wedding", "Devin Desaulniers and his wife on their wedding day, standing forehead to forehead outdoors", wide),
         ]),
         _cluster("hike", "Big hiker. I've done a lot of hikes around BC.", [
             ("hike-boardwalk", "Two people walking a wooden boardwalk through a mountain meadow on a hike in BC", hike),
             ("hike-turquoise-lake", "A rocky path beside a turquoise lake on a hike in BC", hike),
-            ("hike-boat", "Devin Desaulniers with a group of hikers on a boat, backpacks beside them", hike),
             ("hike-coast-boulder", "Devin Desaulniers sitting on a boulder among wind-shaped trees on a coastal hike in BC", hike),
+            ("hike-boat", "Devin Desaulniers in a cap with a group of hikers on a boat, backpacks beside them", big),
         ]),
+    ])
+    games = _cluster("solo", "I'm an avid board game person. Games night is a must.", [
+        ("games-night-2", "A fantasy board game with cards, dice and miniatures", wide),
     ])
     activities = "".join([
         f'<figure class="meet-one">{_shot("pickleball", "Two people playing pickleball on an outdoor court", trio)}<figcaption>Pickleball with friends.</figcaption></figure>',
@@ -364,10 +366,11 @@ def render():
   <div class="container">
     <div class="sec-head"><div><span class="eyebrow">Away from work</span><h2>Off the clock</h2></div></div>
     <div class="meet-fun">
+      {okanagan}
       {fun}
       <div class="meet-trio">{activities}</div>
-      {okanagan}
       {coffee}
+      {games}
     </div>
   </div>
 </section>
