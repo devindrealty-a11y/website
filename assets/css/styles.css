@@ -317,6 +317,19 @@ html.nav-open .sticky-cta{display:none}
   .process li{padding:28px 0 0}
   .process-n{position:static;display:block;margin-bottom:32px;font-size:3.4rem}
 }
+.process-layout{display:grid;gap:32px;align-items:start}
+.process-photo{margin:0;max-width:360px}
+.process-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:var(--radius);background:#d8d8d8}
+.process-photo figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
+@media (min-width:900px){
+  .process-layout{grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center}
+  .process{grid-template-columns:1fr 1fr;gap:28px}
+}
+.contact-photo{margin:0 0 22px;max-width:280px}
+.contact-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 16%;border-radius:var(--radius);background:#d8d8d8}
+.contact-photo figcaption{display:flex;flex-direction:column;margin-top:12px;line-height:1.35}
+.contact-photo figcaption strong{font-family:var(--font-display);font-weight:500;font-size:1.12rem;color:var(--ink)}
+.contact-photo figcaption span{font-size:.82rem;color:var(--muted)}
 
 /* ===== YouTube tours: click-to-play facade, iframe only after the visitor chooses ===== */
 .tour-grid{display:grid;gap:32px}
@@ -343,7 +356,7 @@ html.nav-open .sticky-cta{display:none}
 .about-grid{display:grid;gap:44px;align-items:center}
 @media (min-width:960px){.about-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:88px;align-items:start}.about-grid--tenants{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.about-grid > .about-photo{position:sticky;top:calc(var(--hdr-h) + 32px)}}
 .about-photo{margin:0;max-width:460px;width:100%}
-.about-photo img{width:100%;height:auto;aspect-ratio:1179/1550;object-fit:cover;object-position:center 18%;border-radius:var(--radius);background:#d8d8d8}
+.about-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:var(--radius);background:#d8d8d8}
 .about-lead{font-family:var(--font-display);font-size:clamp(1.2rem,1.05rem + .55vw,1.45rem);line-height:1.45;color:var(--ink)}
 .about-copy > p{max-width:40rem}
 .facts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-strong)}

@@ -101,7 +101,7 @@ def _schema():
         "name": "Devin Desaulniers",
         "jobTitle": "Real Estate Associate",
         "url": SITE + "selling.html",
-        "image": SITE + "assets/img/devin-kitchen-800.jpg",
+        "image": SITE + "assets/img/devin/standing-hands-800.jpg",
         "telephone": "604-809-1032",
         "email": EMAIL,
         "address": address,
@@ -150,11 +150,11 @@ def _faqs():
 
 def render():
     photo = picture(
-        "assets/img/devin-kitchen",
-        (480, 800, 1179),
-        1179,
-        1550,
-        "Devin Desaulniers in a kitchen, Real Estate Associate with Axford Real Estate",
+        "assets/img/devin/standing-hands",
+        (480, 800, 1080),
+        1080,
+        1350,
+        "Devin Desaulniers, Real Estate Associate with Axford Real Estate",
         sizes_attr="(max-width: 699px) 70vw, 220px",
     )
     body = f"""

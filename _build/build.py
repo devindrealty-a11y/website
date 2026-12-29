@@ -99,7 +99,7 @@ home += f'''
     </div>
   </div>
   <figure class="hero-photo">
-    {picture("assets/img/devin-headshot",(480,800),800,1000,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","hero-img",eager="auto",sizes_attr="(max-width: 959px) 100vw, 46vw")}
+    {picture("assets/img/devin/standing-smile",(480,800,1080),1080,1350,"Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate","hero-img",eager="auto",sizes_attr="(max-width: 959px) 100vw, 46vw")}
     <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
   </figure>
 </section>
@@ -176,12 +176,18 @@ home += f'''
 <section class="section" id="process">
   <div class="container">
     {sec_head("How it works", "A clear process, whether you’re buying or renting", HOME_PROCESS_ASIDE)}
+    <div class="process-layout">
     <ol class="process">
       <li><span class="process-n" aria-hidden="true">01</span><h3>Consultation</h3><p>We talk through your budget, preferred areas, timing, commute and must-haves.</p></li>
       <li><span class="process-n" aria-hidden="true">02</span><h3>Search</h3><p>Listing alerts for buyers, and a rental search across Facebook Marketplace, Craigslist and other sources for tenants. I help you screen what comes up.</p></li>
       <li><span class="process-n" aria-hidden="true">03</span><h3>Showings</h3><p>I book and attend showings with you, or walk you through on live video when you can't be there.</p></li>
       <li><span class="process-n" aria-hidden="true">04</span><h3>Offer or lease</h3><p>Buying: I review comparable sales and negotiate your offer. Renting: we review the lease together and I negotiate where appropriate.</p></li>
     </ol>
+    <figure class="process-photo">
+      {picture("assets/img/devin/signing",(480,800,1080),1080,1350,"Devin Desaulniers signing paperwork, Real Estate Associate with Axford Real Estate","",sizes_attr="(max-width: 899px) 86vw, 280px")}
+      <figcaption>Working through the paperwork with you.</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
@@ -195,7 +201,7 @@ home += f'''
 <section class="section section--paper" id="about">
   <div class="container about-grid">
     <figure class="about-photo">
-      {picture("assets/img/devin-kitchen",(480,800,1179),1179,1550,"Devin Desaulniers smiling in a kitchen, wearing a black button-up shirt, with white cabinets and a sage range hood behind him","about-img",sizes_attr="(max-width: 959px) 80vw, 440px")}
+      {picture("assets/img/devin/seated",(480,800,1080),1080,1350,"Devin Desaulniers seated, Real Estate Associate with Axford Real Estate","about-img",sizes_attr="(max-width: 959px) 80vw, 440px")}
     </figure>
     <div class="about-copy">
       <span class="eyebrow">About Devin</span>
@@ -395,7 +401,7 @@ buyers += f'''
       <span class="eyebrow">Working together</span>
       <h2>How I help buyers</h2>
       <div class="buyer-intro">
-        {picture("assets/img/devin-bw",(420,720),720,951,"Devin Desaulniers","bw-photo",sizes_attr="(max-width: 639px) 40vw, 200px")}
+        {picture("assets/img/devin-bw",(420,720),720,951,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","bw-photo",sizes_attr="(max-width: 639px) 40vw, 200px")}
         <div>
           <p class="lead">Buying is a big decision. My job is to keep you informed and represent your interests at every step.</p>
           <p>Call or text <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
@@ -715,7 +721,7 @@ tenants += f"""
       {social_row("Look me up")}
     </div>
     <figure class="portrait">
-      {picture("assets/img/devin-headshot",(480,800),800,1000,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","headshot",eager="auto",sizes_attr="(max-width: 899px) 80vw, 360px")}
+      {picture("assets/img/devin/standing-hands",(480,800,1080),1080,1350,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","headshot",eager="auto",sizes_attr="(max-width: 899px) 80vw, 360px")}
       <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
     </figure>
   </div>
@@ -814,7 +820,7 @@ gv += f"""
       <p>If you're moving from another province (or from elsewhere in BC), the hard part is usually the same: you need honest advice about areas, a realistic commute and a place that works before your furniture shows up. This page is a plain-language overview of Greater Vancouver, plus how I can help.</p>
     </div>
     <figure class="portrait guide-photo">
-      {picture("assets/img/devin-headshot",(480,800),800,1000,"Devin Desaulniers, Real Estate Associate with Axford Real Estate","headshot",eager="auto",sizes_attr="(max-width: 899px) 70vw, 280px")}
+      {picture("assets/img/devin/standing-smile",(480,800,1080),1080,1350,"Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate","headshot",eager="auto",sizes_attr="(max-width: 899px) 70vw, 280px")}
       <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
     </figure>
   </div>
@@ -1058,6 +1064,10 @@ contact += f'''
       <p class="lead-also">For a specific request: <a href="buyers.html#listings">send me listings</a>, <a href="home-evaluation.html">a free home evaluation</a>, <a href="home-value-tri-cities.html">selling or renting out in the Tri-Cities, BC</a>, <a href="buyer-opinion.html">an expert opinion on a property</a>, or <a href="tenants.html#intake">a rental search</a>.</p>
     </div>
     <div class="contact-aside">
+      <figure class="contact-photo">
+        {picture("assets/img/devin/standing-smile",(480,800,1080),1080,1350,"Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate","",eager="auto",sizes_attr="(max-width: 899px) 70vw, 280px")}
+        <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
+      </figure>
       <h2>Call, text, or email</h2>
       <ul class="contact-list">
         <li><span class="cl-icon">{I["phone"]}</span><div><small>Call or text</small><a href="{TEL}">{PHONE}</a></div></li>
@@ -1076,11 +1086,11 @@ contact += foot()
 _CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>'
 
 def offer_page(filename, title, desc, eyebrow, h1, lead, points, form_key, goat_event, subject, form_name, form_h, button, thanks_h, thanks_p, note, id_prefix):
-    photo = picture("assets/img/devin-headshot", (480, 800), 800, 1000,
-                    "Devin Desaulniers, Real Estate Associate with Axford Real Estate",
+    photo = picture("assets/img/devin/standing-smile", (480, 800, 1080), 1080, 1350,
+                    "Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate",
                     "", eager=True, sizes_attr="(max-width: 719px) 64px, 180px")
     points_html = "".join(f"<li>{icon}<span>{text}</span></li>" for icon, text in points)
-    page = head(title, desc, "offer", og_image="assets/img/devin-headshot-800.jpg", page_url=filename)
+    page = head(title, desc, "offer", og_image="assets/img/devin/standing-smile-800.jpg", page_url=filename)
     page += f"""
 <section class="offer">
   <div class="container offer-grid">

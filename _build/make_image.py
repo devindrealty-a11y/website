@@ -26,13 +26,22 @@ Optional front matter used on the graphic (every figure must come from the post'
     card_photo_credit: "Name / Wikimedia Commons (CC BY 4.0)"
     card_photo_credit_url: https://commons.wikimedia.org/wiki/File:Example.jpg
 The source line on the image comes from the first entry in `sources` (publisher + date).
+A waist-up cutout of Devin is composited in the bottom-right corner automatically
+(see assets/img/devin/ and BLOG.md). Existing published header files are left alone
+unless you pass --force.
 """
-import os, sys, re, html, json, shutil, subprocess, tempfile, datetime
+import os, sys, re, html, json, shutil, subprocess, tempfile, datetime, time
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 IMG_DIR = os.path.join(ROOT, "assets", "img", "blog")
+CUTOUT_DIR = os.path.join(ROOT, "assets", "img", "devin")
+CUTOUTS = (
+    "cutout-standing-smile.webp",
+    "cutout-standing-hands.webp",
+    "cutout-seated.webp",
+)
 W, H = 1200, 630
 MAX_BYTES = 200_000
 esc = lambda s: html.escape(str(s), quote=True)
@@ -92,9 +101,22 @@ def default_alt(c):
     parts.append(c["source"] + ".")
     if c.get("photo_credit"):
         parts.append(f"Background photo: {c['photo_credit']}.")
+    parts.append("Devin Desaulniers, Real Estate Associate with Axford Real Estate, is shown in the corner.")
     return " ".join(parts)
 
-def render_html(c, bg_url=""):
+def pick_cutout(stem):
+    """Stable rotation so neighbouring posts do not all use the same pose."""
+    n = 2166136261
+    for ch in stem.encode("utf-8"):
+        n ^= ch
+        n = (n * 16777619) & 0xFFFFFFFF
+    name = CUTOUTS[n % len(CUTOUTS)]
+    path = os.path.join(CUTOUT_DIR, name)
+    if not os.path.isfile(path):
+        raise SystemExit(f"make_image: cutout not found: {path}")
+    return path
+
+def render_html(c, bg_url="", cutout_url=""):
     mark = "file://" + os.path.join(ROOT, "assets/img/devin-mark.png")
     side = ""
     if c["stat"] or c["takeaway"] or c["chart"]:
@@ -122,19 +144,26 @@ def render_html(c, bg_url=""):
 .bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
 .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,46,.34) 0%,rgba(12,28,46,.50) 52%,rgba(12,28,46,.70) 100%),linear-gradient(90deg,rgba(23,58,94,.28) 0%,rgba(23,58,94,.10) 60%,rgba(23,58,94,.14) 100%)}
 h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.credit{position:absolute;left:64px;bottom:96px;z-index:2;font-size:14px;color:rgba(255,255,255,.86);letter-spacing:.01em;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.credit{position:absolute;left:64px;bottom:96px;z-index:5;font-size:14px;color:rgba(255,255,255,.86);letter-spacing:.01em;max-width:500px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 """
     else:
         body_bg = "linear-gradient(135deg,#173a5e 0%,#24578c 45%,#3474b6 100%)"
         layers = ""
         credit = ""
         photo_css = ""
+    cutout = f'<img class="cutout" src="{esc(cutout_url)}" alt="">' if cutout_url else ""
+    cutout_css = """
+.cutout{position:absolute;right:4px;bottom:76px;height:240px;width:auto;max-width:248px;object-fit:contain;object-position:bottom right;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 2px 5px rgba(0,0,0,.32))}
+.main{right:214px}
+.side{flex-basis:400px}
+.bv{flex-basis:78px}
+""" if cutout_url else ""
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden}}
 body{{font-family:"Inter",system-ui,sans-serif;background:{body_bg};color:#fff;position:relative}}
 .ring{{position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(255,255,255,.05);z-index:1;pointer-events:none}}
-.main{{position:absolute;left:64px;top:56px;right:64px;bottom:118px;display:flex;gap:44px;align-items:center;z-index:2}}
+.main{{position:absolute;left:64px;top:56px;right:64px;bottom:118px;display:flex;gap:36px;align-items:center;z-index:2}}
 .left{{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center}}
 .cat{{align-self:flex-start;background:#fff;color:#173a5e;font-family:"Montserrat",sans-serif;font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border-radius:999px;margin-bottom:26px}}
 h1{{font-family:"Montserrat",sans-serif;font-weight:700;line-height:1.12;font-size:60px;color:#fff;overflow:hidden}}
@@ -157,9 +186,11 @@ h1{{font-family:"Montserrat",sans-serif;font-weight:700;line-height:1.12;font-si
 .src{{margin-left:auto;font-size:17px;color:#808082;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
 .foot img.ax{{height:30px;width:auto;margin-left:18px}}
 {photo_css}
+{cutout_css}
 </style></head><body>{layers}<div class="ring"></div>
 <div class="main"><div class="left"><div class="cat">{esc(c["category"])}</div><h1 id="t">{esc(c["title"])}</h1></div>{side}</div>
 {credit}
+{cutout}
 <div class="foot"><img class="mark" src="{mark}" alt=""><span class="site"><b>devindesaulniers.ca</b> · Axford Real Estate</span>
 <span class="src">{esc(c["source"])}</span></div>
 <script>
@@ -201,13 +232,38 @@ def generate(post, meta, force=False, bg=None, photo_credit=None, photo_position
             bg_tmp = os.path.join(td, "bg.jpg")
             prepare_bg(resolve_photo(photo), bg_tmp)
             bg_url = "file://" + quote(bg_tmp, safe="/:")
-        open(page, "w", encoding="utf-8").write(render_html(c, bg_url=bg_url))
-        cmd = [find_chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
+        cutout_src = pick_cutout(stem)
+        cutout_tmp = os.path.join(td, "cutout.webp")
+        shutil.copy2(cutout_src, cutout_tmp)
+        cutout_url = "file://" + quote(cutout_tmp, safe="/:")
+        open(page, "w", encoding="utf-8").write(render_html(c, bg_url=bg_url, cutout_url=cutout_url))
+        cmd = [find_chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--hide-scrollbars", "--mute-audio",
                "--allow-file-access-from-files", "--force-device-scale-factor=1", f"--window-size={W},{H}",
                "--virtual-time-budget=4000", f"--user-data-dir={os.path.join(td, 'profile')}", f"--screenshot={png}", "file://" + page]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        # Headless Chrome on this box sometimes writes the screenshot and then hangs on exit.
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            if os.path.isfile(png) and os.path.getsize(png) > 1000:
+                time.sleep(0.4)
+                break
+            if proc.poll() is not None:
+                break
+            time.sleep(0.25)
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+        err = ""
+        try:
+            _, err = proc.communicate(timeout=2)
+        except Exception:
+            err = ""
         if not os.path.isfile(png):
-            raise SystemExit("make_image: Chrome did not produce a screenshot\n" + (r.stderr or r.stdout or "")[-2000:])
+            raise SystemExit("make_image: Chrome did not produce a screenshot\n" + (err or "")[-2000:])
         crop = f"crop={W}:{H}:0:0,format=yuv420p"
         for q in (3, 4, 5, 7, 9):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", crop, "-q:v", str(q), jpg], check=True)

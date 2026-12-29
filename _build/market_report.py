@@ -908,7 +908,7 @@ def pdf_html(data, areas, buyer, seller, faqs):
 <body>
 <header>
   <img class="mark" src="{root_img}/devin-mark.png" alt="">
-  <img class="photo" src="{root_img}/devin-headshot-480.jpg" alt="Devin Desaulniers">
+  <img class="photo" src="{root_img}/devin/standing-smile-480.jpg" alt="Devin Desaulniers, Real Estate Associate with Axford Real Estate">
   <div class="who">
     <p class="brand">DEVIN <span>DESAULNIERS</span></p>
     <p class="role">Real Estate Associate · Axford Real Estate · Port Moody, BC</p>

@@ -344,7 +344,7 @@ def cta_block(kind, root):
             f'<div class="btn-row">{b}<a class="btn btn-ghost-light" href="{TEL}">{ICONS["phone"]} Call or text {PHONE}</a></div></aside>')
 
 def author_box(root):
-    photo = picture(f"{root}assets/img/devin-headshot", (480,), 480, 600, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "author-photo", sizes_attr="96px")
+    photo = picture(f"{root}assets/img/devin/standing-smile", (480,), 480, 600, "Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate", "author-photo", sizes_attr="96px")
     return (f'<aside class="author-box" aria-label="About the author">{photo}<div>'
             f'<span class="eyebrow">About the author</span>'
             f'<h2>Devin Desaulniers</h2>'
@@ -403,7 +403,7 @@ def post_page(p, newer=None, older=None):
         nav += (f'<a class="pn-older" href="{older["out"]}"><small>Older post</small>{esc(older["title"])}</a>' if older else "<span></span>")
         nav += (f'<a class="pn-newer" href="{newer["out"]}"><small>Newer post</small>{esc(newer["title"])}</a>' if newer else "<span></span>")
         nav += "</nav>"
-    avatar = picture(f"{root}assets/img/devin-headshot", (480,), 480, 600, "Devin Desaulniers", "byline-photo", sizes_attr="56px")
+    avatar = picture(f"{root}assets/img/devin/standing-smile", (480,), 480, 600, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "byline-photo", sizes_attr="56px")
     page += f'''
 <section class="page-hero post-hero">
   <div class="container narrow-wide">

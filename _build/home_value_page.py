@@ -266,7 +266,7 @@ def render():
         TITLE,
         DESC,
         "home-value",
-        og_image="assets/img/devin-headshot-800.jpg",
+        og_image="assets/img/devin/standing-smile-800.jpg",
         page_url=PAGE,
         body_class="hv-page",
         extra_head=_webpage_jsonld(),
