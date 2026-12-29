@@ -4,7 +4,38 @@ date: 2026-10-24
 category: FAQ
 cta: renting
 summary: "Yes. In BC a landlord can screen you on ID, past-landlord references and proof of income, and the privacy commissioner says a credit check belongs near the end of the selection. Here is how a newcomer can build a strong rental application without Canadian credit."
-description: "A plain-language FAQ for newcomers renting in BC with no Canadian credit history: what landlords can ask for under BC privacy rules, why your SIN is usually optional, and how to build a strong application in Greater Vancouver."
+description: "Yes, you can rent in BC without Canadian credit. Learn what Greater Vancouver landlords can legally ask for, how to build a strong application, and how a tenant relocation agent helps."
+faq_jsonld: |
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I rent an apartment in BC with no Canadian credit history?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In BC, landlords can evaluate your application using government photo ID, past-landlord references, and proof of income or employment. Under BC's Personal Information Protection Act (PIPA) guidance from the Office of the Information and Privacy Commissioner, a credit check should only be run near the end of tenant selection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to give my Social Insurance Number (SIN) on a BC rental application?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually no. BC privacy guidance notes that a full name and date of birth are often enough to run a credit check, so landlords should avoid requiring a SIN from every applicant."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can a newcomer strengthen a Greater Vancouver rental application without Canadian credit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Put together a clean, verifiable package upfront: an employment letter or pay stubs, proof of savings, references from previous landlords, and a short introduction. If you are moving to Greater Vancouver or the Tri-Cities, BC before arriving, working with a tenant-side relocation rental agent helps you line up viewings and present a landlord-ready file."
+        }
+      }
+    ]
+  }
 card_takeaway: "No Canadian credit yet? Lead with ID, references and proof of income"
 card_photo: assets/img/blog/photos/false-creek-vancouver-2025.jpg
 card_photo_position: "center center"
@@ -70,3 +101,13 @@ One more rule that matters here: under the [Province of British Columbia's depos
 If you are a newcomer with no Canadian credit, lead with what you do have: ID, references and proof of income, all in one tidy package. Be ready to consent to a credit check late in the process, and know that your SIN is usually optional.
 
 Want someone to put that package in front of landlords for you? My [relocation rental service for tenants](/tenants.html) covers all of Greater Vancouver, including the Tri-Cities, BC. It is $1,500 plus GST, paid by the tenant: $750, non-refundable, at the start, and $750 once a rental is secured. Reach out 4 to 6 weeks before your move. My [guide to relocating to Greater Vancouver](/relocating-to-greater-vancouver.html) covers neighbourhoods and costs, and you can call or text me at 604-809-1032.
+
+<aside class="post-cta" aria-label="Get in touch">
+<h2>Moving to Greater Vancouver or the Tri-Cities, BC without Canadian credit yet?</h2>
+<p>I help relocating renters find a place in Coquitlam, Port Moody, Port Coquitlam, and across Greater Vancouver — working for you, not the landlord.</p>
+<ul>
+<li><strong>Book a free 15-minute call</strong> — call or text <a href="tel:+16048091032">604-809-1032</a> or email <a href="mailto:devin@axfordrealestate.ca">devin@axfordrealestate.ca</a></li>
+<li>See how my <a href="/tenants.html">tenant-side relocation rental service</a> works</li>
+<li>Planning to buy once you settle in? Read my <a href="/newcomer-buyers.html">Newcomer Realtor in Coquitlam guide</a></li>
+</ul>
+</aside>

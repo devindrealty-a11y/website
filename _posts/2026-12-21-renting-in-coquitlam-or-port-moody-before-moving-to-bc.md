@@ -86,3 +86,9 @@ Use a live video walkthrough, ask for the floor plan, and verify the landlord be
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you rent an apartment in Coquitlam or Port Moody before moving to BC?","acceptedAnswer":{"@type":"Answer","text":"Yes. Watch a live video walkthrough, and pay only after you have seen the unit and checked who you are paying."}},{"@type":"Question","name":"How much deposit can a landlord ask for?","acceptedAnswer":{"@type":"Answer","text":"Half of one month's rent as a security deposit, and the same cap for a pet damage deposit if pets are allowed. There is no application fee."}},{"@type":"Question","name":"When does the tenancy start if I pay from out of town?","acceptedAnswer":{"@type":"Answer","text":"Paying the security deposit establishes the tenancy. The agreement should name the start date."}},{"@type":"Question","name":"What if I cannot visit the unit myself?","acceptedAnswer":{"@type":"Answer","text":"Use a live video walkthrough, ask for the floor plan, and verify the landlord before any money moves."}}]}
 </script>
+
+<aside class="post-cta" aria-label="Book a free 15-minute call">
+<h2>Moving to Coquitlam, Port Coquitlam or Port Moody and need a rental lined up before you land?</h2>
+<p>Book a free 15-minute call to walk through your move-in date, budget, and what we can view by live video before you arrive.</p>
+<p><a class="btn btn-light" href="/contact.html">Book a free 15-minute call</a> · Call or text <a href="tel:+16048091032"><strong>604-809-1032</strong></a> · <a href="mailto:devin@axfordrealestate.ca">devin@axfordrealestate.ca</a></p>
+</aside>

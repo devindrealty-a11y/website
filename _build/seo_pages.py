@@ -971,6 +971,7 @@ def _coq_remote():
         <h2>Relocating to Coquitlam: an 8-week checklist</h2>
         <ol class="reloc-timeline">{''.join(steps)}</ol>
         <div class="fact-note"><p><strong>MSP wait period:</strong> coverage starts after the rest of the month you become a B.C. resident plus two more months. If you're moving from elsewhere in Canada, keep your old province's health plan during the wait ({a(MSP,'Health Insurance BC')}).</p></div>
+        <p>Already have a move date? Read my <a href="blog/2026-11-06-relocating-to-coquitlam-bc-first-30-days.html">first 30 days in Coquitlam, BC checklist</a> covering BC Hydro, Compass Card, MSP, ICBC and School District 43.</p>
       </div>
     </section>
     '''
@@ -1031,16 +1032,17 @@ def _coquitlam():
     cta = _cta(
         "Talk through Coquitlam",
         f"Call or text {PHONE}, or email {EMAIL}. Devin Desaulniers, REALTOR®, Axford Real Estate, {BROKERAGE_ADDR}.",
-        f'<a class="btn btn-light" href="{TEL}">{I["phone"]} Call or text {PHONE}</a>'
+        f'<a class="btn btn-light" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a>'
+        f'<a class="btn btn-ghost-light" href="{TEL}">{I["phone"]} Call or text {PHONE}</a>'
         f'<a class="btn btn-ghost-light" href="mailto:{EMAIL}">Email Devin</a>'
         f'<a class="btn btn-ghost-light" href="buyers.html">Buyer info</a>',
     )
     return _visual_page(
         "coquitlam.html",
-        "Coquitlam Realtor &amp; Neighbourhood Guide | Devin Desaulniers, Axford Real Estate",
-        "Buying, selling or moving to Coquitlam? Devin Desaulniers, REALTOR® with Axford Real Estate, explains Burquitlam, Burke Mountain, Westwood Plateau and more.",
+        "Coquitlam Realtor | Buying, Selling &amp; Relocation Guide | Devin Desaulniers, Axford Real Estate",
+        "Relocating to Coquitlam, BC from another province or buying/selling locally? Devin Desaulniers, REALTOR® with Axford Real Estate, covers Burquitlam, Burke Mountain, Westwood Plateau and rent-first relocation.",
         "Local guide · Coquitlam",
-        "Coquitlam Realtor &amp; Neighbourhood Guide",
+        "Coquitlam, BC Realtor &amp; Relocation Guide",
         "Neighbourhoods, SkyTrain and how I help buyers, sellers and renters in Coquitlam, BC.",
         [("neighbourhoods", "Neighbourhoods"), ("transit", "Transit"), ("help", "How I help"), ("from-another-province", "Buying from out of province"), ("faq", "FAQ")],
         "I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody, and I help people buy, sell and rent homes in Coquitlam, BC, from Burquitlam condos to Burke Mountain family homes.",
@@ -1079,6 +1081,7 @@ def _newcomer_buyers():
       <li><div><h3>Buy when it makes sense</h3><p>Check eligibility and taxes, get lender-ready, then search. <a href="bc-property-transfer-tax.html">Property transfer tax</a></p></div></li>
     </ol>
     <div class="btn-row"><a class="btn btn-primary" href="bc-property-transfer-tax.html">{I["calc"]} BC property transfer tax calculator</a></div>
+    <p>Renting first without Canadian credit? Read my plain-language FAQ on <a href="blog/2026-10-24-renting-in-bc-with-no-canadian-credit-history.html">renting in BC with no Canadian credit history</a>.</p>
     ''')
     faq = [
         ("Can I buy a home in BC if I'm not a citizen or permanent resident yet?",
@@ -1585,7 +1588,7 @@ def _relocation_compare():
     """
     who_inner = """
     <p class="lead">When you search on your own, you deal directly with property managers and landlords. They represent the owner's side, and I work for you, the tenant. In a typical rental, the landlord or property manager pays for finding a tenant, so their job is to fill the unit for the owner, not to compare options for you.</p>
-    <p>Hiring me means you have someone on your side here in town, making sure you end up in a great home. I've been a licensed REALTOR® with Axford Real Estate since 2020, so I know which properties to avoid and the red flags and green flags to watch for, not only with buildings but with landlords and rental situations too. My job is to keep you safe and make the move as stress-free as possible.</p>
+    <p>Hiring me means you have someone on your side here in town, making sure you end up in a great home. I've been a licensed REALTOR® since 2020 and with Axford Real Estate since June 2023, so I know which properties to avoid and the red flags and green flags to watch for, not only with buildings but with landlords and rental situations too. My job is to keep you safe and make the move as stress-free as possible.</p>
     <p>You pay my tenant service fee, so the advice is about what fits your budget, commute and lease terms. Axford Real Estate also has a separate property management business. That work represents landlords. My service is different: it's tenant-paid relocation rental help, and I don't manage rental properties myself.</p>
     """
     body = _section(
@@ -1606,7 +1609,7 @@ def _relocation_compare():
       <div class="card"><h3>Hire a relocation rental agent</h3><p>If you can't view homes in person, you're new to Canada or BC tenancy rules, or you need a place by a fixed start date. I search, do live video walkthroughs, share floor plans, and review and negotiate the lease with you.</p></div>
       <div class="card"><h3>Search on your own</h3><p>If you're already in the Lower Mainland, can view in person, and are comfortable with BC tenancy agreements. The property managers and landlords you meet represent the owner's side.</p></div>
     </div>
-    <p class="after-steps">More on the service itself is on the <a href="tenants.html">tenants page</a>. Timing and scam checks are on <a href="rental-before-you-arrive.html">how to line up a rental before you arrive</a>. Area context is in the <a href="relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a>.</p>
+    <p class="after-steps">More on the service itself is on the <a href="tenants.html">tenants page</a>. Timing and scam checks are on <a href="rental-before-you-arrive.html">how to line up a rental before you arrive</a>. Area context is in the <a href="relocating-to-greater-vancouver.html">Relocating to Greater Vancouver guide</a>. <a href="blog/2026-12-21-renting-in-coquitlam-or-port-moody-before-moving-to-bc.html">Can you rent an apartment in Coquitlam or Port Moody before moving to BC?</a></p>
     """
     body += _section(
         "when",

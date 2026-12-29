@@ -42,7 +42,11 @@ def parse_front_matter(text, fn):
     except StopIteration:
         raise PostError(f"{fn}: front matter is not closed with '---'")
     meta, cur_list, cur_item = {}, None, None
-    for ln, raw in enumerate(parts[1:end], start=2):
+    i = 1
+    while i < end:
+        raw = parts[i]
+        ln = i + 1
+        i += 1
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
         m_item = re.match(r"^\s+-\s+(\w+)\s*:\s*(.*)$", raw) or re.match(r"^-\s+(\w+)\s*:\s*(.*)$", raw)
@@ -57,6 +61,25 @@ def parse_front_matter(text, fn):
             k, v = m_top.group(1), m_top.group(2).strip()
             if v == "":
                 meta[k] = []; cur_list, cur_item = k, None
+            elif v == "|":
+                # Literal block: following indented lines, kept as-is (used for faq_jsonld).
+                block, cur_list, cur_item = [], None, None
+                while i < end:
+                    nxt = parts[i]
+                    if nxt.strip() == "":
+                        block.append("")
+                        i += 1
+                        continue
+                    if nxt.startswith(" ") or nxt.startswith("\t"):
+                        block.append(nxt[2:] if nxt.startswith("  ") else nxt.lstrip())
+                        i += 1
+                        continue
+                    break
+                while block and block[-1] == "":
+                    block.pop()
+                if not block:
+                    raise PostError(f"{fn}: '{k}: |' needs an indented block")
+                meta[k] = "\n".join(block)
             else:
                 meta[k] = _unquote(v); cur_list, cur_item = None, None
         else:
@@ -261,7 +284,16 @@ def load_one(fn, with_meta=False):
         except ValueError: raise PostError(f"{fn}: updated must be YYYY-MM-DD")
     if re.search(r"^#\s", body, re.M):
         print(f"  blog: note: {fn} uses '# ' headings in the body; the title is the page H1, so they render as H2")
-    text_all = " ".join([meta["title"], meta["summary"], desc, body])
+    faq_jsonld = meta.get("faq_jsonld") or ""
+    if faq_jsonld:
+        try:
+            faq_data = json.loads(faq_jsonld)
+        except json.JSONDecodeError as e:
+            raise PostError(f"{fn}: faq_jsonld is not valid JSON ({e})")
+        if not isinstance(faq_data, dict) or faq_data.get("@type") != "FAQPage":
+            raise PostError(f"{fn}: faq_jsonld must be a FAQPage object")
+    cta_book_call = str(meta.get("cta_book_call", "")).lower() in ("true", "yes", "1")
+    text_all = " ".join([meta["title"], meta["summary"], desc, body, faq_jsonld])
     if re.search(r"Tri-Cities(?!,\s*(BC|B\.C\.))", text_all):
         raise PostError(f"{fn}: always write 'Tri-Cities, BC' (found bare 'Tri-Cities')")
     if m_s := SUPERLATIVE_ERR.search(text_all):
@@ -288,6 +320,7 @@ def load_one(fn, with_meta=False):
         "cta": cta, "draft": str(meta.get("draft", "")).lower() in ("true", "yes", "1"),
         "body_md": body, "body_html": body_html, "words": words,
         "image_custom": image_custom, "image_webp": webp if webp != image else "", "meta": meta,
+        "faq_jsonld": faq_jsonld, "cta_book_call": cta_book_call,
     }
     if not post["image_alt"]:
         import make_image
@@ -335,13 +368,14 @@ CTAS = {
             [("buyers.html", "Buying help", "light"), ("contact.html?intent=selling#qualify", "Selling help", "ghost"), ("tenants.html", "Renting help", "ghost")]),
 }
 
-def cta_block(kind, root):
+def cta_block(kind, root, book_call=False):
     h, body, btns = CTAS[kind]
     b = "".join(f'<a class="btn {"btn-light" if s == "light" else "btn-ghost-light"}" href="{u if u.startswith("mailto:") else root + u}">{t}</a>' for u, t, s in btns)
+    book = (f'<a class="btn btn-light" href="{root}contact.html">Book a free 15-minute call</a>' if book_call else "")
     return (f'<aside class="post-cta" aria-label="Get in touch">'
             f'<h2>{h}</h2><p>{body}</p>'
             f'<p class="post-cta-phone">Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
-            f'<div class="btn-row">{b}<a class="btn btn-ghost-light" href="{TEL}">{ICONS["phone"]} Call or text {PHONE}</a></div></aside>')
+            f'<div class="btn-row">{book}{b}<a class="btn btn-ghost-light" href="{TEL}">{ICONS["phone"]} Call or text {PHONE}</a></div></aside>')
 
 def author_box(root):
     photo = picture(f"{root}assets/img/devin-headshot", (480,), 480, 600, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "author-photo", sizes_attr="96px")
@@ -379,7 +413,8 @@ def post_page(p, newer=None, older=None):
              f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
              f'<meta property="og:image:alt" content="{esc(p["image_alt"])}">\n'
              f'<meta name="twitter:title" content="{esc(p["title"])}">\n<meta name="twitter:description" content="{esc(p["description"])}">\n'
-             f'<meta name="twitter:image" content="{SITE}{og_image}">\n<meta name="twitter:image:alt" content="{esc(p["image_alt"])}">\n' + rss_link(root) + "\n" + _jsonld(ld))
+             f'<meta name="twitter:image" content="{SITE}{og_image}">\n<meta name="twitter:image:alt" content="{esc(p["image_alt"])}">\n' + rss_link(root) + "\n" + _jsonld(ld)
+             + (("\n<script type=\"application/ld+json\">\n" + p["faq_jsonld"].strip().replace("</", "<\\/") + "\n</script>") if p.get("faq_jsonld") else ""))
     page = head(esc(title_tag), esc(p["description"]), "blog", og_image=og_image, page_url=f'blog/{p["out"]}',
                 extra_head=extra, root=root, og_type="article")
     srcs = "".join(
@@ -425,7 +460,7 @@ def post_page(p, newer=None, older=None):
       <h2 id="sources-h">Sources</h2>
       <ol>{srcs}</ol>
     </section>
-    {cta_block(p["cta"], root)}
+    {cta_block(p["cta"], root, book_call=p.get("cta_book_call"))}
     {author_box(root)}
     <p class="post-disclaimer">{DISCLAIMER}</p>
     {nav}
