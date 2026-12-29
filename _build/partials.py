@@ -77,7 +77,7 @@ def agent_jsonld(extra_same_as=None, knows_about=None, description=None):
         "name": "Devin Desaulniers",
         "description": description or "Devin Desaulniers, Real Estate Associate with Axford Real Estate, helping relocating tenants and home buyers across Greater Vancouver, including the Tri-Cities, BC.",
         "url": SITE,
-        "image": SITE + "assets/img/devin-headshot-800.jpg",
+        "image": SITE + "assets/img/devin/standing-smile-800.jpg",
         "telephone": "604-809-1032",
         "email": "devin@axfordrealestate.ca",
         "address": addr,

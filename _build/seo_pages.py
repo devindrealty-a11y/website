@@ -60,7 +60,7 @@ def faq_jsonld(items):
 
 def _portrait():
     return f'''<figure class="portrait guide-photo">
-      {picture("assets/img/devin-headshot", (480, 800), 800, 1000, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
+      {picture("assets/img/devin/standing-smile", (480, 800, 1080), 1080, 1350, "Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
       <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
     </figure>'''
 
@@ -227,7 +227,7 @@ def rent_snapshot_section(anchor="rent-now", with_photo=True, checklist_link=Tru
     photo = ""
     if with_photo:
         photo = f'''<figure class="portrait guide-photo">
-      {picture("assets/img/devin-headshot", (480, 800), 800, 1000, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
+      {picture("assets/img/devin/standing-smile", (480, 800, 1080), 1080, 1350, "Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
       <figcaption><strong>Devin Desaulniers</strong><span>Real Estate Associate · Axford Real Estate</span></figcaption>
       <div class="btn-row portrait-cta"><a class="btn btn-primary" href="tenants.html#intake">{I["arrow"]} Start rental search</a><a class="btn btn-outline" href="{TEL}">{I["phone"]} Call or text</a></div>
     </figure>'''
@@ -850,7 +850,7 @@ def _agent_jsonld(url, name_suffix=""):
         "@type": "RealEstateAgent",
         "name": "Devin Desaulniers, REALTOR® - Axford Real Estate",
         "url": "https://devindesaulniers.ca/" + url,
-        "image": "https://devindesaulniers.ca/assets/img/devin-grey-800.jpg",
+        "image": "https://devindesaulniers.ca/assets/img/devin/standing-hands-800.jpg",
         "telephone": "+1-604-809-1032",
         "email": EMAIL,
         "parentOrganization": {"@type": "Organization", "name": "Axford Real Estate"},
@@ -862,7 +862,7 @@ def _agent_jsonld(url, name_suffix=""):
 
 def _grey_portrait():
     return f'''<figure class="portrait guide-photo">
-      {picture("assets/img/devin-grey", (480, 800), 800, 1000, "Devin Desaulniers, REALTOR® with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
+      {picture("assets/img/devin/standing-hands", (480, 800, 1080), 1080, 1350, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "headshot", eager="auto", sizes_attr="(max-width: 899px) 70vw, 280px")}
       <figcaption><strong>Devin Desaulniers</strong><span>REALTOR® · Axford Real Estate</span></figcaption>
       <div class="btn-row portrait-cta"><a class="btn btn-primary" href="{TEL}">{I["phone"]} Call or text</a><a class="btn btn-outline" href="mailto:{EMAIL}">{I["mail"]} Email</a></div>
     </figure>'''
@@ -1881,7 +1881,7 @@ def _moving_from_ontario():
       <h1>Moving from Ontario to Greater Vancouver? Find your rental before you arrive.</h1>
       <p class="lead">I'm Devin Desaulniers, a Real Estate Associate with Axford Real Estate. I search on the tenant side, walk homes with you on live video, and review the lease before you sign.</p>
       <div class="ontario-hero-person">
-        {picture("assets/img/devin-headshot", (480, 800), 800, 1000, "Devin Desaulniers, Real Estate Associate with Axford Real Estate", "ontario-headshot", eager="auto", sizes_attr="72px")}
+        {picture("assets/img/devin/standing-smile", (480, 800, 1080), 1080, 1350, "Devin Desaulniers smiling, Real Estate Associate with Axford Real Estate", "ontario-headshot", eager="auto", sizes_attr="72px")}
         <p><strong>Devin Desaulniers</strong><span>Real Estate Associate {mid} Axford Real Estate</span></p>
       </div>
       <div class="ontario-options" id="guide">

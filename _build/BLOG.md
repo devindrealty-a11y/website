@@ -101,6 +101,13 @@ first source, and a white footer with Devin's mark, "devindesaulniers.ca · Axfo
 `assets/img/blog/<YYYY-MM-DD>-<slug>.jpg` and `.webp` with ffmpeg (each kept under 200 KB).
 It needs `google-chrome` (or `CHROME=/path`) and `ffmpeg`, both on the box.
 
+**Devin cutout (automatic).** Every generated header also places a waist-up cutout of Devin in the bottom-right corner,
+about 38% of the header height, with a subtle drop shadow so he reads on busy photos. The cutout sits above the white
+footer, stays off the title, and leaves the photo credit line visible. The build rotates among three transparent
+cutouts in `assets/img/devin/` (`cutout-standing-smile`, `cutout-standing-hands`, `cutout-seated`) using the post slug,
+so neighbouring posts are not identical. Nothing extra to set in the Markdown. Do not paste a cutout by hand, and do
+not regenerate already-published header images unless Devin asks.
+
 **Background photo (required on every post, including social reposts).** The featured image must use a real photograph
 of the place the post is about as the background, with a dark gradient overlay so the title stays readable, and the
 existing branded text graphics (category pill, title, stat card, footer) laid over top. Example: the Moody Centre
@@ -121,7 +128,7 @@ Pexels photo of the place and tell him. Ask him instead of silently falling back
   own photos. Never use photos from news sites, unlicensed stock, or AI-generated images of real people or real places.
 - Log every photo, including samples that are not published yet, in `/workspace/blog-brief/photo-credits.md` (source
   URL, author, licence, and whether the post has been updated). Do not publish a photo until it is listed there.
-- `build.py` generates the image automatically for any post that doesn't have one yet. Nothing extra to run.
+- `build.py` generates the image automatically for any post that doesn't have one yet, including the Devin cutout. Nothing extra to run. Existing published headers are left unchanged.
 - Changed the title, card fields or background photo after the image exists? Re-render it:
   `cd _build && python3 make_image.py --force ../_posts/YYYY-MM-DD-slug.md && python3 build.py`
 - To render a preview without touching the live `assets/img/blog/` files:

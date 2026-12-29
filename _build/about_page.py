@@ -204,15 +204,23 @@ def render():
         "(max-width: 959px) 100vw, 46vw",
         eager=True,
     )
-    kitchen = _shot(
-        "headshot-kitchen",
-        "Devin Desaulniers smiling in a kitchen, wearing a black button-up shirt",
-        "(max-width: 959px) 80vw, 440px",
+    kitchen = picture(
+        "assets/img/devin/seated",
+        (480, 800, 1080),
+        1080,
+        1350,
+        "Devin Desaulniers seated, Real Estate Associate with Axford Real Estate",
+        "",
+        sizes_attr="(max-width: 959px) 80vw, 440px",
     )
-    axford = _shot(
-        "headshot-axford",
-        "Devin Desaulniers in a brown blazer, with the Axford Real Estate logo behind him",
-        "(max-width: 899px) 70vw, 320px",
+    axford = picture(
+        "assets/img/devin/signing",
+        (480, 800, 1080),
+        1080,
+        1350,
+        "Devin Desaulniers signing paperwork, Real Estate Associate with Axford Real Estate",
+        "",
+        sizes_attr="(max-width: 899px) 70vw, 320px",
     )
     pair = "(max-width: 699px) 46vw, 360px"
     hike = "(max-width: 799px) 46vw, 280px"
