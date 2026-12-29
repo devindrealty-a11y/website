@@ -128,6 +128,7 @@ _SHOTS = {
     "okanagan-hike-view": ((480, 800, 1280), 1280, 960),
     "okanagan-lake-view": ((480, 800, 1280), 1280, 960),
     "coffee-nemesis": ((480, 800, 1179), 1179, 880),
+    "office-port-moody": ((480, 800, 1280), 1280, 720),
 }
 
 
@@ -233,6 +234,9 @@ def render():
             ("hike-coast-boulder", "Devin Desaulniers sitting on a boulder among wind-shaped trees on a coastal hike in BC", hike),
             ("hike-boat", "Devin Desaulniers in a cap with a group of hikers on a boat, backpacks beside them", big),
         ]),
+    ])
+    office = _cluster("solo", "My office: Axford Real Estate at 2326 Clarke St in Port Moody, British Columbia.", [
+        ("office-port-moody", "The Axford Real Estate office, a renovated character house with a front porch and an Axford sign at 2326 Clarke St, Port Moody, BC", wide),
     ])
     games = _cluster("solo", "I'm an avid board game person. Games night is a must.", [
         ("games-night-2", "A fantasy board game with cards, dice and miniatures", wide),
@@ -369,6 +373,7 @@ def render():
       {okanagan}
       {fun}
       <div class="meet-trio">{activities}</div>
+      {office}
       {coffee}
       {games}
     </div>
