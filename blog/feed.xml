@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Tue, 29 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>How long to downtown Vancouver by transit? 10 commutes compared</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-30-transit-commute-times-downtown-vancouver.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-30-transit-commute-times-downtown-vancouver.html</guid>
+    <pubDate>Wed, 30 Dec 2026 08:00:00 -0700</pubDate>
+    <category>FAQ</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>Typical weekday-morning transit trips to Waterfront Station, from TransLink's December 29, 2026 schedule: about 12 minutes from Lonsdale Quay, 19 from Metrotown, and 43 from Moody Centre. Walking and waiting time are not included.</description>
+  </item>
   <item>
     <title>Transfer your driver's licence to BC in the Tri-Cities, BC</title>
     <link>https://devindesaulniers.ca/blog/2026-12-29-transfer-drivers-licence-to-bc-tri-cities.html</link>
@@ -267,15 +276,6 @@
     <category>Market news</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Winnipeg was Canada's 4th-biggest metro area in 1951 and is 8th now. Vancouver stayed #3. The census metropolitan area grew from 586,172 people to 2,642,825.</description>
-  </item>
-  <item>
-    <title>Vancouver rents nearly flat, three-bedrooms still rising</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-08-vancouver-rents-nearly-flat-november.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-08-vancouver-rents-nearly-flat-november.html</guid>
-    <pubDate>Tue, 08 Dec 2026 08:00:00 -0700</pubDate>
-    <category>Market news</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Rentals.ca and Urbanation put Vancouver apartment and condo asking rents at $2,685 in November, down 0.3% from a year ago. One- and two-bedrooms are still lower. Three-bedrooms are up 4.5%.</description>
   </item>
 </channel>
 </rss>
