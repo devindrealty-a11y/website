@@ -325,7 +325,11 @@ def render():
 <section class="section meet-video-slot" id="video" aria-label="Video">
   <div class="container">
     {VIDEO_COMMENT}
-    <figure class="meet-video" data-youtube-id="" data-youtube-title="Meet Devin Desaulniers, REALTOR® with Axford Real Estate" hidden></figure>
+    <div class="sec-head"><div><span class="eyebrow">Watch</span><h2>Thinking about moving to Greater Vancouver?</h2></div></div>
+    <p>I've lived in Greater Vancouver my whole life, and I help people relocate to Coquitlam, Port Coquitlam, Port Moody, Burnaby and across Greater Vancouver, whether they're renting or buying. Coffee's on me.</p>
+    <figure class="meet-video" data-youtube-id="a5o9mWHKNEM" data-youtube-title="Thinking about moving to Greater Vancouver? Watch this (2027)" hidden></figure>
+    <noscript><p><a href="https://www.youtube.com/watch?v=a5o9mWHKNEM">Watch on YouTube</a></p></noscript>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"VideoObject","name":"Thinking about moving to Greater Vancouver? Watch this (2027)","description":"Devin Desaulniers, REALTOR® with Axford Real Estate, on relocating to Greater Vancouver, BC.","thumbnailUrl":"https://i.ytimg.com/vi/a5o9mWHKNEM/maxresdefault.jpg","uploadDate":"2026-12-30T17:24:37Z","embedUrl":"https://www.youtube-nocookie.com/embed/a5o9mWHKNEM","contentUrl":"https://www.youtube.com/watch?v=a5o9mWHKNEM"}}</script>
   </div>
 </section>
 
