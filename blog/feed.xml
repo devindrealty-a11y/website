@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Wed, 30 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>B.C.'s 2.2% rent cap starts Jan. 1 in the Tri-Cities, BC</title>
+    <link>https://devindesaulniers.ca/blog/2026-12-31-bc-rent-increase-cap-2027-tri-cities.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-31-bc-rent-increase-cap-2027-tri-cities.html</guid>
+    <pubDate>Thu, 31 Dec 2026 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>B.C.'s 2027 rent increase limit is 2.2%, starting Jan. 1. What renters, newcomers and owners in the Tri-Cities, BC should check on a notice, and why a January assessment is for property tax.</description>
+  </item>
   <item>
     <title>How long to downtown Vancouver by transit? 10 commutes compared</title>
     <link>https://devindesaulniers.ca/blog/2026-12-30-transit-commute-times-downtown-vancouver.html</link>
@@ -267,15 +276,6 @@
     <category>Market news</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>The Bank of Canada raised its overnight rate to 2.75% on December 9. Scotiabank, BMO and CIBC set prime at 4.95% from December 10. What buyers, owners renewing and renters in the Tri-Cities, BC can check.</description>
-  </item>
-  <item>
-    <title>Child care in the Tri-Cities, BC: a newcomer family's guide</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-09-child-care-tri-cities-bc.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-09-child-care-tri-cities-bc.html</guid>
-    <pubDate>Wed, 09 Dec 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>A newcomer family's guide to child care in the Tri-Cities, BC: Fraser Health inspects licensed care, and unlicensed care is legal only for two children or a sibling group.</description>
   </item>
 </channel>
 </rss>
