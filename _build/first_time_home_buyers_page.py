@@ -275,7 +275,7 @@ BODY = """
   <div class="container narrow-wide">
     <span class="eyebrow">Keep going</span>
     <h2>The rest of the buying path</h2>
-    <p>Neighbourhood notes, illustrative bank rates, and homes for sale are on the <a href="buyers.html">buyers page</a>, the <a href="mortgage-rates.html">mortgage rates</a> page, and <a href="listings.html">homes for sale</a>. A shorter question list is on <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>. Monthly costs after you own are on <a href="true-cost-of-owning-a-home-bc.html">the true cost of owning a home in BC</a>.</p>
+    <p>Neighbourhood notes, illustrative bank rates, and homes for sale are on the <a href="buyers.html">buyers page</a>, the <a href="mortgage-rates.html">mortgage rates</a> page, and <a href="listings.html">homes for sale</a>. For a first estimate of what you can afford, use the <a href="mortgage-rates.html">mortgage affordability calculator</a>. A shorter question list is on <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>. Monthly costs after you own are on <a href="true-cost-of-owning-a-home-bc.html">the true cost of owning a home in BC</a>.</p>
   </div>
 </section>
 
