@@ -6,7 +6,16 @@
   <atom:link href="https://devindesaulniers.ca/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Greater Vancouver and Tri-Cities, BC real estate news, explained in plain language by Devin Desaulniers, Real Estate Associate with Axford Real Estate.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 31 Dec 2026 08:00:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 08:00:00 -0700</lastBuildDate>
+  <item>
+    <title>How common are million-dollar homes in Canada? B.C. vs every province</title>
+    <link>https://devindesaulniers.ca/blog/2027-01-01-how-common-are-million-dollar-homes-in-canada.html</link>
+    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2027-01-01-how-common-are-million-dollar-homes-in-canada.html</guid>
+    <pubDate>Fri, 01 Jan 2027 08:00:00 -0700</pubDate>
+    <category>Market news</category>
+    <dc:creator>Devin Desaulniers</dc:creator>
+    <description>In the 2021 Census, 36.2% of owner-occupied homes in B.C. were valued at $1 million or more. Ontario was 25.8%, Canada 16.0%, and Metro Vancouver 56.5%. These are owner estimates as of May 2021.</description>
+  </item>
   <item>
     <title>Living in Burquitlam, Coquitlam: a newcomer's guide</title>
     <link>https://devindesaulniers.ca/blog/2026-12-31-living-in-burquitlam-coquitlam-newcomers-guide.html</link>
@@ -267,15 +276,6 @@
     <category>FAQ</category>
     <dc:creator>Devin Desaulniers</dc:creator>
     <description>Using TransLink in the Tri-Cities, BC starts with a Compass Card: where to buy and load it, how to tap, and which stations and buses a newcomer uses in the first week.</description>
-  </item>
-  <item>
-    <title>Moving to Anmore, BC or Belcarra: a newcomer guide</title>
-    <link>https://devindesaulniers.ca/blog/2026-12-10-moving-to-anmore-belcarra-bc-newcomers.html</link>
-    <guid isPermaLink="true">https://devindesaulniers.ca/blog/2026-12-10-moving-to-anmore-belcarra-bc-newcomers.html</guid>
-    <pubDate>Thu, 10 Dec 2026 08:00:00 -0700</pubDate>
-    <category>FAQ</category>
-    <dc:creator>Devin Desaulniers</dc:creator>
-    <description>Moving to Anmore, BC means a small village north of Port Moody, beside Belcarra. A newcomer guide to 2021 Census counts, septic and water, buses, SD43 and the lakes in the Tri-Cities, BC.</description>
   </item>
 </channel>
 </rss>
