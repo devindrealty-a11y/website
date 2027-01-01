@@ -1628,3 +1628,32 @@ html.dd-chat-open{overflow:hidden}
   .hv-steps,.hv-cities{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .hv-request{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 }
+
+/* ===== Free rental shortlist ===== */
+.shortlist-section{scroll-margin-top:calc(var(--hdr-h, 80px) + 16px)}
+.shortlist-grid{display:grid;gap:28px}
+.shortlist-intro{display:grid;gap:14px;justify-items:start}
+.shortlist-photo,.shortlist-photo img{display:block;width:100%;max-width:280px;height:auto}
+.shortlist-photo img{border-radius:var(--radius);background:var(--grey-bg);object-fit:cover;aspect-ratio:4/5}
+.shortlist-brokerage{margin:0;font-family:var(--font-head);font-weight:600;font-size:.88rem;line-height:1.4;color:var(--ink)}
+.shortlist-main h2{margin-bottom:.35em;font-size:clamp(1.7rem,1.2rem + 1.8vw,2.45rem);line-height:1.15}
+.shortlist-main .lead{margin-bottom:.7em;max-width:38rem}
+.shortlist-aim{margin:0 0 18px;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.shortlist-form{padding:clamp(18px,3.5vw,32px)}
+.shortlist-form textarea{min-height:96px}
+.shortlist-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.shortlist-actions .btn[type="submit"]{min-width:min(100%,220px)}
+.shortlist-book{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-head);font-weight:600;font-size:.92rem;color:var(--blue-dark);text-decoration:underline;text-underline-offset:.18em}
+.shortlist-book:hover{color:var(--blue-darker)}
+@media (max-width:639px){
+  .shortlist-photo,.shortlist-photo img{max-width:220px}
+  .shortlist-actions{flex-direction:column;align-items:stretch}
+  .shortlist-actions .btn[type="submit"]{width:100%}
+  .shortlist-book{justify-content:center}
+  .shortlist-section{padding-bottom:88px}
+}
+@media (min-width:900px){
+  .shortlist-grid{grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);gap:48px;align-items:start}
+  .shortlist-photo,.shortlist-photo img{max-width:340px}
+  .shortlist-intro{position:sticky;top:calc(var(--hdr-h, 80px) + 20px)}
+}

@@ -216,6 +216,7 @@
   var GOOGLE_ADS_CONVERSION_ID = 'AW-18574169872/2psoCPiSjLgdEJCu7ZhF';
   // Lead forms that should record a conversion after FormSubmit accepts them.
   // tenantIntake: tenants.html and rental-before-you-arrive.html.
+  // rentalShortlist: free rental shortlist on tenants.html and rentals.html.
   // buyerListings: buyers.html. homeEvaluation: home-evaluation.html.
   // qualifiedLead: contact.html and the same form on the home page.
   var LEAD_CONVERSION_FORMS = {

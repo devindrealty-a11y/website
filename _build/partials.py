@@ -674,3 +674,77 @@ def picture(base, sizes, w, h, alt, cls="", eager=False, sizes_attr="(max-width:
     load = 'fetchpriority="high"' if eager is True else ('' if eager == "auto" else 'loading="lazy"')
     return (f'<picture class="{cls}"><source type="image/webp" srcset="{webp}" sizes="{sizes_attr}">'
             f'<img src="{base}-{sizes[-1]}.jpg" srcset="{jpg}" sizes="{sizes_attr}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async"></picture>')
+
+def rental_shortlist_section(uid="shortlist", book_href="tenants.html#intake", page=""):
+    """Reusable free rental shortlist. One copy per page. Posts through FormSubmit. Not test-submitted."""
+    photo = picture(
+        "assets/img/devin-standing",
+        (480, 800),
+        800,
+        1000,
+        "Devin Desaulniers standing and smiling, wearing a dark blazer",
+        cls="shortlist-photo",
+        sizes_attr="(max-width: 899px) 88vw, 340px",
+    )
+    beds = (
+        '<option value="" selected disabled>Select…</option>'
+        "<option>Studio</option>"
+        "<option>1 bedroom</option>"
+        "<option>2 bedrooms</option>"
+        "<option>3 bedrooms</option>"
+        "<option>4+ bedrooms</option>"
+    )
+    page_field = (
+        f'<input type="hidden" name="page" value="{_h.escape(page, quote=True)}">'
+        if page else ""
+    )
+    book = _h.escape(book_href, quote=True)
+    html = f'''<section class="section section--tint shortlist-section" id="shortlist" data-sticky-hide>
+  <div class="container shortlist-grid">
+    <div class="shortlist-intro">
+      {photo}
+      <p class="shortlist-brokerage">Devin Desaulniers, Real Estate Associate · {BROKERAGE}</p>
+    </div>
+    <div class="shortlist-main">
+      <span class="eyebrow">Free rental shortlist</span>
+      <h2>Moving here? Get a free rental shortlist</h2>
+      <p class="lead">Tell me your budget, move date and areas. I'll send real rentals that match, free. I work for you, not the landlord.</p>
+      <p class="shortlist-aim">I aim to send options within 24 hours.</p>
+      <form class="form-card shortlist-form" data-form-key="rentalShortlist" data-goat-event="form-rental-shortlist" action="#" method="POST">
+        <input type="hidden" name="_subject" value="Free rental shortlist">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="form" value="Free rental shortlist">
+        {page_field}
+        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid cols-2">
+          <div class="field"><label for="{uid}-name">Your name <span class="req">*</span></label><input id="{uid}-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="{uid}-email">Your email <span class="req">*</span></label><input id="{uid}-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+          <div class="field"><label for="{uid}-phone">Your phone (optional)</label><input id="{uid}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+          <div class="field"><label for="{uid}-budget">Budget <span class="req">*</span></label><input id="{uid}-budget" name="budget" required placeholder="e.g. $2,500 a month"></div>
+          <div class="field"><label for="{uid}-date">Move date <span class="req">*</span></label><input id="{uid}-date" name="move_date" type="date" required></div>
+          <div class="field"><label for="{uid}-beds">Bedrooms <span class="req">*</span></label><select id="{uid}-beds" name="bedrooms" required>{beds}</select></div>
+          <div class="field full"><label for="{uid}-areas">Areas or neighbourhoods <span class="req">*</span></label><input id="{uid}-areas" name="areas" required placeholder="e.g. Coquitlam, Port Moody"></div>
+          <fieldset class="field full">
+            <legend>Pets (yes/no) <span class="req">*</span></legend>
+            <div class="yn-choices">
+              <label class="lead-choice" for="{uid}-pets-yes"><input id="{uid}-pets-yes" type="radio" name="pets" value="Yes" required><span>Yes</span></label>
+              <label class="lead-choice" for="{uid}-pets-no"><input id="{uid}-pets-no" type="radio" name="pets" value="No" required><span>No</span></label>
+            </div>
+          </fieldset>
+          <div class="field full"><label for="{uid}-notes">Anything else</label><textarea id="{uid}-notes" name="notes"></textarea></div>
+          {consent(uid)}
+          <div class="full shortlist-actions">
+            <button type="submit" class="btn btn-primary">Get my free shortlist</button>
+            <a class="shortlist-book" href="{book}">Book a free 15-minute call</a>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <noscript><p class="lead-noscript">This form needs JavaScript. Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="{TEL}">{PHONE}</a>.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>'''
+    _lead_copy_ok(html, "rental shortlist")
+    if _re.search(r"\b(?:expert|locator)\b", html, _re.I):
+        raise SystemExit("rental shortlist: forbidden claim or comparison")
+    return html
