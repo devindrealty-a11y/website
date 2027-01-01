@@ -435,14 +435,14 @@ def _burquitlam():
         f'<a class="btn btn-ghost-light" href="tenants.html">Tenant-side rental help</a>'
         + _phone_row(),
     )
-    page_title = "Moving to Coquitlam, BC: a local guide | Devin Desaulniers, Axford Real Estate"
-    page_desc = "Moving to Coquitlam, BC? I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody. This local guide covers Burquitlam: SkyTrain, homes, rentals and schools. Book a free 15-minute call."
+    page_title = "Burquitlam Realtor &amp; Neighbourhood Guide, Coquitlam BC | Devin Desaulniers"
+    page_desc = "Burquitlam realtor Devin Desaulniers (Axford Real Estate) helps buyers, sellers and relocating renters near Burquitlam SkyTrain. Condos, rentals, schools. Book a free 15-minute call."
     webpage = '\n<script type="application/ld+json">\n' + json.dumps({
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": SITE + "burquitlam-neighbourhood-guide.html#webpage",
         "url": SITE + "burquitlam-neighbourhood-guide.html",
-        "name": page_title,
+        "name": "Burquitlam Realtor & Neighbourhood Guide, Coquitlam BC | Devin Desaulniers",
         "description": page_desc,
         "inLanguage": "en-CA",
         "isPartOf": {"@type": "WebSite", "name": "Devin Desaulniers", "url": SITE},
@@ -455,14 +455,14 @@ def _burquitlam():
         page_title,
         page_desc,
         "Moving to Coquitlam",
-        "Moving to Coquitlam, BC: a local guide",
+        "Burquitlam realtor and neighbourhood guide",
         "Burquitlam is one neighbourhood people ask about when they move to Coquitlam. The sections below cover SkyTrain, the neighbourhood plan, homes, rental rules, schools and parks.",
         [("where", "Burquitlam"), ("skytrain", "SkyTrain"), ("plan", "The plan"), ("homes", "Homes"), ("renting", "Renting"), ("schools", "Schools"), ("parks", "Parks"), ("choosing", "Choosing an agent"), ("faq", "FAQ")],
-        "I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, licensed since 2020, with 28 years living in the Greater Vancouver area. I work with buyers and sellers in the Tri-Cities, BC, buyers relocating to the Vancouver area, and tenants relocating anywhere in Greater Vancouver who need a rental lined up before they arrive.",
+        "Looking for a realtor in Burquitlam? I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody, a short drive from Burquitlam Station, and I help buyers, sellers and relocating renters here. I'm Devin Desaulniers, a REALTOR® and Real Estate Associate at Axford Real Estate in Port Moody, licensed since 2020, with 28 years living in the Greater Vancouver area. I work with buyers and sellers in the Tri-Cities, BC, buyers relocating to the Vancouver area, and tenants relocating anywhere in Greater Vancouver who need a rental lined up before they arrive.",
         f'<p>If you are moving to Coquitlam, start with Burquitlam, the southwest neighbourhood on the Burnaby border. This section answers where it is, how the SkyTrain works, what the City is planning, what kinds of homes you\'ll find, and what to know if you\'re renting there as a newcomer.</p><p>Call or text me at <a href="{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
         f'<div class="btn-row"><a class="btn btn-primary" href="contact.html#qualify">Book a free 15-minute call {I["arrow"]}</a></div>',
         body, "Burquitlam questions", faq, cta, sources,
-        extra_head=webpage,
+        extra_head=webpage + '\n<meta name="twitter:title" content="Burquitlam Realtor &amp; Neighbourhood Guide, Coquitlam BC | Devin Desaulniers">',
     )
 
 
@@ -1489,7 +1489,7 @@ def _coquitlam_condo():
         "To buy a condo in Coquitlam, hire a B.C.-licensed buyer's agent who represents you, reads the Form B, minutes and depreciation report with you before subject removal, and knows how Burquitlam, City Centre and Northeast Coquitlam differ. I'm Devin Desaulniers, a REALTOR® with Axford Real Estate in Port Moody.",
         [("market", "October benchmark"), ("areas", "Three areas"), ("strata", "Strata checklist"), ("help", "How I help"), ("faq", "FAQ")],
         "The benchmark tells you where the market was. The strata file tells you whether a particular building is the one to buy.",
-        '<p>I work in Port Moody with Axford Real Estate, and Coquitlam condos are a regular part of that work. If you\'re buying your first home, start with <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>.</p>',
+        '<p>I work in Port Moody with Axford Real Estate, and Coquitlam condos are a regular part of that work. If you\'re buying your first home, start with <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions for the Tri-Cities, BC</a>. For the station neighbourhood itself, see my <a href="burquitlam-neighbourhood-guide.html">Burquitlam realtor</a> page.</p>',
         body, "Coquitlam condo questions", faq, cta, sources,
     )
 
