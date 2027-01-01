@@ -178,6 +178,7 @@ def render():
       <h2>A short list before you list, or if you are staying.</h2>
       <p class="lead">Rain drives most of the work on a West Coast house: gutters, moss, the ground around the foundation, and damp air in the attic and the crawl space. The cards below are the checks I walk through with owners. The longer version is a printable guide.</p>
       <p>A free home evaluation is a separate note: recent sales nearby, and what I would expect your home to bring. Asking does not mean you have to list. <a href="home-evaluation.html">Request a home evaluation</a>.</p>
+      <p>Selling a house in Port Moody? Read <a href="sell-my-house-port-moody.html">how I'd sell a Port Moody house</a>.</p>
       <p>Townhouse and condo owners: the strata often looks after the roof and the exterior. You still look after filters, alarms, and whatever your bylaws leave with you. Read the bylaws before you repair something on the outside.</p>
     </div>
   </div>
