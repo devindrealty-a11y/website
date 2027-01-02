@@ -1,5 +1,5 @@
 """For-sale and for-rent search pages. Published when LISTINGS_LIVE is true."""
-from partials import BROKERAGE, BROKERAGE_ADDR, EMAIL, LISTINGS_LIVE, PHONE, TEL, foot, head
+from partials import BROKERAGE, BROKERAGE_ADDR, EMAIL, LISTINGS_LIVE, PHONE, TEL, foot, head, rental_shortlist_section
 
 SALE_CHIPS = (
     ("Any price", "", ""),
@@ -99,6 +99,13 @@ def render(mode="sale"):
     lead = spec["lead"].format(brokerage=BROKERAGE)
     ask_lead = spec["ask_lead"].format(brokerage=BROKERAGE)
     chips = chips_html(spec["chips"], spec["chip_label"])
+    shortlist = rental_shortlist_section(
+        "rentals-shortlist",
+        "tenants.html#intake",
+        spec["file"],
+        "assets/img/devin-standing-pockets",
+        "Devin Desaulniers standing and smiling, wearing a dark blazer",
+    ) if mode == "rent" else ""
     html += f"""
 <section class="page-hero page-hero--search">
   <div class="container">
@@ -115,7 +122,10 @@ def render(mode="sale"):
 </div>
 
 <div id="ls-search">
-  <section class="section section--listings">
+"""
+    if shortlist:
+        html += shortlist + "\n"
+    html += f"""  <section class="section section--listings">
     <div class="container">
       <p class="ls-operator"><img src="assets/img/axford-logo.png" alt="" width="108" height="23"><span><strong>Devin Desaulniers</strong>, Real Estate Associate, {BROKERAGE}. <a href="{TEL}">{PHONE}</a></span></p>
       <form class="ls-filters" id="ls-filters" role="search">

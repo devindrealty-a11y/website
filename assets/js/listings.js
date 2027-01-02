@@ -799,11 +799,21 @@
     if (count) count.textContent = photos.length > 1 ? "Photo " + (state.photo + 1) + " of " + photos.length : "";
   }
 
+  function looksLikeListingId(value) {
+    if (!value) return false;
+    if (state.byId[value]) return true;
+    // DDF ids are numeric. Sample preview ids look like SAMPLE-R2001.
+    // Page anchors such as #shortlist must stay on the search view.
+    return /^\d+$/.test(value) || /^SAMPLE-/i.test(value);
+  }
+
   function currentId() {
     var q = new URLSearchParams(location.search).get("id");
     if (q) return q;
     var hash = location.hash.replace(/^#/, "");
-    return hash ? decodeURIComponent(hash) : "";
+    if (!hash) return "";
+    var id = decodeURIComponent(hash);
+    return looksLikeListingId(id) ? id : "";
   }
 
   function route() {
