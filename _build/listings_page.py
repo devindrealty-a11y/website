@@ -103,8 +103,8 @@ def render(mode="sale"):
         "rentals-shortlist",
         "tenants.html#intake",
         spec["file"],
-        "assets/img/devin-signing",
-        "Devin Desaulniers signing documents at a wooden table",
+        "assets/img/devin-standing-pockets",
+        "Devin Desaulniers standing and smiling, wearing a dark blazer",
     ) if mode == "rent" else ""
     html += f"""
 <section class="page-hero page-hero--search">
