@@ -1078,7 +1078,7 @@ def _newcomer_buyers():
     <ol class="mini-steps timeline-3">
       <li><div><h3>Rent and settle</h3><p>Line up a rental before you land. I help on the tenant side. <a href="newcomer-rental-faqs.html">Newcomer rental FAQs</a></p></div></li>
       <li><div><h3>Learn the area</h3><p>Try the SkyTrain commute, school catchments and neighbourhoods like Burquitlam, Burke Mountain and Suter Brook. <a href="coquitlam.html">Coquitlam guide</a></p></div></li>
-      <li><div><h3>Buy when it makes sense</h3><p>Check eligibility and taxes, get lender-ready, then search. <a href="bc-property-transfer-tax.html">Property transfer tax</a></p></div></li>
+      <li><div><h3>Buy when it makes sense</h3><p>Check eligibility and taxes, get lender-ready, then search. For a first estimate from income, debts, and a rate you enter, use the <a href="mortgage-rates.html">mortgage affordability calculator</a>. <a href="bc-property-transfer-tax.html">Property transfer tax</a></p></div></li>
     </ol>
     <div class="btn-row"><a class="btn btn-primary" href="bc-property-transfer-tax.html">{I["calc"]} BC property transfer tax calculator</a></div>
     <p>Renting first without Canadian credit? Read my plain-language FAQ on <a href="blog/2026-10-24-renting-in-bc-with-no-canadian-credit-history.html">renting in BC with no Canadian credit history</a>.</p>
@@ -1445,7 +1445,7 @@ def _coquitlam_condo():
       <li><div><h3>Compare the three clusters</h3><p>Burquitlam, City Centre and Northeast Coquitlam against your commute, not against a generic "Coquitlam condo."</p></div></li>
       <li><div><h3>If you aren't here yet</h3><p>Live video of the unit and the street, and electronic signing. The out-of-province steps are already on the <a href="coquitlam.html#from-another-province">Coquitlam guide</a>. I won't repeat them here.</p></div></li>
     </ol>
-    <p class="after-steps">How buyer agency is paid, and the rescission period, are on the <a href="buyers.html#buyer-faq">buyers page</a>. First-home programs are on <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions</a>. Short area clips are on my <a href="https://www.youtube.com/@devindesaulniers" target="_blank" rel="noopener">YouTube channel</a>.</p>
+    <p class="after-steps">How buyer agency is paid, and the rescission period, are on the <a href="buyers.html#buyer-faq">buyers page</a>. First-home programs are on <a href="first-time-buyers-tri-cities-bc.html">first-time buyer questions</a>. Before you shop, the <a href="mortgage-rates.html">mortgage affordability calculator</a> estimates a price range from income, debts, and a rate you enter. Short area clips are on my <a href="https://www.youtube.com/@devindesaulniers" target="_blank" rel="noopener">YouTube channel</a>.</p>
     ''')
     faq = [
         ("Who should I hire to buy a condo in Coquitlam?",

@@ -18,11 +18,19 @@ URL = SITE + PAGE
 I = ICONS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-TITLE = "Mortgage Rates | Big 5 Banks | Devin Desaulniers, Axford Real Estate"
+TITLE = "Mortgage Affordability Calculator & Current Rates | Tri-Cities, BC | Devin Desaulniers"
 DESC = (
-    "Illustrative Big 5 mortgage rates only. Devin Desaulniers, Real Estate Associate with Axford Real Estate, "
-    "is not a mortgage broker."
+    "See what you can afford in Coquitlam, Port Coquitlam and Port Moody. "
+    "Free mortgage affordability calculator plus current Big 5 bank rates. Book a free 15-minute call."
 )
+H1 = "Mortgage affordability calculator and current rates for Tri-Cities, BC buyers"
+
+FCAC_DOWN = "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html"
+FCAC_PREPARE = "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/preparing-mortgage.html"
+FCAC_PREAPPROVE = "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/preapproval-qualify-mortgage.html"
+CMHC_INSURANCE = "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/what-is-mortgage-loan-insurance"
+FINANCE_CAP = "https://www.canada.ca/en/department-finance/news/2024/12/boldest-mortgage-reforms-in-decades-come-into-force-today.html"
+OSFI_MQR = "https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages"
 
 _BARE_TRI = re.compile(r"Tri-Cities(?!\s*,\s*BC)")
 _SUPER = re.compile(r"\b(?:best|top|lowest)\b", re.I)
@@ -96,6 +104,46 @@ def _faq(data):
             f"<a href=\"{CALC_FULL}\">detailed version</a> and type the percent into Rate (%). "
             "The link does not fill the rate in for you. The rate is illustrative only, and the calculator is an estimate. "
             "It is not a mortgage approval or financial advice.</p>",
+        ),
+    ]
+
+
+def _afford_faq():
+    return [
+        (
+            "How much house can I afford in Coquitlam?",
+            "<p>It depends on your income, debts, down payment, and the rate a lender uses. "
+            "The <a href=\"" + FCAC_PREPARE + "\" target=\"_blank\" rel=\"noopener\">Financial Consumer Agency of Canada</a> "
+            "says monthly housing costs generally should not be more than 39% of gross household income, "
+            "and total debts generally should not be more than 44%. Those figures are guidelines. A lender can be stricter. "
+            "The calculator on this page gives an estimate for a purchase in Coquitlam, Port Coquitlam, or Port Moody. "
+            "It is not a mortgage approval, and it is not a price for a particular home.</p>",
+        ),
+        (
+            "What's the minimum down payment in BC?",
+            "<p>British Columbia uses the federal minimums. The "
+            "<a href=\"" + FCAC_DOWN + "\" target=\"_blank\" rel=\"noopener\">Financial Consumer Agency of Canada</a> lists: "
+            "5% if the price is $500,000 or less; 5% of the first $500,000 plus 10% of the rest if the price is above $500,000 and under $1.5 million; "
+            "and 20% if the price is $1.5 million or more. If you put down less than 20%, you typically need mortgage loan insurance. "
+            "<a href=\"" + CMHC_INSURANCE + "\" target=\"_blank\" rel=\"noopener\">CMHC</a> says that insurance is not available when the home costs $1,500,000 or more. "
+            "The <a href=\"" + FINANCE_CAP + "\" target=\"_blank\" rel=\"noopener\">Department of Finance Canada</a> raised the insured-mortgage price cap to $1.5 million on December 15, 2024. "
+            "A lender can ask for a larger down payment if you are self-employed or have a weaker credit history.</p>",
+        ),
+        (
+            "How does the mortgage stress test work?",
+            "<p>Banks check whether you could still afford the payments if the rate were higher than the rate in the contract. "
+            "The <a href=\"" + FCAC_PREPARE + "\" target=\"_blank\" rel=\"noopener\">Financial Consumer Agency of Canada</a> says banks must use the higher of 5.25% "
+            "or the rate you negotiate plus 2%. That applies to insured and uninsured mortgages. "
+            "<a href=\"" + OSFI_MQR + "\" target=\"_blank\" rel=\"noopener\">OSFI</a> sets that same minimum qualifying rate for uninsured mortgages at federally regulated lenders. "
+            "Passing the test is not a mortgage approval.</p>",
+        ),
+        (
+            "Should I get pre-approved before house hunting?",
+            "<p>It is a useful first step. The "
+            "<a href=\"" + FCAC_PREAPPROVE + "\" target=\"_blank\" rel=\"noopener\">Financial Consumer Agency of Canada</a> says a preapproval can show the maximum mortgage you might qualify for, "
+            "help you estimate payments, and lock in a rate for 60 to 130 days, depending on the lender. "
+            "A preapproval does not guarantee the mortgage. The lender still checks the property, and you still need money for closing costs, moving, and upkeep. "
+            "I am not a mortgage broker. A licensed mortgage professional or your bank handles the preapproval.</p>",
         ),
     ]
 
@@ -203,16 +251,33 @@ def _static_table(data):
     )
 
 
-def _faq_block(faq):
-    rows = "".join(
+def _faq_rows(faq):
+    return "".join(
         f"<details><summary>{_esc(question)}</summary><div class=\"ans\">{answer}</div></details>"
         for question, answer in faq
     )
+
+
+def _faq_block(faq):
     return f'''<section class="section section--paper" id="faq">
   <div class="container narrow-wide">
     <span class="eyebrow">FAQ</span>
     <h2>Questions clients ask about these rates</h2>
-    <div class="tc-acc">{rows}</div>
+    <div class="tc-acc">{_faq_rows(faq)}</div>
+  </div>
+</section>'''
+
+
+def _afford_faq_block(faq):
+    return f'''<section class="section" id="afford-faq">
+  <div class="container narrow-wide">
+    <span class="eyebrow">FAQ</span>
+    <h2>Affordability questions</h2>
+    <div class="tc-acc">{_faq_rows(faq)}</div>
+    <p class="fine-print">General information, not financial advice.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="contact.html?intent=buying#qualify">Book a free 15-minute call {I["arrow"]}</a>
+    </div>
   </div>
 </section>'''
 
@@ -220,7 +285,8 @@ def _faq_block(faq):
 def render():
     data = load_data()
     faq = _faq(data)
-    for question, answer in faq:
+    afford_faq = _afford_faq()
+    for question, answer in faq + afford_faq:
         _assert_fragment(question + " " + _plain(answer), "FAQ")
     rbc = next(bank for bank in data["banks"] if bank["id"] == "rbc")
     starter = rbc["rates"]["5y-fixed"]
@@ -231,13 +297,17 @@ def render():
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     big5 = data["source"]["big5"]
     one_year = data["source"]["oneYearFixed"]
-    extra = _faq_jsonld(data, faq)
-    page = head(TITLE, DESC, "rates", page_url=PAGE, body_class="rates-page", extra_head=extra)
+    extra = (
+        f'<meta name="twitter:title" content="{_esc(TITLE)}">\n'
+        "<style>.rates-page .fine-print{font-size:12px;line-height:1.45;margin:18px 0 0}</style>\n"
+        + _faq_jsonld(data, faq + afford_faq)
+    )
+    page = head(_esc(TITLE), _esc(DESC), "rates", page_url=PAGE, body_class="rates-page", extra_head=extra)
     page += f'''
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">For buyers · <span class="nw">Tri-Cities, BC</span></span>
-    <h1>A clearer look at current mortgage rates</h1>
+    <h1>{H1}</h1>
     <p class="lead">I am Devin Desaulniers, a Real Estate Associate with Axford Real Estate. I am not a mortgage broker. The Big 5 figures below are illustrative only, for a first look at payments in Coquitlam, Port Coquitlam, Port Moody, and the rest of Greater Vancouver.</p>
     <div class="tc-rates">
       <div class="tc-rate"><b>5 banks</b><span>RBC, TD, Scotiabank, BMO, and CIBC</span></div>
@@ -251,7 +321,7 @@ def render():
     </div>
   </div>
 </section>
-<nav class="page-nav" aria-label="On this page"><div class="container"><span class="pn-label">On this page</span><a href="#rates">Rates</a><a href="#payment">Example payment</a><a href="#about-rates">What the numbers mean</a><a href="#faq">FAQ</a><a href="#intro">Ask for an intro</a></div></nav>
+<nav class="page-nav" aria-label="On this page"><div class="container"><span class="pn-label">On this page</span><a href="#rates">Rates</a><a href="#payment">Example payment</a><a href="#about-rates">What the numbers mean</a><a href="#faq">FAQ</a><a href="#afford-faq">Affordability FAQ</a><a href="#intro">Ask for an intro</a></div></nav>
 
 <section class="section" id="rates">
   <div class="container">
@@ -342,6 +412,8 @@ def render():
 </section>
 
 {_faq_block(faq)}
+
+{_afford_faq_block(afford_faq)}
 
 <section class="section" id="intro">
   <div class="container narrow-wide">
