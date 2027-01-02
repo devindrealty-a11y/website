@@ -675,14 +675,18 @@ def picture(base, sizes, w, h, alt, cls="", eager=False, sizes_attr="(max-width:
     return (f'<picture class="{cls}"><source type="image/webp" srcset="{webp}" sizes="{sizes_attr}">'
             f'<img src="{base}-{sizes[-1]}.jpg" srcset="{jpg}" sizes="{sizes_attr}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async"></picture>')
 
-def rental_shortlist_section(uid="shortlist", book_href="tenants.html#intake", page=""):
-    """Reusable free rental shortlist. One copy per page. Posts through FormSubmit. Not test-submitted."""
+def rental_shortlist_section(uid="shortlist", book_href="tenants.html#intake", page="", photo_base="", photo_alt=""):
+    """Reusable free rental shortlist. One copy per page. Posts through FormSubmit. Not test-submitted.
+    photo_base is an assets/img stem such as 'assets/img/devin-couch'; photo_alt is the image alt text.
+    """
+    if not photo_base or not photo_alt:
+        raise SystemExit("rental shortlist: photo_base and photo_alt are required")
     photo = picture(
-        "assets/img/devin-standing",
+        photo_base,
         (480, 800),
         800,
         1000,
-        "Devin Desaulniers standing and smiling, wearing a dark blazer",
+        photo_alt,
         cls="shortlist-photo",
         sizes_attr="(max-width: 899px) 88vw, 340px",
     )

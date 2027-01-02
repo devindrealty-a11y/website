@@ -596,7 +596,7 @@ tenants += f"""
   </div>
 </section>
 
-{rental_shortlist_section("tenants-shortlist", "#intake", "tenants.html")}
+{rental_shortlist_section("tenants-shortlist", "#intake", "tenants.html", "assets/img/devin-couch", "Devin Desaulniers seated on a couch, wearing a dark blazer")}
 
 <section class="section" id="included">
   <div class="container">

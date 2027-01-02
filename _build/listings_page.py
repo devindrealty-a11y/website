@@ -99,7 +99,13 @@ def render(mode="sale"):
     lead = spec["lead"].format(brokerage=BROKERAGE)
     ask_lead = spec["ask_lead"].format(brokerage=BROKERAGE)
     chips = chips_html(spec["chips"], spec["chip_label"])
-    shortlist = rental_shortlist_section("rentals-shortlist", "tenants.html#intake", spec["file"]) if mode == "rent" else ""
+    shortlist = rental_shortlist_section(
+        "rentals-shortlist",
+        "tenants.html#intake",
+        spec["file"],
+        "assets/img/devin-signing",
+        "Devin Desaulniers signing documents at a wooden table",
+    ) if mode == "rent" else ""
     html += f"""
 <section class="page-hero page-hero--search">
   <div class="container">
