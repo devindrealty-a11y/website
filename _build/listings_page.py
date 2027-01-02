@@ -106,6 +106,19 @@ def render(mode="sale"):
         "assets/img/devin-standing-pockets",
         "Devin Desaulniers standing and smiling, wearing a dark blazer",
     ) if mode == "rent" else ""
+    price_drops = ""
+    if mode == "sale":
+        price_drops = """
+<div class="ls-price-drops">
+  <div class="container">
+    <a class="offer-link" href="price-drops.html">
+      <span class="offer-link-k">Tri-Cities, BC</span>
+      <span class="offer-link-t">Get this week's Tri-Cities, BC price drops</span>
+      <span class="offer-link-d">Homes in Coquitlam, Port Coquitlam and Port Moody that dropped in price, sent once a week.</span>
+    </a>
+  </div>
+</div>
+"""
     html += f"""
 <section class="page-hero page-hero--search">
   <div class="container">
@@ -114,6 +127,7 @@ def render(mode="sale"):
     <p class="lead">{lead}</p>
   </div>
 </section>
+{price_drops}
 
 <div class="ls-sample" id="ls-sample" hidden>
   <div class="container">

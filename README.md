@@ -13,6 +13,7 @@ Pages:
 - `tenants.html` — standalone landing page for the $1,500 tenant-paid relocation rental service (link this from ads/social)
 - `moving-from-ontario.html` — short Google/Meta landing page for people moving from Ontario: a 90-second multi-step form and the free Ontario-to-Greater-Vancouver renter's guide. Not in the main nav. Built from `_moving_from_ontario()` in `_build/seo_pages.py`.
 - `listings.html` — active residential homes for sale in Greater Vancouver and the Fraser Valley (REALTOR.ca DDF®)
+- `price-drops.html` — weekly MailerLite email of homes in Coquitlam, Port Coquitlam and Port Moody that dropped in price. Built from `_build/price_drops_page.py`. The MailerLite script loads on this page only.
 - `rentals.html` — active residential homes for rent in the same area, with rent shown per month
 - `rent-report.html` — weekly asking-rent report for people moving to Greater Vancouver (medians by city and bedroom, week-over-week change, new listings, best-value homes)
 - `market-report/` — monthly Tri-Cities, BC sales report (benchmark, sales, listings) built from `_build/market_data/*.json`. See `_build/MARKET_REPORT.md`.
