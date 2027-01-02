@@ -134,11 +134,11 @@ home += f'''
       </article>
     </div>
     <div class="offer-links">
-      <a class="offer-link" href="home-evaluation.html">
+      <div class="offer-link">
         <span class="offer-link-k">Selling, or just curious</span>
-        <span class="offer-link-t">Free home evaluation</span>
-        <span class="offer-link-d">Send me your address and I'll email you a market evaluation.</span>
-      </a>
+        <a class="offer-link-t" href="home-evaluation.html">Free home evaluation</a>
+        <span class="offer-link-d">Send me your address and I'll email you a market evaluation. Selling a house in Port Moody? See <a href="sell-my-house-port-moody.html">how I'd sell a Port Moody house</a>.</span>
+      </div>
       <a class="offer-link" href="home-value-tri-cities.html">
         <span class="offer-link-k">Tri-Cities, BC</span>
         <span class="offer-link-t">Selling or renting it out</span>
@@ -1236,6 +1236,8 @@ import first_time_home_buyers_page
 open(os.path.join(OUT, first_time_home_buyers_page.PAGE), "w").write(first_time_home_buyers_page.render())
 import selling_page
 open(os.path.join(OUT, selling_page.PAGE), "w").write(selling_page.render())
+import port_moody_seller_page
+open(os.path.join(OUT, port_moody_seller_page.PAGE), "w").write(port_moody_seller_page.render())
 import about_page
 open(os.path.join(OUT, about_page.PAGE), "w").write(about_page.render())
 STATIC_PAGES = ["", "about.html", "contact.html", "tenants.html", "buyers.html", "home-evaluation.html", home_value_page.PAGE, "buyer-opinion.html", GV_URL, "videos.html", PRIVACY_URL, terms_page.PAGE]
@@ -1249,12 +1251,14 @@ if "first-time-buyers-tri-cities-bc.html" in STATIC_PAGES:
 if "buyers.html" in STATIC_PAGES:
     STATIC_PAGES.insert(STATIC_PAGES.index("buyers.html") + 1, mortgage_rates_page.PAGE)
     STATIC_PAGES.insert(STATIC_PAGES.index("buyers.html") + 1, selling_page.PAGE)
+    STATIC_PAGES.insert(STATIC_PAGES.index(selling_page.PAGE) + 1, port_moody_seller_page.PAGE)
 import rent_report
 import market_report
 _report_lastmod = rent_report.published_lastmod(OUT)
 _sitemap_lastmod = {"rent-report.html": _report_lastmod} if _report_lastmod else {}
 _sitemap_lastmod[mortgage_rates_page.PAGE] = mortgage_rates_page.lastmod()
 _sitemap_lastmod[selling_page.PAGE] = "2026-11-28"
+_sitemap_lastmod[port_moody_seller_page.PAGE] = "2027-01-01"
 _sitemap_lastmod[about_page.PAGE] = "2026-12-15"
 _mr_entries = market_report.write_reports(OUT)
 _mr_at = STATIC_PAGES.index("rent-report.html") + 1 if "rent-report.html" in STATIC_PAGES else STATIC_PAGES.index("buyers.html") + 1
@@ -1263,7 +1267,7 @@ for _offset, (_path, _lm) in enumerate(_mr_entries):
     if _lm:
         _sitemap_lastmod[_path] = _lm
 # City and newcomer pages updated 24 Nov 2026 (selling sections, ban wording).
-_sitemap_lastmod["port-moody.html"] = "2026-11-24"
+_sitemap_lastmod["port-moody.html"] = "2027-01-01"
 _sitemap_lastmod["port-coquitlam.html"] = "2026-11-24"
 _sitemap_lastmod["newcomer-buyers.html"] = "2026-11-24"
 _sitemap_lastmod["first-time-home-buyers.html"] = "2026-11-28"

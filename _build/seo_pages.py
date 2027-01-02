@@ -547,6 +547,7 @@ def _port_moody():
       <div class="card"><h3>Timing</h3><p>I'll walk you through pricing, prep, and a realistic timeline for your building or street.</p></div>
     </div>
     <p>More on how I price a townhouse: <a href="blog/2026-11-16-selling-a-townhouse-in-coquitlam.html">Selling a townhouse in Coquitlam</a>.</p>
+    <p>Selling a house in Port Moody? Read <a href="sell-my-house-port-moody.html">how I'd sell a Port Moody house</a>.</p>
     {_book_row("selling")}
     ''')
     body += _section("relocating", "Moving here", "Relocating to Port Moody from another province or country", f'''

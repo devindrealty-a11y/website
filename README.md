@@ -7,6 +7,7 @@ Pages:
 - `about.html` — Meet Devin. Business photos first (black-and-white headshot, kitchen, Axford), then an Off the clock photo gallery. The video spot stays hidden until a YouTube id is pasted into `data-youtube-id` (see the `VIDEO: paste YouTube ID` comment). Photos live in `assets/img/about/`. No tenant fee on this page.
 - `contact.html` — the same qualifying form, plus phone, email, and brokerage details
 - `buyers.html` — buyer info, neighbourhood guides, "Send me listings" form
+- `sell-my-house-port-moody.html` — Port Moody seller landing page: neighbourhood cards, prep and marketing checklist, FAQ, and a free 15-minute call. Built from `_build/port_moody_seller_page.py`.
 - `home-evaluation.html` — free market evaluation: email and property address
 - `home-value-tri-cities.html` — request a walk-through for a home you want to sell or rent out in the Tri-Cities, BC (Coquitlam, Port Coquitlam, Port Moody). The form asks whether it is for sale or for rent, plus email, address, and an optional name. No price and no rent on the page. Form key `homeValue`, subject `New home value request: Tri-Cities, BC`, GoatCounter event `form-home-value` after FormSubmit accepts it. Not test-submitted.
 - `buyer-opinion.html` — his take on a property you're considering

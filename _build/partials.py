@@ -63,7 +63,7 @@ SOCIAL = [
 ]
 import json as _json
 import re as _re
-def agent_jsonld(extra_same_as=None, knows_about=None, description=None):
+def agent_jsonld(extra_same_as=None, knows_about=None, description=None, area_served=None):
     addr = {"@type": "PostalAddress", "streetAddress": "2326 Clarke St", "addressLocality": "Port Moody",
             "addressRegion": "BC", "postalCode": "V3H 1Y8", "addressCountry": "CA"}
     same = [u for _, u in SOCIAL]
@@ -82,7 +82,7 @@ def agent_jsonld(extra_same_as=None, knows_about=None, description=None):
         "email": "devin@axfordrealestate.ca",
         "address": addr,
         "parentOrganization": {"@type": "RealEstateAgent", "name": "Axford Real Estate", "address": addr},
-        "areaServed": [{"@type": "Place", "name": "Greater Vancouver"}, {"@type": "Place", "name": "Tri-Cities, BC"}],
+        "areaServed": area_served or [{"@type": "Place", "name": "Greater Vancouver"}, {"@type": "Place", "name": "Tri-Cities, BC"}],
         "sameAs": same,
     }
     if knows_about:
@@ -254,6 +254,7 @@ def nav_links_html(root, current):
     # selling.html and #guide are owned by the selling-page PR. Link them anyway.
     selling = [
         ("selling.html", "Selling overview", "selling"),
+        ("sell-my-house-port-moody.html", "Selling in Port Moody", "selling-port-moody"),
         ("selling.html#guide", "Home maintenance guide", "selling-guide"),
     ]
     renting = [
@@ -288,6 +289,7 @@ def nav_current_key(active):
         "videos": "videos",
         "ftb": "ftb",
         "selling": "selling",
+        "selling-port-moody": "selling-port-moody",
         "selling-guide": "selling-guide",
         "relocating": "relocating",
     }
@@ -373,7 +375,7 @@ class _HtmlPage(str):
             return relocate_tenant_promo(combined)
         return _HtmlPage(combined)
 
-def head(title, desc, active, og_image="assets/img/og-default.png", page_url="", body_class="", extra_head="", root="", og_type="website", show_tenant_bar=True, agent_same_as=None, agent_knows=None, agent_description=None):
+def head(title, desc, active, og_image="assets/img/og-default.png", page_url="", body_class="", extra_head="", root="", og_type="website", show_tenant_bar=True, agent_same_as=None, agent_knows=None, agent_description=None, agent_area_served=None):
     """root: relative prefix back to the site root ("" for top-level pages, "../" for pages in blog/)."""
     links = nav_links_html(root, nav_current_key(active))
     # Five top-level items plus the Contact button. No nav-long squeeze.
@@ -400,7 +402,7 @@ def head(title, desc, active, og_image="assets/img/og-default.png", page_url="",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/styles.css">
-{agent_jsonld(agent_same_as, agent_knows, agent_description)}
+{agent_jsonld(agent_same_as, agent_knows, agent_description, agent_area_served)}
 {extra_head}
 {GTAG}
 {GOATCOUNTER}
@@ -469,6 +471,7 @@ def foot(root=""):
           <li><a href="{root}about.html">About</a></li>
           <li><a href="{root}buyers.html">Buyers &amp; neighbourhoods</a></li>
           <li><a href="{root}selling.html">Selling</a></li>
+          <li><a href="{root}sell-my-house-port-moody.html">Selling a house in Port Moody</a></li>
           <li><a href="{root}market-report/">Tri-Cities, BC market report</a></li>{listings_footer_links(root)}
           <li><a href="{root}home-evaluation.html">Free home evaluation</a></li>
           <li><a href="{root}home-value-tri-cities.html">What sold near you, Tri-Cities, BC</a></li>
