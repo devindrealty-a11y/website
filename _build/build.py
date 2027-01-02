@@ -123,6 +123,7 @@ home += f'''
         <div class="path-top"><span class="path-icon">{I["home"]}</span><span class="path-label">For buyers</span></div>
         <h3>Buying a home</h3>
         <p>Neighbourhood guidance, listing alerts tailored to you, showings, and support with offers and negotiation from search to completion. Illustrative Big 5 mortgage rates are on the <a href="mortgage-rates.html">mortgage rates</a> page.</p>
+        <p><a href="price-drops.html">Get this week's Tri-Cities, BC price drops</a></p>
         <a class="btn btn-primary" href="buyers.html">Buyer info &amp; neighbourhoods {I["arrow"]}</a>
       </article>
       <article class="path path--dark">
@@ -993,6 +994,9 @@ privacy += f"""
       <p>This site uses Google Ads conversion tracking (cookies) to measure ad results.</p>
       <p>This site uses Google Analytics to understand visits (cookies, aggregated).</p>
 
+      <h2 id="price-drops">Weekly price-drop email</h2>
+      <p>The <a href="price-drops.html">Tri-Cities, BC price drops</a> page has a MailerLite signup form. If you subscribe, MailerLite (mailerlite.com) stores the email address you enter so I can send that weekly email. The form loads MailerLite's script from assets.mailerlite.com on that page only. You can unsubscribe from any of those emails. MailerLite may process that information outside Canada.</p>
+
       <h2 id="forms">Contact forms</h2>
       <p>There are sixteen forms on this site: the first-time buyer guide request on the <a href="first-time-home-buyers.html#guide">first-time home buyers page</a>, the qualifying form on the <a href="index.html#qualify">home page</a>, the <a href="about.html#qualify">about page</a>, and the <a href="contact.html#qualify">contact page</a> (the same questions on each), the “Send me listings” form on the <a href="buyers.html#listings">buyers page</a>, the relocation rental intake on the <a href="tenants.html#intake">tenants page</a>, on <a href="rental-before-you-arrive.html#intake">how to line up a rental before you arrive</a>, and on <a href="moving-from-ontario.html#intake">moving from Ontario to Greater Vancouver</a>, the free rental shortlist on the <a href="tenants.html#shortlist">tenants page</a> and on <a href="rentals.html#shortlist">homes for rent</a>, the <a href="home-evaluation.html">free home evaluation</a>, the <a href="home-value-tri-cities.html">home value and nearby sales</a> page for the Tri-Cities, BC, the <a href="buyer-opinion.html">expert opinion</a> on a property you're considering, the inquiry on a home at <a href="listings.html">homes for sale</a> or <a href="rentals.html">homes for rent</a>, the PDF download on the <a href="market-report/">Tri-Cities, BC market report</a>, the message form in the chat widget, the email sign-up on <a href="true-cost-of-owning-a-home-bc.html#signup">the true cost of owning a home in BC</a>, the lender-introduction form on the <a href="mortgage-rates.html#intro">mortgage rates</a> page, and the home maintenance guide request on the <a href="selling.html">selling page</a>. When you press Send, the form is sent through FormSubmit (formsubmit.co), which emails your submission to <a href="mailto:{EMAIL}">{EMAIL}</a>. A copy also goes to my assistant inbox so I can follow up with you quickly.</p>
       <p>The forms ask for:</p>
@@ -1205,6 +1209,8 @@ import terms_page
 open(os.path.join(OUT, terms_page.PAGE), "w").write(terms_page.render())
 open(os.path.join(OUT, "listings.html"), "w").write(listings_page.render("sale"))
 open(os.path.join(OUT, "rentals.html"), "w").write(listings_page.render("rent"))
+import price_drops_page
+open(os.path.join(OUT, price_drops_page.PAGE), "w").write(price_drops_page.render())
 
 # Blog pages, RSS feed and sitemap (sitemap lists the static pages + blog index + every post)
 blog.write_blog(POSTS)
@@ -1244,6 +1250,7 @@ open(os.path.join(OUT, about_page.PAGE), "w").write(about_page.render())
 STATIC_PAGES = ["", "about.html", "contact.html", "tenants.html", "buyers.html", "home-evaluation.html", home_value_page.PAGE, "buyer-opinion.html", GV_URL, "videos.html", PRIVACY_URL, terms_page.PAGE]
 if LISTINGS_LIVE:
     STATIC_PAGES[1:1] = ["listings.html", "rentals.html", "rent-report.html"]
+STATIC_PAGES.insert(STATIC_PAGES.index("listings.html") + 1 if "listings.html" in STATIC_PAGES else 1, price_drops_page.PAGE)
 guide_at = STATIC_PAGES.index(GV_URL) + 1
 STATIC_PAGES[guide_at:guide_at] = [fn for fn, _ in SEO_PAGES]
 if "first-time-buyers-tri-cities-bc.html" in STATIC_PAGES:

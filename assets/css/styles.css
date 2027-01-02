@@ -1657,3 +1657,26 @@ html.dd-chat-open{overflow:hidden}
   .shortlist-photo,.shortlist-photo img{max-width:340px}
   .shortlist-intro{position:sticky;top:calc(var(--hdr-h, 80px) + 20px)}
 }
+
+/* Weekly Tri-Cities, BC price-drop signup */
+.ls-price-drops{padding:16px 0 0}
+.ls-price-drops .offer-link{max-width:40rem}
+.pd-page .offer-grid{align-items:start}
+.pd-form{overflow:visible}
+.pd-form .ml-embedded{min-height:180px;max-width:100%}
+.pd-form .ml-embedded iframe,.pd-form .ml-embedded img{max-width:100%}
+/* MailerLite shrinks reCAPTCHA to 220px under 480px, which clips the widget. Keep the full checkbox on this page. */
+@media screen and (max-width:480px){
+  .pd-form .ml-form-recaptcha{width:min(304px,100%)!important;max-width:100%;height:78px;overflow:visible}
+  .pd-form .g-recaptcha{transform:none!important;-webkit-transform:none!important;height:78px}
+  .pd-page,.pd-form,.pd-form .ml-embedded{max-width:100%}
+}
+.pd-call{padding:0 0 48px}
+.pd-call p{margin:0 0 8px}
+.pd-fine{font-size:.82rem;line-height:1.5;color:var(--muted)}
+@media (max-width:719px){
+  .pd-form{padding:16px 12px 18px}
+}
+@media (min-width:960px){
+  .pd-page .offer-grid{grid-template-columns:minmax(0,1fr) minmax(340px,460px);align-items:start}
+}
